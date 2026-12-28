@@ -1,0 +1,495 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edited": "Edited",
+    "back": "Back",
+    "loading": "Loading…",
+    "error": "Error",
+    "yes": "Yes",
+    "no": "No",
+    "notesPlaceholder": "Add any notes…",
+    "options": "Options",
+    "close": "Close",
+    "discard": "Discard",
+    "discardChanges": "Discard Changes",
+    "discardChangesTitle": "Discard changes?",
+    "keepEditing": "Keep Editing",
+    "ok": "OK"
+  },
+  "tabs": {
+    "home": "Today",
+    "history": "History",
+    "settings": "Settings"
+  },
+  "greeting": {
+    "morning": "Good morning!",
+    "afternoon": "Good afternoon!",
+    "evening": "Good evening!"
+  },
+  "home": {
+    "noEntries": "No entries yet today",
+    "addFirst": "Tap the + button below to add your first entry",
+    "editGoals": "Edit Fluid Target",
+    "exportData": "Export your data",
+    "todayActivity": "Today's activity",
+    "viewInHistory": "View in History",
+    "addNew": "Add New Entry",
+    "noLeaks": "None",
+    "summary": {
+      "voids": "Bathroom visits",
+      "fluids": "Fluids",
+      "leaks": "Leaks"
+    },
+    "setTarget": "Set a target"
+  },
+  "insights": {
+    "title": "Summary",
+    "avgFluids": "Avg fluids",
+    "avgVoids": "Avg visits",
+    "fluidGoalReached": "Fluid target reached",
+    "thisWeek": "This Week",
+    "week": "Week",
+    "month": "Month",
+    "nightVoidsAvg": "avg {{value}} per night",
+    "fluidBalance": "Intake and output",
+    "fluidIntake": "Fluid intake",
+    "urinationOutput": "Estimated output",
+    "intake": "Intake",
+    "output": "Output (estimated)",
+    "outputEstimateNote": "Output is estimated from the sizes you chose (small, medium, large), unless you entered an exact amount.",
+    "nightVoidsBetween": "Visits {{range}}",
+    "vsLastWeek": "vs last week",
+    "vsLastMonth": "vs last month"
+  },
+  "goals": {
+    "title": "Fluid Target",
+    "description": "Set your own daily fluid target, for example one your health professional gave you. It is for your own reference.",
+    "fluidTarget": "Fluid Intake",
+    "fluidDescription": "Your daily fluid target",
+    "targetsInfo": "Your target is for your own record. Ask your health professional what is right for you.",
+    "history": "Target History",
+    "historyEmpty": "No changes yet",
+    "fluids": "Fluids",
+    "noTarget": "No target",
+    "noTargetDescription": "You have no fluid target. Set one only if you want to compare each day with it, for example a target your health professional gave you.",
+    "setTarget": "Set a target",
+    "removeTarget": "Remove target"
+  },
+  "streak": {
+    "day": "day",
+    "days": "days"
+  },
+  "timePeriod": {
+    "earlyMorning": "Early Hours",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "night": "Night",
+    "noEntries": "No entries yet"
+  },
+  "add": {
+    "title": "Add Entry",
+    "subtitle": "What would you like to log?",
+    "urination": "Bathroom Visit",
+    "urinationDesc": "Log a bathroom visit",
+    "fluid": "Drink",
+    "fluidDesc": "Log what you drank",
+    "leak": "Leak",
+    "leakDesc": "Log a leak"
+  },
+  "entry": {
+    "urination": "Bathroom visit",
+    "fluid": "Drink",
+    "leak": "Leak",
+    "addUrination": "Log Bathroom Visit",
+    "addFluid": "Log Drink",
+    "addLeak": "Log Leak"
+  },
+  "urination": {
+    "title": "Log Bathroom Visit",
+    "volume": "Volume",
+    "volumeSmall": "Small",
+    "volumeMedium": "Medium",
+    "volumeLarge": "Large",
+    "volumePrecise": "Enter exact amount (ml)",
+    "volumePrecisePlaceholder": "e.g. 250",
+    "urgency": "Urgency Level",
+    "hadLeak": "Any leakage?",
+    "hadPain": "Any pain or discomfort?",
+    "notes": "Notes",
+    "exactAmount": "Exact amount (optional)"
+  },
+  "fluid": {
+    "title": "Log Drink",
+    "drinkType": "Drink Type",
+    "water": "Water",
+    "coffee": "Coffee",
+    "tea": "Tea",
+    "juice": "Juice",
+    "alcohol": "Alcohol",
+    "other": "Other",
+    "amount": "Amount",
+    "notes": "Notes",
+    "amountRequired": "Enter an amount above 0 ml."
+  },
+  "leak": {
+    "title": "Log Leak",
+    "severity": "Amount",
+    "drops": "Drops",
+    "dropsDesc": "A few drops",
+    "moderate": "Medium",
+    "moderateDesc": "Noticeable amount",
+    "full": "Full",
+    "fullDesc": "Full accident",
+    "urgency": "Urgency Level",
+    "activity": "Activity (optional)",
+    "activities": {
+      "coughing": "Coughing",
+      "sneezing": "Sneezing",
+      "laughing": "Laughing",
+      "exercise": "Exercising",
+      "lifting": "Lifting",
+      "standing": "Standing up",
+      "walking": "Walking",
+      "sleeping": "Sleeping",
+      "other": "Other"
+    },
+    "notes": "Notes"
+  },
+  "history": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "all": "All",
+    "startTracking": "Start logging to see your history",
+    "noDataForDay": "No entries for this day",
+    "noEntriesForDate": "Nothing was logged on this date",
+    "tapToAdd": "Tap here to add",
+    "noEntrySelected": "Choose an entry",
+    "noEntrySelectedHint": "Pick one in the list to see everything you logged and edit it.",
+    "activity": "Activity"
+  },
+  "settings": {
+    "title": "Settings",
+    "general": "General",
+    "language": "Language",
+    "languageSubtitle": "Choose your preferred language",
+    "english": "English",
+    "spanish": "Spanish",
+    "portuguese": "Portuguese",
+    "export": "Export Data",
+    "exportDescription": "Share your diary as PDF, CSV or JSON",
+    "data": "Data",
+    "noDataToExport": "There are no entries to export.",
+    "clearData": "Clear All Data",
+    "clearDataDescription": "This action cannot be undone",
+    "clearDataConfirm": "Are you sure you want to delete all your diary entries, goals and settings? This action cannot be undone.",
+    "clearDataTypeConfirm": "Type \"DELETE\" to confirm",
+    "clearDataConfirmWord": "DELETE",
+    "about": "About",
+    "version": "Version",
+    "medicalInfo": "Medical information",
+    "madeWithCare": "Made with care",
+    "byElevaCare": "by Eleva Care",
+    "entriesRecorded": {
+      "one": "{{count}} entry recorded",
+      "other": "{{count}} entries recorded"
+    },
+    "waitForData": "Your data is still loading. Try again in a moment.",
+    "editGoals": "Edit Fluid Target",
+    "restore": "Restore",
+    "localBackup": "Local Backup",
+    "exportBackup": "Export Backup File",
+    "exportBackupDescription": "Save a copy of your data to a file",
+    "importBackup": "Import Backup File",
+    "importBackupDescription": "Restore data from a backup file",
+    "importBackupSuccess": {
+      "one": "Restored {{count}} entry from backup",
+      "other": "Restored {{count}} entries from backup"
+    },
+    "importBackupConfirm": "This will replace your current data with the backup. Continue?",
+    "importBackupError": "Couldn't import the backup. The file may not be valid.",
+    "importBackupIncompatible": "This version of the app can't read this backup file.",
+    "exportBackupError": "Couldn't create the backup file.",
+    "sharingUnavailable": "Sharing isn't available on this device.",
+    "openAddMenuOnLaunch": "Open Add Menu on Launch",
+    "openAddMenuOnLaunchDescription": "Show the add entry menu when opening the app",
+    "viewTutorial": "View Tutorial",
+    "viewTutorialDescription": "Replay the welcome screens",
+    "legal": "Legal",
+    "privacyPolicy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "privacyChoices": "Privacy Choices",
+    "privacyChoicesDescription": "How to delete your data",
+    "reminders": "Reminders",
+    "remindersEnabled": "Enable Reminders",
+    "remindersEnabledDescription": "Get a reminder to update your diary",
+    "reminderInterval": "Reminder Interval",
+    "everyXHours": "Every {{count}} hours",
+    "quietHoursEnabled": "Enable Quiet Hours",
+    "quietHoursEnabledDescription": "No reminders during this time",
+    "reminderNotificationTitle": "Diary reminder",
+    "reminderNotificationBody": "Time to update your diary.",
+    "permissionRequired": "Permission Required",
+    "permissionRequiredDescription": "Turn on notifications in your phone's settings to get reminders.",
+    "importBackupSkipped": {
+      "one": "{{count}} damaged entry in the file couldn't be read and was left out.",
+      "other": "{{count}} damaged entries in the file couldn't be read and were left out."
+    },
+    "notificationsOff": "Notifications are off",
+    "notificationsOffDescription": "Reminders can't appear until you allow notifications for Eleva Diary in your phone's settings."
+  },
+  "urgency": {
+    "1": "None",
+    "2": "Mild",
+    "3": "Moderate",
+    "4": "Strong",
+    "5": "Urgent"
+  },
+  "time": {
+    "when": "When",
+    "date": "Date",
+    "time": "Time"
+  },
+  "detail": {
+    "editEntry": "Edit Entry",
+    "editUrination": "Edit Bathroom Visit",
+    "editFluid": "Edit Drink",
+    "editLeak": "Edit Leak",
+    "editHistory": "Edit History",
+    "edited": "Edited",
+    "changedFrom": "from",
+    "changedTo": "to",
+    "deleteConfirm": "Are you sure you want to delete this entry?",
+    "update": "Update",
+    "notFound": "This entry is no longer in your diary.",
+    "deleteEntry": "Delete Entry",
+    "leakage": "Leakage",
+    "pain": "Pain or discomfort"
+  },
+  "export": {
+    "title": "Export Data",
+    "dateRange": "Date Range",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "last7Days": "Last 7 days",
+    "last30Days": "Last 30 days",
+    "thisMonth": "This month",
+    "allTime": "All time",
+    "customRange": "Custom Range",
+    "format": "Format",
+    "csv": "CSV",
+    "csvDesc": "Spreadsheet",
+    "json": "JSON",
+    "jsonDesc": "Developer",
+    "pdf": "PDF",
+    "pdfDesc": "Easy to read",
+    "noEntries": "No entries in selected range",
+    "exportAndShare": "Export & Share",
+    "exporting": "Exporting…",
+    "error": "Couldn't export your data",
+    "fileUnavailable": "Couldn't create the export file on this device.",
+    "entryCount": {
+      "one": "{{count}} entry",
+      "other": "{{count}} entries"
+    }
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "Something unexpected happened. Please try again.",
+    "tryAgain": "Try Again",
+    "showDetails": "Show Details",
+    "hideDetails": "Hide Details",
+    "loadFailedTitle": "Couldn't open your diary",
+    "loadFailedDescription": "Your entries are still on this phone, but the app couldn't read them just now. Try again. If it keeps happening, restart your phone or write to support@eleva.care.",
+    "saveRefused": "This entry couldn't be saved. Check the values and try again.",
+    "saveFailedTitle": "Couldn't save your diary",
+    "saveFailedDescription": "Your latest changes may not be kept after the app closes. Free up some space on your phone, then make the change again.",
+    "startNew": "Start a New Diary",
+    "startNewConfirm": "The diary that can't be read stays on this phone as a recovery copy; it is not deleted. Start a new, empty diary?",
+    "startNewFailed": "Couldn't keep a copy of the diary, so nothing was changed. Try again later."
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Welcome to Eleva Diary",
+      "subtitle": "Your personal bladder diary",
+      "description": "Write down your bathroom visits, drinks and any leaks. Your diary stays on your phone."
+    },
+    "track": {
+      "title": "Easy Logging",
+      "subtitle": "Simple and quick",
+      "description": "Log bathroom visits, drinks and leaks in a few taps. Your streak shows how many days in a row you've logged."
+    },
+    "share": {
+      "title": "Share Your Diary",
+      "subtitle": "See your totals",
+      "description": "See daily totals and simple charts of what you logged, and export your diary as a PDF, CSV or JSON file to share if you choose."
+    },
+    "getStarted": "Get Started",
+    "next": "Next",
+    "skip": "Skip",
+    "acceptance": "By continuing, you accept the {{terms}}. See how your data is handled in the {{privacy}}."
+  },
+  "pdf": {
+    "title": "Bladder Diary",
+    "generatedBy": "Eleva Diary by Eleva Care",
+    "generatedOn": "Generated on",
+    "page": "Page",
+    "of": "of",
+    "time": "Time",
+    "fluidIntake": "Fluid Intake",
+    "type": "Type",
+    "ml": "ml",
+    "voidVolume": "Void Volume",
+    "urineLeaks": "Urine Leaks",
+    "drops": "Drops",
+    "moderate": "Med.",
+    "full": "Full",
+    "urgency": "Urg.",
+    "pain": "Pain",
+    "notes": "Notes",
+    "dailyTotal": "Daily Total:",
+    "voids": {
+      "one": "void",
+      "other": "voids"
+    },
+    "leaks": {
+      "one": "leak",
+      "other": "leaks"
+    },
+    "withPain": "with pain",
+    "fluidTypes": {
+      "water": "Water",
+      "coffee": "Coffee",
+      "tea": "Tea",
+      "juice": "Juice",
+      "alcohol": "Alcohol",
+      "other": "Other"
+    },
+    "volumes": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    }
+  },
+  "termsUpdate": {
+    "titleChanged": "The Terms of Use have changed",
+    "titleReview": "Please review the Terms of Use",
+    "body": "Please read the Terms of Use and tap Accept to accept them.",
+    "keepUsing": "You can keep using your diary in the meantime, and you can delete your data at any time with Clear All Data in Settings.",
+    "read": "Read the Terms of Use",
+    "accept": "Accept",
+    "later": "Not now"
+  },
+  "disclaimer": {
+    "text": "Eleva Diary is a personal diary. It is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a health professional about your symptoms."
+  },
+  "a11y": {
+    "forms": {
+      "urgencyValue": "{{value}} of 5",
+      "volumeSmallRange": "less than 100 millilitres",
+      "volumeMediumRange": "100 to 300 millilitres",
+      "volumeLargeRange": "more than 300 millilitres",
+      "amountValue": "{{amount}} millilitres",
+      "decreaseAmount": "Decrease by {{step}} millilitres",
+      "increaseAmount": "Increase by {{step}} millilitres",
+      "quickAmounts": "Common amounts"
+    },
+    "history": {
+      "entryCount": {
+        "one": "{{count}} entry",
+        "other": "{{count}} entries"
+      },
+      "voidCount": {
+        "one": "{{count}} bathroom visit",
+        "other": "{{count}} bathroom visits"
+      },
+      "leakCount": {
+        "one": "{{count}} leak",
+        "other": "{{count}} leaks"
+      },
+      "millilitres": {
+        "one": "{{count}} millilitre",
+        "other": "{{count}} millilitres"
+      },
+      "urgencyShort": "Urgency {{value}}",
+      "urgencyOfFive": "Urgency {{value}} of 5, {{description}}",
+      "withLeak": "with leak",
+      "note": "Note: {{notes}}",
+      "chooseDateHint": "Opens a calendar to choose a date",
+      "goToTodayHint": "Shows today's entries",
+      "previousWeek": "Previous week",
+      "nextWeek": "Next week"
+    },
+    "settings": {
+      "millilitres": "{{value}} millilitres",
+      "decreaseBy": "Decrease by {{amount}} ml",
+      "increaseBy": "Increase by {{amount}} ml",
+      "goalChange": "{{date}}, fluid target changed from {{from}} to {{to}}",
+      "pageOf": "Page {{page}} of {{total}}"
+    },
+    "today": {
+      "streak": {
+        "one": "Entries on {{count}} day in a row",
+        "other": "Entries on {{count}} days in a row"
+      },
+      "streakHint": "Shows the summary",
+      "statWithTarget": "{{label}}, {{value}} of {{target}} millilitres",
+      "statHint": "Shows options to view these entries in History or add one",
+      "periodPicker": "Summary period",
+      "timeRange": "from {{start}} to {{end}}",
+      "periodHint": "Opens this time of day in History",
+      "voids": {
+        "one": "{{count}} bathroom visit",
+        "other": "{{count}} bathroom visits"
+      },
+      "drinks": {
+        "one": "{{count}} drink, {{amount}} millilitres",
+        "other": "{{count}} drinks, {{amount}} millilitres"
+      },
+      "leaks": {
+        "one": "{{count}} leak",
+        "other": "{{count}} leaks"
+      },
+      "millilitres": "{{amount}} millilitres",
+      "weeklyChart": "Chart of bathroom visits and fluids for each of the last 7 days",
+      "monthlyChart": "Chart of the daily average of bathroom visits and fluids, week by week, for the last 30 days",
+      "fluidBalanceChart": "Chart of fluid intake and estimated output for each of the last 7 days",
+      "chartDay": "{{date}}: {{details}}",
+      "chartWeek": "Week from {{start}} to {{end}}: {{details}}",
+      "avgVoidsPerDay": "an average of {{count}} bathroom visits a day",
+      "avgFluidsPerDay": "an average of {{amount}} millilitres of fluids a day",
+      "intakeOutput": "intake {{intake}} millilitres, estimated output {{output}} millilitres",
+      "dayHint": "Opens this day in History",
+      "trendUp": "{{value}} more than the previous period",
+      "trendDown": "{{value}} less than the previous period",
+      "daysOf": "{{count}} of {{total}} days with entries",
+      "statFluids": "{{label}}, {{value}} millilitres"
+    }
+  },
+  "csv": {
+    "headers": {
+      "id": "ID",
+      "type": "Type",
+      "timestamp": "Date and time",
+      "date": "Date",
+      "time": "Time",
+      "volume": "Volume",
+      "volumeMl": "Volume (ml)",
+      "urgency": "Urgency",
+      "hadLeak": "Leak",
+      "hadPain": "Pain",
+      "drinkType": "Drink type",
+      "amountMl": "Amount (ml)",
+      "severity": "Leak amount",
+      "activity": "Activity",
+      "notes": "Notes"
+    },
+    "types": {
+      "urination": "Bathroom visit",
+      "fluid": "Drink",
+      "leak": "Leak"
+    }
+  }
+}
