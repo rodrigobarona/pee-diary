@@ -68,7 +68,7 @@ struct HistoryView: View {
 
     private var header: some View {
         VStack(spacing: 0) {
-            CalendarHeader(day: app.history.day, firstWeekday: app.formats.calendar.firstWeekday)
+            CalendarHeader(day: app.history.day, firstWeekday: app.formats.calendar.firstWeekday, isPlain: hasTwoPanes)
                 // A chosen first day of the week moves every page
                 .id(app.formats.calendar.firstWeekday)
             FilterChips()

@@ -129,7 +129,9 @@ final class DiaryTests: XCTestCase {
         app.item("goals-set-target").tap()
         app.buttons["Increase by 250 ml"].tap()
         app.buttons["Increase by 250 ml"].tap()
-        app.swipeDown(velocity: .fast)
+        // By its title: from the middle a swipe can press a button instead
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2))
+            .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
         XCTAssertTrue(app.buttons["Edit Fluid Target"].waitForExistence(timeout: 5))
         app.buttons["Edit Fluid Target"].firstMatch.tap()
         app.item("goals-history").tap()

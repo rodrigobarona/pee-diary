@@ -9,7 +9,11 @@ struct CalendarHeader: View {
     @State private var week: Day?
     @State private var picksDate = false
 
-    init(day: Day, firstWeekday: Int) {
+    /// Without its own background, beside another pane.
+    let isPlain: Bool
+
+    init(day: Day, firstWeekday: Int, isPlain: Bool) {
+        self.isPlain = isPlain
         _week = State(initialValue: day.startOfWeek(firstWeekday: firstWeekday))
     }
 
@@ -84,8 +88,8 @@ struct CalendarHeader: View {
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .padding(.bottom, Space.sm)
-        .background(Color.surface)
-        .overlay(alignment: .bottom) { RowSeparator(inset: 0) }
+        .background(isPlain ? Color.clear : .surface)
+        .overlay(alignment: .bottom) { if !isPlain { RowSeparator(inset: 0) } }
         .onChange(of: app.history.day) { _, day in
             let start = weeks.start(of: day)
             if week != start { withAnimation { week = start } }

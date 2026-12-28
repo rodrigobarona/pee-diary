@@ -60,13 +60,14 @@ struct ChoiceTiles<Value: Hashable>: View {
 struct DrinkPicker: View {
     @Environment(AppModel.self) private var app
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric private var narrowest: CGFloat = 96
     @Binding var selection: DrinkType
 
     var body: some View {
         let isRow = typeSize.isAccessibilitySize
         let layout = isRow ? AnyLayout(HStackLayout(spacing: Space.md)) : AnyLayout(VStackLayout(spacing: Space.sm))
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: min(narrowest, 260)), spacing: Space.sm)], spacing: Space.sm) {
+        // Columns that share the six drinks evenly
+        let columns = isRow ? 1 : typeSize > .xxLarge ? 2 : 3
+        LazyVGrid(columns: Array(repeating: GridItem(spacing: Space.sm), count: columns), spacing: Space.sm) {
             ForEach(DrinkType.allCases, id: \.self) { drink in
                 let isSelected = drink == selection
                 Button {
