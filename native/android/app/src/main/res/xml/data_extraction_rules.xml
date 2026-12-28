@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and later: the diary goes to a cloud backup only when that is
+     end-to-end encrypted. There is no <device-transfer> section, so moving to
+     a new phone keeps the diary. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true" />
+</data-extraction-rules>

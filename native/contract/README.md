@@ -52,6 +52,7 @@ These rules need storage or a screen, so each native app tests them itself. The 
 - The totals come once, after the day's last row, never on a page of their own. The page number and the disclaimer are on every page.
 - Line breaks the user typed in a note are kept.
 - Marks use one neutral colour. The report records; it does not rate.
+- The iPhone report is tagged for screen readers: title, language and table. Android's PDF writer cannot do that; its text can still be read, searched and copied.
 
 ### Different from the Expo report, on purpose
 
