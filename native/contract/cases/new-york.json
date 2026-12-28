@@ -1,0 +1,4056 @@
+{
+  "timeZone": "America/New_York",
+  "days": {
+    "dayOf": [
+      {
+        "instant": "2026-03-28T23:59:59.999Z",
+        "day": "2026-03-28"
+      },
+      {
+        "instant": "2026-03-29T00:30:00.000Z",
+        "day": "2026-03-28"
+      },
+      {
+        "instant": "2026-03-29T01:30:00.000Z",
+        "day": "2026-03-28"
+      },
+      {
+        "instant": "2026-10-25T00:30:00.000Z",
+        "day": "2026-10-24"
+      },
+      {
+        "instant": "2026-10-25T01:30:00.000Z",
+        "day": "2026-10-24"
+      },
+      {
+        "instant": "2026-11-11T00:30:00.000Z",
+        "day": "2026-11-10"
+      },
+      {
+        "instant": "2026-12-31T23:30:00.000Z",
+        "day": "2026-12-31"
+      },
+      {
+        "instant": "2027-01-01T04:59:59.000Z",
+        "day": "2026-12-31"
+      },
+      {
+        "instant": "2028-02-29T12:00:00.000Z",
+        "day": "2028-02-29"
+      }
+    ],
+    "startOf": [
+      {
+        "day": "2026-03-29",
+        "instant": "2026-03-29T04:00:00.000Z"
+      },
+      {
+        "day": "2026-10-25",
+        "instant": "2026-10-25T04:00:00.000Z"
+      },
+      {
+        "day": "2026-12-28",
+        "instant": "2026-12-28T05:00:00.000Z"
+      },
+      {
+        "day": "2028-02-29",
+        "instant": "2028-02-29T05:00:00.000Z"
+      }
+    ],
+    "add": [
+      {
+        "day": "2026-03-28",
+        "amount": 1,
+        "result": "2026-03-29"
+      },
+      {
+        "day": "2026-03-29",
+        "amount": 1,
+        "result": "2026-03-30"
+      },
+      {
+        "day": "2026-10-25",
+        "amount": 1,
+        "result": "2026-10-26"
+      },
+      {
+        "day": "2026-10-26",
+        "amount": -1,
+        "result": "2026-10-25"
+      },
+      {
+        "day": "2026-12-31",
+        "amount": 1,
+        "result": "2027-01-01"
+      },
+      {
+        "day": "2028-02-28",
+        "amount": 1,
+        "result": "2028-02-29"
+      },
+      {
+        "day": "2026-03-01",
+        "amount": -1,
+        "result": "2026-02-28"
+      },
+      {
+        "day": "2026-12-28",
+        "amount": -29,
+        "result": "2026-11-29"
+      }
+    ],
+    "valid": [
+      {
+        "text": "2026-12-28",
+        "valid": true
+      },
+      {
+        "text": "2026-02-29",
+        "valid": false
+      },
+      {
+        "text": "2028-02-29",
+        "valid": true
+      },
+      {
+        "text": "2026-13-01",
+        "valid": false
+      },
+      {
+        "text": "2026-1-1",
+        "valid": false
+      },
+      {
+        "text": "26-01-01",
+        "valid": false
+      },
+      {
+        "text": "",
+        "valid": false
+      }
+    ]
+  },
+  "streaks": [
+    {
+      "name": "empty diary",
+      "now": "2026-12-28T12:00:00.000Z",
+      "timestamps": [],
+      "expected": {
+        "currentStreak": 0,
+        "lastActiveDate": null
+      }
+    },
+    {
+      "name": "today only",
+      "now": "2026-12-28T12:00:00.000Z",
+      "timestamps": [
+        "2026-12-28T10:00:00.000Z"
+      ],
+      "expected": {
+        "currentStreak": 1,
+        "lastActiveDate": "2026-12-28"
+      }
+    },
+    {
+      "name": "yesterday still counts",
+      "now": "2026-12-28T12:00:00.000Z",
+      "timestamps": [
+        "2026-12-27T10:00:00.000Z",
+        "2026-12-26T10:00:00.000Z"
+      ],
+      "expected": {
+        "currentStreak": 2,
+        "lastActiveDate": "2026-12-27"
+      }
+    },
+    {
+      "name": "broken two days ago",
+      "now": "2026-12-28T12:00:00.000Z",
+      "timestamps": [
+        "2026-12-26T10:00:00.000Z",
+        "2026-12-25T10:00:00.000Z"
+      ],
+      "expected": {
+        "currentStreak": 0,
+        "lastActiveDate": "2026-12-26"
+      }
+    },
+    {
+      "name": "a gap ends it",
+      "now": "2026-12-28T12:00:00.000Z",
+      "timestamps": [
+        "2026-12-28T10:00:00.000Z",
+        "2026-12-27T10:00:00.000Z",
+        "2026-12-25T10:00:00.000Z"
+      ],
+      "expected": {
+        "currentStreak": 2,
+        "lastActiveDate": "2026-12-28"
+      }
+    },
+    {
+      "name": "several entries a day, out of order",
+      "now": "2026-12-28T12:00:00.000Z",
+      "timestamps": [
+        "2026-12-27T09:00:00.000Z",
+        "2026-12-28T10:00:00.000Z",
+        "2026-12-27T20:00:00.000Z",
+        "2026-12-26T10:00:00.000Z"
+      ],
+      "expected": {
+        "currentStreak": 3,
+        "lastActiveDate": "2026-12-28"
+      }
+    },
+    {
+      "name": "around midnight",
+      "now": "2026-12-28T00:30:00.000Z",
+      "timestamps": [
+        "2026-12-28T00:10:00.000Z",
+        "2026-12-26T23:50:00.000Z",
+        "2026-12-26T00:30:00.000Z"
+      ],
+      "expected": {
+        "currentStreak": 3,
+        "lastActiveDate": "2026-12-27"
+      }
+    },
+    {
+      "name": "across the spring clock change",
+      "now": "2026-03-30T12:00:00.000Z",
+      "timestamps": [
+        "2026-03-30T00:30:00.000Z",
+        "2026-03-29T00:30:00.000Z",
+        "2026-03-28T00:30:00.000Z",
+        "2026-03-27T12:00:00.000Z"
+      ],
+      "expected": {
+        "currentStreak": 3,
+        "lastActiveDate": "2026-03-29"
+      }
+    },
+    {
+      "name": "across the autumn clock change",
+      "now": "2026-10-26T12:00:00.000Z",
+      "timestamps": [
+        "2026-10-26T00:30:00.000Z",
+        "2026-10-25T00:30:00.000Z",
+        "2026-10-24T12:00:00.000Z"
+      ],
+      "expected": {
+        "currentStreak": 2,
+        "lastActiveDate": "2026-10-25"
+      }
+    },
+    {
+      "name": "across new year",
+      "now": "2027-01-01T12:00:00.000Z",
+      "timestamps": [
+        "2027-01-01T08:00:00.000Z",
+        "2026-12-31T08:00:00.000Z"
+      ],
+      "expected": {
+        "currentStreak": 2,
+        "lastActiveDate": "2027-01-01"
+      }
+    },
+    {
+      "name": "an entry in the future",
+      "now": "2026-12-28T12:00:00.000Z",
+      "timestamps": [
+        "2026-12-30T10:00:00.000Z",
+        "2026-12-28T10:00:00.000Z"
+      ],
+      "expected": {
+        "currentStreak": 1,
+        "lastActiveDate": "2026-12-28"
+      }
+    }
+  ],
+  "presets": [
+    {
+      "now": "2026-12-28T14:00:00.000Z",
+      "preset": "last7days",
+      "start": "2026-12-22T05:00:00.000Z",
+      "end": "2026-12-29T04:59:59.999Z",
+      "entryIds": [
+        "00000000-0000-4000-8000-000000000001",
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-000000000004"
+      ]
+    },
+    {
+      "now": "2026-12-28T14:00:00.000Z",
+      "preset": "last30days",
+      "start": "2026-11-29T05:00:00.000Z",
+      "end": "2026-12-29T04:59:59.999Z",
+      "entryIds": [
+        "00000000-0000-4000-8000-000000000001",
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-000000000004",
+        "00000000-0000-4000-8000-000000000005",
+        "00000000-0000-4000-8000-000000000006"
+      ]
+    },
+    {
+      "now": "2026-12-28T14:00:00.000Z",
+      "preset": "thisMonth",
+      "start": "2026-12-01T05:00:00.000Z",
+      "end": "2026-12-29T04:59:59.999Z",
+      "entryIds": [
+        "00000000-0000-4000-8000-000000000001",
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-000000000004"
+      ]
+    },
+    {
+      "now": "2026-12-28T14:00:00.000Z",
+      "preset": "allTime",
+      "start": "2026-03-28T04:00:00.000Z",
+      "end": "2026-12-29T04:59:59.999Z",
+      "entryIds": [
+        "00000000-0000-4000-8000-000000000001",
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-000000000004",
+        "00000000-0000-4000-8000-000000000005",
+        "00000000-0000-4000-8000-000000000006",
+        "00000000-0000-4000-8000-000000000007",
+        "00000000-0000-4000-8000-000000000008",
+        "00000000-0000-4000-8000-000000000009"
+      ]
+    },
+    {
+      "now": "2026-03-31T22:30:00.000Z",
+      "preset": "last7days",
+      "start": "2026-03-25T04:00:00.000Z",
+      "end": "2026-04-01T03:59:59.999Z",
+      "entryIds": [
+        "00000000-0000-4000-8000-000000000008",
+        "00000000-0000-4000-8000-000000000009"
+      ]
+    },
+    {
+      "now": "2026-03-31T22:30:00.000Z",
+      "preset": "last30days",
+      "start": "2026-03-02T05:00:00.000Z",
+      "end": "2026-04-01T03:59:59.999Z",
+      "entryIds": [
+        "00000000-0000-4000-8000-000000000008",
+        "00000000-0000-4000-8000-000000000009"
+      ]
+    },
+    {
+      "now": "2026-03-31T22:30:00.000Z",
+      "preset": "thisMonth",
+      "start": "2026-03-01T05:00:00.000Z",
+      "end": "2026-04-01T03:59:59.999Z",
+      "entryIds": [
+        "00000000-0000-4000-8000-000000000008",
+        "00000000-0000-4000-8000-000000000009"
+      ]
+    },
+    {
+      "now": "2026-03-31T22:30:00.000Z",
+      "preset": "allTime",
+      "start": "2026-03-28T04:00:00.000Z",
+      "end": "2026-04-01T03:59:59.999Z",
+      "entryIds": [
+        "00000000-0000-4000-8000-000000000008",
+        "00000000-0000-4000-8000-000000000009"
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "name": "never set",
+      "steps": [],
+      "expected": {
+        "goals": {
+          "fluidTarget": null
+        },
+        "goalHistory": []
+      },
+      "onDay": [
+        {
+          "day": "2026-12-28",
+          "fluidTarget": null
+        }
+      ]
+    },
+    {
+      "name": "set, changed, set to the same, removed",
+      "steps": [
+        {
+          "now": "2026-12-01T10:00:00.000Z",
+          "fluidTarget": 1500
+        },
+        {
+          "now": "2026-12-10T23:30:00.000Z",
+          "fluidTarget": 1750
+        },
+        {
+          "now": "2026-12-11T10:00:00.000Z",
+          "fluidTarget": 1750
+        },
+        {
+          "now": "2026-12-20T10:00:00.000Z",
+          "fluidTarget": null
+        }
+      ],
+      "expected": {
+        "goals": {
+          "fluidTarget": null
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-12-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1500
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1500
+              }
+            }
+          },
+          {
+            "changedAt": "2026-12-10T23:30:00.000Z",
+            "goals": {
+              "fluidTarget": 1750
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": 1500,
+                "to": 1750
+              }
+            }
+          },
+          {
+            "changedAt": "2026-12-20T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": null
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": 1750,
+                "to": null
+              }
+            }
+          }
+        ]
+      },
+      "onDay": [
+        {
+          "day": "2026-11-30",
+          "fluidTarget": null
+        },
+        {
+          "day": "2026-12-01",
+          "fluidTarget": 1500
+        },
+        {
+          "day": "2026-12-10",
+          "fluidTarget": 1750
+        },
+        {
+          "day": "2026-12-11",
+          "fluidTarget": 1750
+        },
+        {
+          "day": "2026-12-19",
+          "fluidTarget": 1750
+        },
+        {
+          "day": "2026-12-20",
+          "fluidTarget": null
+        },
+        {
+          "day": "2026-12-28",
+          "fluidTarget": null
+        }
+      ]
+    }
+  ],
+  "csv": [
+    {
+      "language": "en",
+      "labels": {
+        "headers": [
+          "ID",
+          "Type",
+          "Date and time",
+          "Date",
+          "Time",
+          "Volume",
+          "Volume (ml)",
+          "Urgency",
+          "Leak",
+          "Pain",
+          "Drink type",
+          "Amount (ml)",
+          "Leak amount",
+          "Activity",
+          "Notes"
+        ],
+        "yes": "Yes",
+        "no": "No",
+        "values": {
+          "type": {
+            "urination": "Bathroom visit",
+            "fluid": "Drink",
+            "leak": "Leak"
+          },
+          "volume": {
+            "small": "Small",
+            "medium": "Medium",
+            "large": "Large"
+          },
+          "drinkType": {
+            "water": "Water",
+            "coffee": "Coffee",
+            "tea": "Tea",
+            "juice": "Juice",
+            "alcohol": "Alcohol",
+            "other": "Other"
+          },
+          "severity": {
+            "drops": "Drops",
+            "moderate": "Medium",
+            "full": "Full"
+          },
+          "activity": {
+            "coughing": "Coughing",
+            "sneezing": "Sneezing",
+            "laughing": "Laughing",
+            "exercise": "Exercising",
+            "lifting": "Lifting",
+            "standing": "Standing up",
+            "walking": "Walking",
+            "sleeping": "Sleeping",
+            "other": "Other"
+          }
+        }
+      },
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "urination",
+          "volume": "large",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 420,
+          "notes": "Measured with the jug"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "timestamp": "2026-12-27T23:30:00.000Z",
+          "createdAt": "2026-12-27T23:30:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "coughing",
+          "notes": "Constipação, à noite"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "timestamp": "2026-12-28T00:20:00.000Z",
+          "createdAt": "2026-12-28T00:20:00.000Z",
+          "type": "urination",
+          "volume": "small",
+          "urgency": 5,
+          "hadLeak": true,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "timestamp": "2026-12-01T00:15:00.000Z",
+          "createdAt": "2026-12-01T00:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "alcohol",
+          "amount": 330.5,
+          "notes": "=SUM(A1:A2)"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "timestamp": "2026-11-30T12:00:00.000Z",
+          "createdAt": "2026-11-30T12:00:00.000Z",
+          "type": "fluid",
+          "drinkType": "other",
+          "amount": 250,
+          "notes": "Said \"less than <200 ml\", & went on\nsecond line"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000007",
+          "timestamp": "2026-10-25T00:30:00.000Z",
+          "createdAt": "2026-10-25T00:30:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 4
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000008",
+          "timestamp": "2026-03-29T01:30:00.000Z",
+          "createdAt": "2026-03-29T01:30:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "exercise",
+          "notes": "-5 today"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000009",
+          "timestamp": "2026-03-29T00:59:59.999Z",
+          "createdAt": "2026-03-29T00:59:59.999Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 1,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 90.25
+        }
+      ],
+      "expected": "﻿ID,Type,Date and time,Date,Time,Volume,Volume (ml),Urgency,Leak,Pain,Drink type,Amount (ml),Leak amount,Activity,Notes\r\n00000000-0000-4000-8000-000000000001,Bathroom visit,2026-12-28T07:10:00.000Z,2026-12-28,02:10,Large,420,2,No,No,,,,,Measured with the jug\r\n00000000-0000-4000-8000-000000000002,Drink,2026-12-28T08:15:00.000Z,2026-12-28,03:15,,,,,,Coffee,150,,,\r\n00000000-0000-4000-8000-000000000003,Leak,2026-12-27T23:30:00.000Z,2026-12-27,18:30,,,3,,,,,Medium,Coughing,\"Constipação, à noite\"\r\n00000000-0000-4000-8000-000000000004,Bathroom visit,2026-12-28T00:20:00.000Z,2026-12-27,19:20,Small,,5,Yes,Yes,,,,,\r\n00000000-0000-4000-8000-000000000005,Drink,2026-12-01T00:15:00.000Z,2026-11-30,19:15,,,,,,Alcohol,330.5,,,'=SUM(A1:A2)\r\n00000000-0000-4000-8000-000000000006,Drink,2026-11-30T12:00:00.000Z,2026-11-30,07:00,,,,,,Other,250,,,\"Said \"\"less than <200 ml\"\", & went on\nsecond line\"\r\n00000000-0000-4000-8000-000000000007,Leak,2026-10-25T00:30:00.000Z,2026-10-24,20:30,,,4,,,,,Full,,\r\n00000000-0000-4000-8000-000000000008,Leak,2026-03-29T01:30:00.000Z,2026-03-28,21:30,,,3,,,,,Drops,Exercising,'-5 today\r\n00000000-0000-4000-8000-000000000009,Bathroom visit,2026-03-29T00:59:59.999Z,2026-03-28,20:59,Medium,90.25,1,No,No,,,,,"
+    },
+    {
+      "language": "es",
+      "labels": {
+        "headers": [
+          "ID",
+          "Tipo",
+          "Fecha y hora",
+          "Fecha",
+          "Hora",
+          "Volumen",
+          "Volumen (ml)",
+          "Urgencia",
+          "Pérdida",
+          "Dolor",
+          "Tipo de bebida",
+          "Cantidad (ml)",
+          "Cantidad de la pérdida",
+          "Actividad",
+          "Notas"
+        ],
+        "yes": "Sí",
+        "no": "No",
+        "values": {
+          "type": {
+            "urination": "Micción",
+            "fluid": "Bebida",
+            "leak": "Pérdida"
+          },
+          "volume": {
+            "small": "Pequeño",
+            "medium": "Mediano",
+            "large": "Grande"
+          },
+          "drinkType": {
+            "water": "Agua",
+            "coffee": "Café",
+            "tea": "Té",
+            "juice": "Zumo",
+            "alcohol": "Alcohol",
+            "other": "Otro"
+          },
+          "severity": {
+            "drops": "Gotas",
+            "moderate": "Media",
+            "full": "Abundante"
+          },
+          "activity": {
+            "coughing": "Tosiendo",
+            "sneezing": "Estornudando",
+            "laughing": "Riendo",
+            "exercise": "Haciendo ejercicio",
+            "lifting": "Levantando peso",
+            "standing": "Al levantarse",
+            "walking": "Caminando",
+            "sleeping": "Durmiendo",
+            "other": "Otro"
+          }
+        }
+      },
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "urination",
+          "volume": "large",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 420,
+          "notes": "Measured with the jug"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "timestamp": "2026-12-27T23:30:00.000Z",
+          "createdAt": "2026-12-27T23:30:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "coughing",
+          "notes": "Constipação, à noite"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "timestamp": "2026-12-28T00:20:00.000Z",
+          "createdAt": "2026-12-28T00:20:00.000Z",
+          "type": "urination",
+          "volume": "small",
+          "urgency": 5,
+          "hadLeak": true,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "timestamp": "2026-12-01T00:15:00.000Z",
+          "createdAt": "2026-12-01T00:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "alcohol",
+          "amount": 330.5,
+          "notes": "=SUM(A1:A2)"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "timestamp": "2026-11-30T12:00:00.000Z",
+          "createdAt": "2026-11-30T12:00:00.000Z",
+          "type": "fluid",
+          "drinkType": "other",
+          "amount": 250,
+          "notes": "Said \"less than <200 ml\", & went on\nsecond line"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000007",
+          "timestamp": "2026-10-25T00:30:00.000Z",
+          "createdAt": "2026-10-25T00:30:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 4
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000008",
+          "timestamp": "2026-03-29T01:30:00.000Z",
+          "createdAt": "2026-03-29T01:30:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "exercise",
+          "notes": "-5 today"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000009",
+          "timestamp": "2026-03-29T00:59:59.999Z",
+          "createdAt": "2026-03-29T00:59:59.999Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 1,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 90.25
+        }
+      ],
+      "expected": "﻿ID,Tipo,Fecha y hora,Fecha,Hora,Volumen,Volumen (ml),Urgencia,Pérdida,Dolor,Tipo de bebida,Cantidad (ml),Cantidad de la pérdida,Actividad,Notas\r\n00000000-0000-4000-8000-000000000001,Micción,2026-12-28T07:10:00.000Z,2026-12-28,02:10,Grande,420,2,No,No,,,,,Measured with the jug\r\n00000000-0000-4000-8000-000000000002,Bebida,2026-12-28T08:15:00.000Z,2026-12-28,03:15,,,,,,Café,150,,,\r\n00000000-0000-4000-8000-000000000003,Pérdida,2026-12-27T23:30:00.000Z,2026-12-27,18:30,,,3,,,,,Media,Tosiendo,\"Constipação, à noite\"\r\n00000000-0000-4000-8000-000000000004,Micción,2026-12-28T00:20:00.000Z,2026-12-27,19:20,Pequeño,,5,Sí,Sí,,,,,\r\n00000000-0000-4000-8000-000000000005,Bebida,2026-12-01T00:15:00.000Z,2026-11-30,19:15,,,,,,Alcohol,330.5,,,'=SUM(A1:A2)\r\n00000000-0000-4000-8000-000000000006,Bebida,2026-11-30T12:00:00.000Z,2026-11-30,07:00,,,,,,Otro,250,,,\"Said \"\"less than <200 ml\"\", & went on\nsecond line\"\r\n00000000-0000-4000-8000-000000000007,Pérdida,2026-10-25T00:30:00.000Z,2026-10-24,20:30,,,4,,,,,Abundante,,\r\n00000000-0000-4000-8000-000000000008,Pérdida,2026-03-29T01:30:00.000Z,2026-03-28,21:30,,,3,,,,,Gotas,Haciendo ejercicio,'-5 today\r\n00000000-0000-4000-8000-000000000009,Micción,2026-03-29T00:59:59.999Z,2026-03-28,20:59,Mediano,90.25,1,No,No,,,,,"
+    },
+    {
+      "language": "pt",
+      "labels": {
+        "headers": [
+          "ID",
+          "Tipo",
+          "Data e hora",
+          "Data",
+          "Hora",
+          "Volume",
+          "Volume (ml)",
+          "Urgência",
+          "Perda",
+          "Dor",
+          "Tipo de bebida",
+          "Quantidade (ml)",
+          "Quantidade da perda",
+          "Atividade",
+          "Notas"
+        ],
+        "yes": "Sim",
+        "no": "Não",
+        "values": {
+          "type": {
+            "urination": "Micção",
+            "fluid": "Bebida",
+            "leak": "Perda"
+          },
+          "volume": {
+            "small": "Pequeno",
+            "medium": "Médio",
+            "large": "Grande"
+          },
+          "drinkType": {
+            "water": "Água",
+            "coffee": "Café",
+            "tea": "Chá",
+            "juice": "Sumo",
+            "alcohol": "Álcool",
+            "other": "Outro"
+          },
+          "severity": {
+            "drops": "Gotas",
+            "moderate": "Média",
+            "full": "Abundante"
+          },
+          "activity": {
+            "coughing": "A tossir",
+            "sneezing": "A espirrar",
+            "laughing": "A rir",
+            "exercise": "A fazer exercício",
+            "lifting": "A levantar peso",
+            "standing": "Ao levantar-se",
+            "walking": "A caminhar",
+            "sleeping": "A dormir",
+            "other": "Outro"
+          }
+        }
+      },
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "urination",
+          "volume": "large",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 420,
+          "notes": "Measured with the jug"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "timestamp": "2026-12-27T23:30:00.000Z",
+          "createdAt": "2026-12-27T23:30:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "coughing",
+          "notes": "Constipação, à noite"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "timestamp": "2026-12-28T00:20:00.000Z",
+          "createdAt": "2026-12-28T00:20:00.000Z",
+          "type": "urination",
+          "volume": "small",
+          "urgency": 5,
+          "hadLeak": true,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "timestamp": "2026-12-01T00:15:00.000Z",
+          "createdAt": "2026-12-01T00:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "alcohol",
+          "amount": 330.5,
+          "notes": "=SUM(A1:A2)"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "timestamp": "2026-11-30T12:00:00.000Z",
+          "createdAt": "2026-11-30T12:00:00.000Z",
+          "type": "fluid",
+          "drinkType": "other",
+          "amount": 250,
+          "notes": "Said \"less than <200 ml\", & went on\nsecond line"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000007",
+          "timestamp": "2026-10-25T00:30:00.000Z",
+          "createdAt": "2026-10-25T00:30:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 4
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000008",
+          "timestamp": "2026-03-29T01:30:00.000Z",
+          "createdAt": "2026-03-29T01:30:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "exercise",
+          "notes": "-5 today"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000009",
+          "timestamp": "2026-03-29T00:59:59.999Z",
+          "createdAt": "2026-03-29T00:59:59.999Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 1,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 90.25
+        }
+      ],
+      "expected": "﻿ID,Tipo,Data e hora,Data,Hora,Volume,Volume (ml),Urgência,Perda,Dor,Tipo de bebida,Quantidade (ml),Quantidade da perda,Atividade,Notas\r\n00000000-0000-4000-8000-000000000001,Micção,2026-12-28T07:10:00.000Z,2026-12-28,02:10,Grande,420,2,Não,Não,,,,,Measured with the jug\r\n00000000-0000-4000-8000-000000000002,Bebida,2026-12-28T08:15:00.000Z,2026-12-28,03:15,,,,,,Café,150,,,\r\n00000000-0000-4000-8000-000000000003,Perda,2026-12-27T23:30:00.000Z,2026-12-27,18:30,,,3,,,,,Média,A tossir,\"Constipação, à noite\"\r\n00000000-0000-4000-8000-000000000004,Micção,2026-12-28T00:20:00.000Z,2026-12-27,19:20,Pequeno,,5,Sim,Sim,,,,,\r\n00000000-0000-4000-8000-000000000005,Bebida,2026-12-01T00:15:00.000Z,2026-11-30,19:15,,,,,,Álcool,330.5,,,'=SUM(A1:A2)\r\n00000000-0000-4000-8000-000000000006,Bebida,2026-11-30T12:00:00.000Z,2026-11-30,07:00,,,,,,Outro,250,,,\"Said \"\"less than <200 ml\"\", & went on\nsecond line\"\r\n00000000-0000-4000-8000-000000000007,Perda,2026-10-25T00:30:00.000Z,2026-10-24,20:30,,,4,,,,,Abundante,,\r\n00000000-0000-4000-8000-000000000008,Perda,2026-03-29T01:30:00.000Z,2026-03-28,21:30,,,3,,,,,Gotas,A fazer exercício,'-5 today\r\n00000000-0000-4000-8000-000000000009,Micção,2026-03-29T00:59:59.999Z,2026-03-28,20:59,Médio,90.25,1,Não,Não,,,,,"
+    }
+  ],
+  "json": {
+    "now": "2026-12-28T09:41:00.000Z",
+    "entries": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 420,
+        "notes": "Measured with the jug"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "timestamp": "2026-12-28T08:15:00.000Z",
+        "createdAt": "2026-12-28T08:15:00.000Z",
+        "type": "fluid",
+        "drinkType": "coffee",
+        "amount": 150
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "timestamp": "2026-12-27T23:30:00.000Z",
+        "createdAt": "2026-12-27T23:30:00.000Z",
+        "type": "leak",
+        "severity": "moderate",
+        "urgency": 3,
+        "activity": "coughing",
+        "notes": "Constipação, à noite"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "timestamp": "2026-12-28T00:20:00.000Z",
+        "createdAt": "2026-12-28T00:20:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 5,
+        "hadLeak": true,
+        "hadPain": true
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "timestamp": "2026-12-01T00:15:00.000Z",
+        "createdAt": "2026-12-01T00:15:00.000Z",
+        "type": "fluid",
+        "drinkType": "alcohol",
+        "amount": 330.5,
+        "notes": "=SUM(A1:A2)"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000006",
+        "timestamp": "2026-11-30T12:00:00.000Z",
+        "createdAt": "2026-11-30T12:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "other",
+        "amount": 250,
+        "notes": "Said \"less than <200 ml\", & went on\nsecond line"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "timestamp": "2026-10-25T00:30:00.000Z",
+        "createdAt": "2026-10-25T00:30:00.000Z",
+        "type": "leak",
+        "severity": "full",
+        "urgency": 4
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000008",
+        "timestamp": "2026-03-29T01:30:00.000Z",
+        "createdAt": "2026-03-29T01:30:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3,
+        "activity": "exercise",
+        "notes": "-5 today"
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000009",
+        "timestamp": "2026-03-29T00:59:59.999Z",
+        "createdAt": "2026-03-29T00:59:59.999Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 1,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 90.25
+      }
+    ],
+    "expected": {
+      "exportDate": "2026-12-28T09:41:00.000Z",
+      "totalEntries": 9,
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "urination",
+          "volume": "large",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 420,
+          "notes": "Measured with the jug",
+          "formattedDate": "2026-12-28",
+          "formattedTime": "02:10:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 150,
+          "formattedDate": "2026-12-28",
+          "formattedTime": "03:15:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "timestamp": "2026-12-27T23:30:00.000Z",
+          "createdAt": "2026-12-27T23:30:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "coughing",
+          "notes": "Constipação, à noite",
+          "formattedDate": "2026-12-27",
+          "formattedTime": "18:30:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "timestamp": "2026-12-28T00:20:00.000Z",
+          "createdAt": "2026-12-28T00:20:00.000Z",
+          "type": "urination",
+          "volume": "small",
+          "urgency": 5,
+          "hadLeak": true,
+          "hadPain": true,
+          "formattedDate": "2026-12-27",
+          "formattedTime": "19:20:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "timestamp": "2026-12-01T00:15:00.000Z",
+          "createdAt": "2026-12-01T00:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "alcohol",
+          "amount": 330.5,
+          "notes": "=SUM(A1:A2)",
+          "formattedDate": "2026-11-30",
+          "formattedTime": "19:15:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "timestamp": "2026-11-30T12:00:00.000Z",
+          "createdAt": "2026-11-30T12:00:00.000Z",
+          "type": "fluid",
+          "drinkType": "other",
+          "amount": 250,
+          "notes": "Said \"less than <200 ml\", & went on\nsecond line",
+          "formattedDate": "2026-11-30",
+          "formattedTime": "07:00:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000007",
+          "timestamp": "2026-10-25T00:30:00.000Z",
+          "createdAt": "2026-10-25T00:30:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 4,
+          "formattedDate": "2026-10-24",
+          "formattedTime": "20:30:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000008",
+          "timestamp": "2026-03-29T01:30:00.000Z",
+          "createdAt": "2026-03-29T01:30:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "exercise",
+          "notes": "-5 today",
+          "formattedDate": "2026-03-28",
+          "formattedTime": "21:30:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000009",
+          "timestamp": "2026-03-29T00:59:59.999Z",
+          "createdAt": "2026-03-29T00:59:59.999Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 1,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 90.25,
+          "formattedDate": "2026-03-28",
+          "formattedTime": "20:59:59"
+        }
+      ]
+    }
+  },
+  "reports": [
+    {
+      "name": "every kind of entry",
+      "language": "en",
+      "device": {
+        "regionCode": "GB",
+        "uses24hourClock": true,
+        "firstWeekday": 2
+      },
+      "locale": "en-GB",
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "urination",
+          "volume": "large",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 420,
+          "notes": "Measured with the jug"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "timestamp": "2026-12-27T23:30:00.000Z",
+          "createdAt": "2026-12-27T23:30:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "coughing",
+          "notes": "Constipação, à noite"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "timestamp": "2026-12-28T00:20:00.000Z",
+          "createdAt": "2026-12-28T00:20:00.000Z",
+          "type": "urination",
+          "volume": "small",
+          "urgency": 5,
+          "hadLeak": true,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "timestamp": "2026-12-01T00:15:00.000Z",
+          "createdAt": "2026-12-01T00:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "alcohol",
+          "amount": 330.5,
+          "notes": "=SUM(A1:A2)"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "timestamp": "2026-11-30T12:00:00.000Z",
+          "createdAt": "2026-11-30T12:00:00.000Z",
+          "type": "fluid",
+          "drinkType": "other",
+          "amount": 250,
+          "notes": "Said \"less than <200 ml\", & went on\nsecond line"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000007",
+          "timestamp": "2026-10-25T00:30:00.000Z",
+          "createdAt": "2026-10-25T00:30:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 4
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000008",
+          "timestamp": "2026-03-29T01:30:00.000Z",
+          "createdAt": "2026-03-29T01:30:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "exercise",
+          "notes": "-5 today"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000009",
+          "timestamp": "2026-03-29T00:59:59.999Z",
+          "createdAt": "2026-03-29T00:59:59.999Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 1,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 90.25
+        }
+      ],
+      "days": [
+        {
+          "title": "Bladder Diary",
+          "date": "Saturday, 28 March 2026",
+          "headers": [
+            "Time",
+            "Fluid Intake",
+            "Void Volume",
+            "Urine Leaks",
+            "Urg. (1-5)",
+            "Pain",
+            "Notes",
+            "Type",
+            "ml",
+            "Drops",
+            "Med.",
+            "Full"
+          ],
+          "rows": [
+            [
+              "20:59",
+              "",
+              "",
+              "90.25 ml",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "21:30",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "",
+              "3",
+              "",
+              "-5 today"
+            ]
+          ],
+          "totals": {
+            "label": "Daily Total:",
+            "fluids": "0",
+            "voids": "1 void",
+            "leaks": "1 leak",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary is a personal diary. It is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a health professional about your symptoms."
+        },
+        {
+          "title": "Bladder Diary",
+          "date": "Saturday, 24 October 2026",
+          "headers": [
+            "Time",
+            "Fluid Intake",
+            "Void Volume",
+            "Urine Leaks",
+            "Urg. (1-5)",
+            "Pain",
+            "Notes",
+            "Type",
+            "ml",
+            "Drops",
+            "Med.",
+            "Full"
+          ],
+          "rows": [
+            [
+              "20:30",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "4",
+              "",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Daily Total:",
+            "fluids": "0",
+            "voids": "0 voids",
+            "leaks": "1 leak",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary is a personal diary. It is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a health professional about your symptoms."
+        },
+        {
+          "title": "Bladder Diary",
+          "date": "Monday, 30 November 2026",
+          "headers": [
+            "Time",
+            "Fluid Intake",
+            "Void Volume",
+            "Urine Leaks",
+            "Urg. (1-5)",
+            "Pain",
+            "Notes",
+            "Type",
+            "ml",
+            "Drops",
+            "Med.",
+            "Full"
+          ],
+          "rows": [
+            [
+              "07:00",
+              "Other",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Said \"less than <200 ml\", & went on\nsecond line"
+            ],
+            [
+              "19:15",
+              "Alcohol",
+              "330.5",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "=SUM(A1:A2)"
+            ]
+          ],
+          "totals": {
+            "label": "Daily Total:",
+            "fluids": "580.5",
+            "voids": "0 voids",
+            "leaks": "0 leaks",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary is a personal diary. It is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a health professional about your symptoms."
+        },
+        {
+          "title": "Bladder Diary",
+          "date": "Sunday, 27 December 2026",
+          "headers": [
+            "Time",
+            "Fluid Intake",
+            "Void Volume",
+            "Urine Leaks",
+            "Urg. (1-5)",
+            "Pain",
+            "Notes",
+            "Type",
+            "ml",
+            "Drops",
+            "Med.",
+            "Full"
+          ],
+          "rows": [
+            [
+              "18:30",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "3",
+              "",
+              "Constipação, à noite"
+            ],
+            [
+              "19:20",
+              "",
+              "",
+              "Small",
+              "X",
+              "",
+              "",
+              "5",
+              "X",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Daily Total:",
+            "fluids": "0",
+            "voids": "1 void",
+            "leaks": "1 leak",
+            "pain": "1 with pain"
+          },
+          "disclaimer": "Eleva Diary is a personal diary. It is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a health professional about your symptoms."
+        },
+        {
+          "title": "Bladder Diary",
+          "date": "Monday, 28 December 2026",
+          "headers": [
+            "Time",
+            "Fluid Intake",
+            "Void Volume",
+            "Urine Leaks",
+            "Urg. (1-5)",
+            "Pain",
+            "Notes",
+            "Type",
+            "ml",
+            "Drops",
+            "Med.",
+            "Full"
+          ],
+          "rows": [
+            [
+              "02:10",
+              "",
+              "",
+              "420 ml",
+              "",
+              "",
+              "",
+              "2",
+              "",
+              "Measured with the jug"
+            ],
+            [
+              "03:15",
+              "Coffee",
+              "150",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Daily Total:",
+            "fluids": "150",
+            "voids": "1 void",
+            "leaks": "0 leaks",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary is a personal diary. It is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a health professional about your symptoms."
+        }
+      ]
+    },
+    {
+      "name": "every kind of entry",
+      "language": "en",
+      "device": {
+        "regionCode": "US",
+        "uses24hourClock": false,
+        "firstWeekday": 2
+      },
+      "locale": "en-US",
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "urination",
+          "volume": "large",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 420,
+          "notes": "Measured with the jug"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "timestamp": "2026-12-27T23:30:00.000Z",
+          "createdAt": "2026-12-27T23:30:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "coughing",
+          "notes": "Constipação, à noite"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "timestamp": "2026-12-28T00:20:00.000Z",
+          "createdAt": "2026-12-28T00:20:00.000Z",
+          "type": "urination",
+          "volume": "small",
+          "urgency": 5,
+          "hadLeak": true,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "timestamp": "2026-12-01T00:15:00.000Z",
+          "createdAt": "2026-12-01T00:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "alcohol",
+          "amount": 330.5,
+          "notes": "=SUM(A1:A2)"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "timestamp": "2026-11-30T12:00:00.000Z",
+          "createdAt": "2026-11-30T12:00:00.000Z",
+          "type": "fluid",
+          "drinkType": "other",
+          "amount": 250,
+          "notes": "Said \"less than <200 ml\", & went on\nsecond line"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000007",
+          "timestamp": "2026-10-25T00:30:00.000Z",
+          "createdAt": "2026-10-25T00:30:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 4
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000008",
+          "timestamp": "2026-03-29T01:30:00.000Z",
+          "createdAt": "2026-03-29T01:30:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "exercise",
+          "notes": "-5 today"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000009",
+          "timestamp": "2026-03-29T00:59:59.999Z",
+          "createdAt": "2026-03-29T00:59:59.999Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 1,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 90.25
+        }
+      ],
+      "days": [
+        {
+          "title": "Bladder Diary",
+          "date": "Saturday, March 28, 2026",
+          "headers": [
+            "Time",
+            "Fluid Intake",
+            "Void Volume",
+            "Urine Leaks",
+            "Urg. (1-5)",
+            "Pain",
+            "Notes",
+            "Type",
+            "ml",
+            "Drops",
+            "Med.",
+            "Full"
+          ],
+          "rows": [
+            [
+              "8:59 PM",
+              "",
+              "",
+              "90.25 ml",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "9:30 PM",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "",
+              "3",
+              "",
+              "-5 today"
+            ]
+          ],
+          "totals": {
+            "label": "Daily Total:",
+            "fluids": "0",
+            "voids": "1 void",
+            "leaks": "1 leak",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary is a personal diary. It is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a health professional about your symptoms."
+        },
+        {
+          "title": "Bladder Diary",
+          "date": "Saturday, October 24, 2026",
+          "headers": [
+            "Time",
+            "Fluid Intake",
+            "Void Volume",
+            "Urine Leaks",
+            "Urg. (1-5)",
+            "Pain",
+            "Notes",
+            "Type",
+            "ml",
+            "Drops",
+            "Med.",
+            "Full"
+          ],
+          "rows": [
+            [
+              "8:30 PM",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "4",
+              "",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Daily Total:",
+            "fluids": "0",
+            "voids": "0 voids",
+            "leaks": "1 leak",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary is a personal diary. It is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a health professional about your symptoms."
+        },
+        {
+          "title": "Bladder Diary",
+          "date": "Monday, November 30, 2026",
+          "headers": [
+            "Time",
+            "Fluid Intake",
+            "Void Volume",
+            "Urine Leaks",
+            "Urg. (1-5)",
+            "Pain",
+            "Notes",
+            "Type",
+            "ml",
+            "Drops",
+            "Med.",
+            "Full"
+          ],
+          "rows": [
+            [
+              "7:00 AM",
+              "Other",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Said \"less than <200 ml\", & went on\nsecond line"
+            ],
+            [
+              "7:15 PM",
+              "Alcohol",
+              "330.5",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "=SUM(A1:A2)"
+            ]
+          ],
+          "totals": {
+            "label": "Daily Total:",
+            "fluids": "580.5",
+            "voids": "0 voids",
+            "leaks": "0 leaks",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary is a personal diary. It is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a health professional about your symptoms."
+        },
+        {
+          "title": "Bladder Diary",
+          "date": "Sunday, December 27, 2026",
+          "headers": [
+            "Time",
+            "Fluid Intake",
+            "Void Volume",
+            "Urine Leaks",
+            "Urg. (1-5)",
+            "Pain",
+            "Notes",
+            "Type",
+            "ml",
+            "Drops",
+            "Med.",
+            "Full"
+          ],
+          "rows": [
+            [
+              "6:30 PM",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "3",
+              "",
+              "Constipação, à noite"
+            ],
+            [
+              "7:20 PM",
+              "",
+              "",
+              "Small",
+              "X",
+              "",
+              "",
+              "5",
+              "X",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Daily Total:",
+            "fluids": "0",
+            "voids": "1 void",
+            "leaks": "1 leak",
+            "pain": "1 with pain"
+          },
+          "disclaimer": "Eleva Diary is a personal diary. It is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a health professional about your symptoms."
+        },
+        {
+          "title": "Bladder Diary",
+          "date": "Monday, December 28, 2026",
+          "headers": [
+            "Time",
+            "Fluid Intake",
+            "Void Volume",
+            "Urine Leaks",
+            "Urg. (1-5)",
+            "Pain",
+            "Notes",
+            "Type",
+            "ml",
+            "Drops",
+            "Med.",
+            "Full"
+          ],
+          "rows": [
+            [
+              "2:10 AM",
+              "",
+              "",
+              "420 ml",
+              "",
+              "",
+              "",
+              "2",
+              "",
+              "Measured with the jug"
+            ],
+            [
+              "3:15 AM",
+              "Coffee",
+              "150",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Daily Total:",
+            "fluids": "150",
+            "voids": "1 void",
+            "leaks": "0 leaks",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary is a personal diary. It is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a health professional about your symptoms."
+        }
+      ]
+    },
+    {
+      "name": "every kind of entry",
+      "language": "pt",
+      "device": {
+        "regionCode": "PT",
+        "uses24hourClock": true,
+        "firstWeekday": 2
+      },
+      "locale": "pt-PT",
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "urination",
+          "volume": "large",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 420,
+          "notes": "Measured with the jug"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "timestamp": "2026-12-27T23:30:00.000Z",
+          "createdAt": "2026-12-27T23:30:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "coughing",
+          "notes": "Constipação, à noite"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "timestamp": "2026-12-28T00:20:00.000Z",
+          "createdAt": "2026-12-28T00:20:00.000Z",
+          "type": "urination",
+          "volume": "small",
+          "urgency": 5,
+          "hadLeak": true,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "timestamp": "2026-12-01T00:15:00.000Z",
+          "createdAt": "2026-12-01T00:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "alcohol",
+          "amount": 330.5,
+          "notes": "=SUM(A1:A2)"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "timestamp": "2026-11-30T12:00:00.000Z",
+          "createdAt": "2026-11-30T12:00:00.000Z",
+          "type": "fluid",
+          "drinkType": "other",
+          "amount": 250,
+          "notes": "Said \"less than <200 ml\", & went on\nsecond line"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000007",
+          "timestamp": "2026-10-25T00:30:00.000Z",
+          "createdAt": "2026-10-25T00:30:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 4
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000008",
+          "timestamp": "2026-03-29T01:30:00.000Z",
+          "createdAt": "2026-03-29T01:30:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "exercise",
+          "notes": "-5 today"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000009",
+          "timestamp": "2026-03-29T00:59:59.999Z",
+          "createdAt": "2026-03-29T00:59:59.999Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 1,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 90.25
+        }
+      ],
+      "days": [
+        {
+          "title": "Diário miccional",
+          "date": "sábado, 28 de março de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micção",
+            "Perdas de urina",
+            "Urg. (1-5)",
+            "Dor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Méd.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "20:59",
+              "",
+              "",
+              "90.25 ml",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "21:30",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "",
+              "3",
+              "",
+              "-5 today"
+            ]
+          ],
+          "totals": {
+            "label": "Total diário:",
+            "fluids": "0",
+            "voids": "1 micção",
+            "leaks": "1 perda",
+            "pain": "-"
+          },
+          "disclaimer": "O Eleva Diary é um diário pessoal. Não é um dispositivo médico e não diagnostica, trata, cura nem previne qualquer doença. Fale com um profissional de saúde sobre os seus sintomas."
+        },
+        {
+          "title": "Diário miccional",
+          "date": "sábado, 24 de outubro de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micção",
+            "Perdas de urina",
+            "Urg. (1-5)",
+            "Dor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Méd.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "20:30",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "4",
+              "",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Total diário:",
+            "fluids": "0",
+            "voids": "0 micções",
+            "leaks": "1 perda",
+            "pain": "-"
+          },
+          "disclaimer": "O Eleva Diary é um diário pessoal. Não é um dispositivo médico e não diagnostica, trata, cura nem previne qualquer doença. Fale com um profissional de saúde sobre os seus sintomas."
+        },
+        {
+          "title": "Diário miccional",
+          "date": "segunda-feira, 30 de novembro de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micção",
+            "Perdas de urina",
+            "Urg. (1-5)",
+            "Dor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Méd.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "07:00",
+              "Outro",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Said \"less than <200 ml\", & went on\nsecond line"
+            ],
+            [
+              "19:15",
+              "Álcool",
+              "330.5",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "=SUM(A1:A2)"
+            ]
+          ],
+          "totals": {
+            "label": "Total diário:",
+            "fluids": "580.5",
+            "voids": "0 micções",
+            "leaks": "0 perdas",
+            "pain": "-"
+          },
+          "disclaimer": "O Eleva Diary é um diário pessoal. Não é um dispositivo médico e não diagnostica, trata, cura nem previne qualquer doença. Fale com um profissional de saúde sobre os seus sintomas."
+        },
+        {
+          "title": "Diário miccional",
+          "date": "domingo, 27 de dezembro de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micção",
+            "Perdas de urina",
+            "Urg. (1-5)",
+            "Dor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Méd.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "18:30",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "3",
+              "",
+              "Constipação, à noite"
+            ],
+            [
+              "19:20",
+              "",
+              "",
+              "Pequeno",
+              "X",
+              "",
+              "",
+              "5",
+              "X",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Total diário:",
+            "fluids": "0",
+            "voids": "1 micção",
+            "leaks": "1 perda",
+            "pain": "1 com dor"
+          },
+          "disclaimer": "O Eleva Diary é um diário pessoal. Não é um dispositivo médico e não diagnostica, trata, cura nem previne qualquer doença. Fale com um profissional de saúde sobre os seus sintomas."
+        },
+        {
+          "title": "Diário miccional",
+          "date": "segunda-feira, 28 de dezembro de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micção",
+            "Perdas de urina",
+            "Urg. (1-5)",
+            "Dor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Méd.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "02:10",
+              "",
+              "",
+              "420 ml",
+              "",
+              "",
+              "",
+              "2",
+              "",
+              "Measured with the jug"
+            ],
+            [
+              "03:15",
+              "Café",
+              "150",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Total diário:",
+            "fluids": "150",
+            "voids": "1 micção",
+            "leaks": "0 perdas",
+            "pain": "-"
+          },
+          "disclaimer": "O Eleva Diary é um diário pessoal. Não é um dispositivo médico e não diagnostica, trata, cura nem previne qualquer doença. Fale com um profissional de saúde sobre os seus sintomas."
+        }
+      ]
+    },
+    {
+      "name": "every kind of entry",
+      "language": "es",
+      "device": {
+        "regionCode": "ES",
+        "uses24hourClock": true,
+        "firstWeekday": 2
+      },
+      "locale": "es-ES",
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "urination",
+          "volume": "large",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 420,
+          "notes": "Measured with the jug"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "timestamp": "2026-12-27T23:30:00.000Z",
+          "createdAt": "2026-12-27T23:30:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "coughing",
+          "notes": "Constipação, à noite"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "timestamp": "2026-12-28T00:20:00.000Z",
+          "createdAt": "2026-12-28T00:20:00.000Z",
+          "type": "urination",
+          "volume": "small",
+          "urgency": 5,
+          "hadLeak": true,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "timestamp": "2026-12-01T00:15:00.000Z",
+          "createdAt": "2026-12-01T00:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "alcohol",
+          "amount": 330.5,
+          "notes": "=SUM(A1:A2)"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "timestamp": "2026-11-30T12:00:00.000Z",
+          "createdAt": "2026-11-30T12:00:00.000Z",
+          "type": "fluid",
+          "drinkType": "other",
+          "amount": 250,
+          "notes": "Said \"less than <200 ml\", & went on\nsecond line"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000007",
+          "timestamp": "2026-10-25T00:30:00.000Z",
+          "createdAt": "2026-10-25T00:30:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 4
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000008",
+          "timestamp": "2026-03-29T01:30:00.000Z",
+          "createdAt": "2026-03-29T01:30:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "exercise",
+          "notes": "-5 today"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000009",
+          "timestamp": "2026-03-29T00:59:59.999Z",
+          "createdAt": "2026-03-29T00:59:59.999Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 1,
+          "hadLeak": false,
+          "hadPain": false,
+          "volumeMl": 90.25
+        }
+      ],
+      "days": [
+        {
+          "title": "Diario miccional",
+          "date": "sábado, 28 de marzo de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micción",
+            "Pérdidas de orina",
+            "Urg. (1-5)",
+            "Dolor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Med.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "20:59",
+              "",
+              "",
+              "90.25 ml",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "21:30",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "",
+              "3",
+              "",
+              "-5 today"
+            ]
+          ],
+          "totals": {
+            "label": "Total diario:",
+            "fluids": "0",
+            "voids": "1 micción",
+            "leaks": "1 pérdida",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary es un diario personal. No es un producto sanitario y no diagnostica, trata, cura ni previene ninguna afección. Consulta a un profesional de la salud sobre tus síntomas."
+        },
+        {
+          "title": "Diario miccional",
+          "date": "sábado, 24 de octubre de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micción",
+            "Pérdidas de orina",
+            "Urg. (1-5)",
+            "Dolor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Med.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "20:30",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "4",
+              "",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Total diario:",
+            "fluids": "0",
+            "voids": "0 micciones",
+            "leaks": "1 pérdida",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary es un diario personal. No es un producto sanitario y no diagnostica, trata, cura ni previene ninguna afección. Consulta a un profesional de la salud sobre tus síntomas."
+        },
+        {
+          "title": "Diario miccional",
+          "date": "lunes, 30 de noviembre de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micción",
+            "Pérdidas de orina",
+            "Urg. (1-5)",
+            "Dolor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Med.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "07:00",
+              "Otro",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "Said \"less than <200 ml\", & went on\nsecond line"
+            ],
+            [
+              "19:15",
+              "Alcohol",
+              "330.5",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "=SUM(A1:A2)"
+            ]
+          ],
+          "totals": {
+            "label": "Total diario:",
+            "fluids": "580.5",
+            "voids": "0 micciones",
+            "leaks": "0 pérdidas",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary es un diario personal. No es un producto sanitario y no diagnostica, trata, cura ni previene ninguna afección. Consulta a un profesional de la salud sobre tus síntomas."
+        },
+        {
+          "title": "Diario miccional",
+          "date": "domingo, 27 de diciembre de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micción",
+            "Pérdidas de orina",
+            "Urg. (1-5)",
+            "Dolor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Med.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "18:30",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "3",
+              "",
+              "Constipação, à noite"
+            ],
+            [
+              "19:20",
+              "",
+              "",
+              "Pequeño",
+              "X",
+              "",
+              "",
+              "5",
+              "X",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Total diario:",
+            "fluids": "0",
+            "voids": "1 micción",
+            "leaks": "1 pérdida",
+            "pain": "1 con dolor"
+          },
+          "disclaimer": "Eleva Diary es un diario personal. No es un producto sanitario y no diagnostica, trata, cura ni previene ninguna afección. Consulta a un profesional de la salud sobre tus síntomas."
+        },
+        {
+          "title": "Diario miccional",
+          "date": "lunes, 28 de diciembre de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micción",
+            "Pérdidas de orina",
+            "Urg. (1-5)",
+            "Dolor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Med.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "02:10",
+              "",
+              "",
+              "420 ml",
+              "",
+              "",
+              "",
+              "2",
+              "",
+              "Measured with the jug"
+            ],
+            [
+              "03:15",
+              "Café",
+              "150",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Total diario:",
+            "fluids": "150",
+            "voids": "1 micción",
+            "leaks": "0 pérdidas",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary es un diario personal. No es un producto sanitario y no diagnostica, trata, cura ni previene ninguna afección. Consulta a un profesional de la salud sobre tus síntomas."
+        }
+      ]
+    },
+    {
+      "name": "a day longer than a page",
+      "language": "pt",
+      "device": {
+        "regionCode": "PT",
+        "uses24hourClock": true,
+        "firstWeekday": 2
+      },
+      "locale": "pt-PT",
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000100",
+          "timestamp": "2026-12-20T06:00:00.000Z",
+          "createdAt": "2026-12-20T06:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 1,
+          "hadLeak": false,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000101",
+          "timestamp": "2026-12-20T06:15:00.000Z",
+          "createdAt": "2026-12-20T06:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 100
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000102",
+          "timestamp": "2026-12-20T06:30:00.000Z",
+          "createdAt": "2026-12-20T06:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000103",
+          "timestamp": "2026-12-20T06:45:00.000Z",
+          "createdAt": "2026-12-20T06:45:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000104",
+          "timestamp": "2026-12-20T07:00:00.000Z",
+          "createdAt": "2026-12-20T07:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000105",
+          "timestamp": "2026-12-20T07:15:00.000Z",
+          "createdAt": "2026-12-20T07:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 300
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000106",
+          "timestamp": "2026-12-20T07:30:00.000Z",
+          "createdAt": "2026-12-20T07:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 50
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000107",
+          "timestamp": "2026-12-20T07:45:00.000Z",
+          "createdAt": "2026-12-20T07:45:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000108",
+          "timestamp": "2026-12-20T08:00:00.000Z",
+          "createdAt": "2026-12-20T08:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 3,
+          "hadLeak": false,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000109",
+          "timestamp": "2026-12-20T08:15:00.000Z",
+          "createdAt": "2026-12-20T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 200
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000110",
+          "timestamp": "2026-12-20T08:30:00.000Z",
+          "createdAt": "2026-12-20T08:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 250
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000111",
+          "timestamp": "2026-12-20T08:45:00.000Z",
+          "createdAt": "2026-12-20T08:45:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000112",
+          "timestamp": "2026-12-20T09:00:00.000Z",
+          "createdAt": "2026-12-20T09:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 4,
+          "hadLeak": false,
+          "hadPain": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000113",
+          "timestamp": "2026-12-20T09:15:00.000Z",
+          "createdAt": "2026-12-20T09:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 100
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000114",
+          "timestamp": "2026-12-20T09:30:00.000Z",
+          "createdAt": "2026-12-20T09:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000115",
+          "timestamp": "2026-12-20T09:45:00.000Z",
+          "createdAt": "2026-12-20T09:45:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000116",
+          "timestamp": "2026-12-20T10:00:00.000Z",
+          "createdAt": "2026-12-20T10:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 5,
+          "hadLeak": false,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000117",
+          "timestamp": "2026-12-20T10:15:00.000Z",
+          "createdAt": "2026-12-20T10:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 300
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000118",
+          "timestamp": "2026-12-20T10:30:00.000Z",
+          "createdAt": "2026-12-20T10:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 50
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000119",
+          "timestamp": "2026-12-20T10:45:00.000Z",
+          "createdAt": "2026-12-20T10:45:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000120",
+          "timestamp": "2026-12-20T11:00:00.000Z",
+          "createdAt": "2026-12-20T11:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 1,
+          "hadLeak": false,
+          "hadPain": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000121",
+          "timestamp": "2026-12-20T11:15:00.000Z",
+          "createdAt": "2026-12-20T11:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 200
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000122",
+          "timestamp": "2026-12-20T11:30:00.000Z",
+          "createdAt": "2026-12-20T11:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 250
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000123",
+          "timestamp": "2026-12-20T11:45:00.000Z",
+          "createdAt": "2026-12-20T11:45:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000124",
+          "timestamp": "2026-12-20T12:00:00.000Z",
+          "createdAt": "2026-12-20T12:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000125",
+          "timestamp": "2026-12-20T12:15:00.000Z",
+          "createdAt": "2026-12-20T12:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 100
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000126",
+          "timestamp": "2026-12-20T12:30:00.000Z",
+          "createdAt": "2026-12-20T12:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000127",
+          "timestamp": "2026-12-20T12:45:00.000Z",
+          "createdAt": "2026-12-20T12:45:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000128",
+          "timestamp": "2026-12-20T13:00:00.000Z",
+          "createdAt": "2026-12-20T13:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 3,
+          "hadLeak": false,
+          "hadPain": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000129",
+          "timestamp": "2026-12-20T13:15:00.000Z",
+          "createdAt": "2026-12-20T13:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 300
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000130",
+          "timestamp": "2026-12-20T13:30:00.000Z",
+          "createdAt": "2026-12-20T13:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 50
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000131",
+          "timestamp": "2026-12-20T13:45:00.000Z",
+          "createdAt": "2026-12-20T13:45:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000132",
+          "timestamp": "2026-12-20T14:00:00.000Z",
+          "createdAt": "2026-12-20T14:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 4,
+          "hadLeak": false,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000133",
+          "timestamp": "2026-12-20T14:15:00.000Z",
+          "createdAt": "2026-12-20T14:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 200
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000134",
+          "timestamp": "2026-12-20T14:30:00.000Z",
+          "createdAt": "2026-12-20T14:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 250
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000135",
+          "timestamp": "2026-12-20T14:45:00.000Z",
+          "createdAt": "2026-12-20T14:45:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000136",
+          "timestamp": "2026-12-20T15:00:00.000Z",
+          "createdAt": "2026-12-20T15:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 5,
+          "hadLeak": false,
+          "hadPain": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000137",
+          "timestamp": "2026-12-20T15:15:00.000Z",
+          "createdAt": "2026-12-20T15:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 100
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000138",
+          "timestamp": "2026-12-20T15:30:00.000Z",
+          "createdAt": "2026-12-20T15:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000139",
+          "timestamp": "2026-12-20T15:45:00.000Z",
+          "createdAt": "2026-12-20T15:45:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000140",
+          "timestamp": "2026-12-20T16:00:00.000Z",
+          "createdAt": "2026-12-20T16:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 1,
+          "hadLeak": false,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000141",
+          "timestamp": "2026-12-20T16:15:00.000Z",
+          "createdAt": "2026-12-20T16:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 300
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000142",
+          "timestamp": "2026-12-20T16:30:00.000Z",
+          "createdAt": "2026-12-20T16:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 50
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000143",
+          "timestamp": "2026-12-20T16:45:00.000Z",
+          "createdAt": "2026-12-20T16:45:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000144",
+          "timestamp": "2026-12-20T17:00:00.000Z",
+          "createdAt": "2026-12-20T17:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000145",
+          "timestamp": "2026-12-20T17:15:00.000Z",
+          "createdAt": "2026-12-20T17:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 200
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000146",
+          "timestamp": "2026-12-20T17:30:00.000Z",
+          "createdAt": "2026-12-20T17:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 250
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000147",
+          "timestamp": "2026-12-20T17:45:00.000Z",
+          "createdAt": "2026-12-20T17:45:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000148",
+          "timestamp": "2026-12-20T18:00:00.000Z",
+          "createdAt": "2026-12-20T18:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 3,
+          "hadLeak": false,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000149",
+          "timestamp": "2026-12-20T18:15:00.000Z",
+          "createdAt": "2026-12-20T18:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 100
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000150",
+          "timestamp": "2026-12-20T18:30:00.000Z",
+          "createdAt": "2026-12-20T18:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000151",
+          "timestamp": "2026-12-20T18:45:00.000Z",
+          "createdAt": "2026-12-20T18:45:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000152",
+          "timestamp": "2026-12-20T19:00:00.000Z",
+          "createdAt": "2026-12-20T19:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 4,
+          "hadLeak": false,
+          "hadPain": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000153",
+          "timestamp": "2026-12-20T19:15:00.000Z",
+          "createdAt": "2026-12-20T19:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 300
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000154",
+          "timestamp": "2026-12-20T19:30:00.000Z",
+          "createdAt": "2026-12-20T19:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 50
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000155",
+          "timestamp": "2026-12-20T19:45:00.000Z",
+          "createdAt": "2026-12-20T19:45:00.000Z",
+          "type": "leak",
+          "severity": "moderate",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000156",
+          "timestamp": "2026-12-20T20:00:00.000Z",
+          "createdAt": "2026-12-20T20:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 5,
+          "hadLeak": false,
+          "hadPain": true
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000157",
+          "timestamp": "2026-12-20T20:15:00.000Z",
+          "createdAt": "2026-12-20T20:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 200
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000158",
+          "timestamp": "2026-12-20T20:30:00.000Z",
+          "createdAt": "2026-12-20T20:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 250
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000159",
+          "timestamp": "2026-12-20T20:45:00.000Z",
+          "createdAt": "2026-12-20T20:45:00.000Z",
+          "type": "leak",
+          "severity": "full",
+          "urgency": 3,
+          "activity": "walking"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000160",
+          "timestamp": "2026-12-20T21:00:00.000Z",
+          "createdAt": "2026-12-20T21:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 1,
+          "hadLeak": false,
+          "hadPain": false
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000161",
+          "timestamp": "2026-12-20T21:15:00.000Z",
+          "createdAt": "2026-12-20T21:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "coffee",
+          "amount": 100
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000162",
+          "timestamp": "2026-12-20T21:30:00.000Z",
+          "createdAt": "2026-12-20T21:30:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 150
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000163",
+          "timestamp": "2026-12-20T21:45:00.000Z",
+          "createdAt": "2026-12-20T21:45:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "walking"
+        }
+      ],
+      "days": [
+        {
+          "title": "Diário miccional",
+          "date": "domingo, 20 de dezembro de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micção",
+            "Perdas de urina",
+            "Urg. (1-5)",
+            "Dor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Méd.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "01:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "1",
+              "X",
+              ""
+            ],
+            [
+              "01:15",
+              "Café",
+              "100",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "01:30",
+              "Chá",
+              "150",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "01:45",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "02:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "2",
+              "",
+              ""
+            ],
+            [
+              "02:15",
+              "Café",
+              "300",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "02:30",
+              "Chá",
+              "50",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "02:45",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "03:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "3",
+              "X",
+              ""
+            ],
+            [
+              "03:15",
+              "Café",
+              "200",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "03:30",
+              "Chá",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "03:45",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "04:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "4",
+              "",
+              ""
+            ],
+            [
+              "04:15",
+              "Café",
+              "100",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "04:30",
+              "Chá",
+              "150",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "04:45",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "05:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "5",
+              "X",
+              ""
+            ],
+            [
+              "05:15",
+              "Café",
+              "300",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "05:30",
+              "Chá",
+              "50",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "05:45",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "06:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "06:15",
+              "Café",
+              "200",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "06:30",
+              "Chá",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "06:45",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "07:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "2",
+              "X",
+              ""
+            ],
+            [
+              "07:15",
+              "Café",
+              "100",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "07:30",
+              "Chá",
+              "150",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "07:45",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "08:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "08:15",
+              "Café",
+              "300",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "08:30",
+              "Chá",
+              "50",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "08:45",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "09:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "4",
+              "X",
+              ""
+            ],
+            [
+              "09:15",
+              "Café",
+              "200",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "09:30",
+              "Chá",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "09:45",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "10:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "5",
+              "",
+              ""
+            ],
+            [
+              "10:15",
+              "Café",
+              "100",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "10:30",
+              "Chá",
+              "150",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "10:45",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "11:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "1",
+              "X",
+              ""
+            ],
+            [
+              "11:15",
+              "Café",
+              "300",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "11:30",
+              "Chá",
+              "50",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "11:45",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "12:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "2",
+              "",
+              ""
+            ],
+            [
+              "12:15",
+              "Café",
+              "200",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "12:30",
+              "Chá",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "12:45",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "13:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "3",
+              "X",
+              ""
+            ],
+            [
+              "13:15",
+              "Café",
+              "100",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "13:30",
+              "Chá",
+              "150",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "13:45",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "14:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "4",
+              "",
+              ""
+            ],
+            [
+              "14:15",
+              "Café",
+              "300",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "14:30",
+              "Chá",
+              "50",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "14:45",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "15:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "5",
+              "X",
+              ""
+            ],
+            [
+              "15:15",
+              "Café",
+              "200",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "15:30",
+              "Chá",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "15:45",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "X",
+              "3",
+              "",
+              ""
+            ],
+            [
+              "16:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              ""
+            ],
+            [
+              "16:15",
+              "Café",
+              "100",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "16:30",
+              "Chá",
+              "150",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "16:45",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "",
+              "3",
+              "",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Total diário:",
+            "fluids": "5500",
+            "voids": "16 micções",
+            "leaks": "16 perdas",
+            "pain": "8 com dor"
+          },
+          "disclaimer": "O Eleva Diary é um diário pessoal. Não é um dispositivo médico e não diagnostica, trata, cura nem previne qualquer doença. Fale com um profissional de saúde sobre os seus sintomas."
+        }
+      ]
+    },
+    {
+      "name": "a note longer than a page",
+      "language": "pt",
+      "device": {
+        "regionCode": "PT",
+        "uses24hourClock": true,
+        "firstWeekday": 2
+      },
+      "locale": "pt-PT",
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000300",
+          "timestamp": "2026-12-21T10:00:00.000Z",
+          "createdAt": "2026-12-21T10:00:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000301",
+          "timestamp": "2026-12-21T11:00:00.000Z",
+          "createdAt": "2026-12-21T11:00:00.000Z",
+          "type": "urination",
+          "volume": "medium",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": false,
+          "notes": "1. Voltei a acordar durante a noite e registei tudo no diário. 2. Voltei a acordar durante a noite e registei tudo no diário. 3. Voltei a acordar durante a noite e registei tudo no diário. 4. Voltei a acordar durante a noite e registei tudo no diário. 5. Voltei a acordar durante a noite e registei tudo no diário. 6. Voltei a acordar durante a noite e registei tudo no diário. 7. Voltei a acordar durante a noite e registei tudo no diário. 8. Voltei a acordar durante a noite e registei tudo no diário. 9. Voltei a acordar durante a noite e registei tudo no diário. 10. Voltei a acordar durante a noite e registei tudo no diário. 11. Voltei a acordar durante a noite e registei tudo no diário. 12. Voltei a acordar durante a noite e registei tudo no diário. 13. Voltei a acordar durante a noite e registei tudo no diário. 14. Voltei a acordar durante a noite e registei tudo no diário. 15. Voltei a acordar durante a noite e registei tudo no diário. 16. Voltei a acordar durante a noite e registei tudo no diário. 17. Voltei a acordar durante a noite e registei tudo no diário. 18. Voltei a acordar durante a noite e registei tudo no diário. 19. Voltei a acordar durante a noite e registei tudo no diário. 20. Voltei a acordar durante a noite e registei tudo no diário. 21. Voltei a acordar durante a noite e registei tudo no diário. 22. Voltei a acordar durante a noite e registei tudo no diário. 23. Voltei a acordar durante a noite e registei tudo no diário. 24. Voltei a acordar durante a noite e registei tudo no diário. 25. Voltei a acordar durante a noite e registei tudo no diário. 26. Voltei a acordar durante a noite e registei tudo no diário. 27. Voltei a acordar durante a noite e registei tudo no diário. 28. Voltei a acordar durante a noite e registei tudo no diário. 29. Voltei a acordar durante a noite e registei tudo no diário. 30. Voltei a acordar durante a noite e registei tudo no diário. 31. Voltei a acordar durante a noite e registei tudo no diário. 32. Voltei a acordar durante a noite e registei tudo no diário. 33. Voltei a acordar durante a noite e registei tudo no diário. 34. Voltei a acordar durante a noite e registei tudo no diário. 35. Voltei a acordar durante a noite e registei tudo no diário. 36. Voltei a acordar durante a noite e registei tudo no diário. 37. Voltei a acordar durante a noite e registei tudo no diário. 38. Voltei a acordar durante a noite e registei tudo no diário. 39. Voltei a acordar durante a noite e registei tudo no diário. 40. Voltei a acordar durante a noite e registei tudo no diário. 41. Voltei a acordar durante a noite e registei tudo no diário. 42. Voltei a acordar durante a noite e registei tudo no diário. 43. Voltei a acordar durante a noite e registei tudo no diário. 44. Voltei a acordar durante a noite e registei tudo no diário. 45. Voltei a acordar durante a noite e registei tudo no diário. 46. Voltei a acordar durante a noite e registei tudo no diário. 47. Voltei a acordar durante a noite e registei tudo no diário. 48. Voltei a acordar durante a noite e registei tudo no diário. 49. Voltei a acordar durante a noite e registei tudo no diário. 50. Voltei a acordar durante a noite e registei tudo no diário. 51. Voltei a acordar durante a noite e registei tudo no diário. 52. Voltei a acordar durante a noite e registei tudo no diário. 53. Voltei a acordar durante a noite e registei tudo no diário. 54. Voltei a acordar durante a noite e registei tudo no diário. 55. Voltei a acordar durante a noite e registei tudo no diário. 56. Voltei a acordar durante a noite e registei tudo no diário. 57. Voltei a acordar durante a noite e registei tudo no diário. 58. Voltei a acordar durante a noite e registei tudo no diário. 59. Voltei a acordar durante a noite e registei tudo no diário. 60. Voltei a acordar durante a noite e registei tudo no diário."
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000302",
+          "timestamp": "2026-12-21T12:00:00.000Z",
+          "createdAt": "2026-12-21T12:00:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "notes": "umapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolonga"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000303",
+          "timestamp": "2026-12-22T10:00:00.000Z",
+          "createdAt": "2026-12-22T10:00:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250
+        }
+      ],
+      "days": [
+        {
+          "title": "Diário miccional",
+          "date": "segunda-feira, 21 de dezembro de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micção",
+            "Perdas de urina",
+            "Urg. (1-5)",
+            "Dor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Méd.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "05:00",
+              "Água",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "06:00",
+              "",
+              "",
+              "Médio",
+              "",
+              "",
+              "",
+              "2",
+              "",
+              "1. Voltei a acordar durante a noite e registei tudo no diário. 2. Voltei a acordar durante a noite e registei tudo no diário. 3. Voltei a acordar durante a noite e registei tudo no diário. 4. Voltei a acordar durante a noite e registei tudo no diário. 5. Voltei a acordar durante a noite e registei tudo no diário. 6. Voltei a acordar durante a noite e registei tudo no diário. 7. Voltei a acordar durante a noite e registei tudo no diário. 8. Voltei a acordar durante a noite e registei tudo no diário. 9. Voltei a acordar durante a noite e registei tudo no diário. 10. Voltei a acordar durante a noite e registei tudo no diário. 11. Voltei a acordar durante a noite e registei tudo no diário. 12. Voltei a acordar durante a noite e registei tudo no diário. 13. Voltei a acordar durante a noite e registei tudo no diário. 14. Voltei a acordar durante a noite e registei tudo no diário. 15. Voltei a acordar durante a noite e registei tudo no diário. 16. Voltei a acordar durante a noite e registei tudo no diário. 17. Voltei a acordar durante a noite e registei tudo no diário. 18. Voltei a acordar durante a noite e registei tudo no diário. 19. Voltei a acordar durante a noite e registei tudo no diário. 20. Voltei a acordar durante a noite e registei tudo no diário. 21. Voltei a acordar durante a noite e registei tudo no diário. 22. Voltei a acordar durante a noite e registei tudo no diário. 23. Voltei a acordar durante a noite e registei tudo no diário. 24. Voltei a acordar durante a noite e registei tudo no diário. 25. Voltei a acordar durante a noite e registei tudo no diário. 26. Voltei a acordar durante a noite e registei tudo no diário. 27. Voltei a acordar durante a noite e registei tudo no diário. 28. Voltei a acordar durante a noite e registei tudo no diário. 29. Voltei a acordar durante a noite e registei tudo no diário. 30. Voltei a acordar durante a noite e registei tudo no diário. 31. Voltei a acordar durante a noite e registei tudo no diário. 32. Voltei a acordar durante a noite e registei tudo no diário. 33. Voltei a acordar durante a noite e registei tudo no diário. 34. Voltei a acordar durante a noite e registei tudo no diário. 35. Voltei a acordar durante a noite e registei tudo no diário. 36. Voltei a acordar durante a noite e registei tudo no diário. 37. Voltei a acordar durante a noite e registei tudo no diário. 38. Voltei a acordar durante a noite e registei tudo no diário. 39. Voltei a acordar durante a noite e registei tudo no diário. 40. Voltei a acordar durante a noite e registei tudo no diário. 41. Voltei a acordar durante a noite e registei tudo no diário. 42. Voltei a acordar durante a noite e registei tudo no diário. 43. Voltei a acordar durante a noite e registei tudo no diário. 44. Voltei a acordar durante a noite e registei tudo no diário. 45. Voltei a acordar durante a noite e registei tudo no diário. 46. Voltei a acordar durante a noite e registei tudo no diário. 47. Voltei a acordar durante a noite e registei tudo no diário. 48. Voltei a acordar durante a noite e registei tudo no diário. 49. Voltei a acordar durante a noite e registei tudo no diário. 50. Voltei a acordar durante a noite e registei tudo no diário. 51. Voltei a acordar durante a noite e registei tudo no diário. 52. Voltei a acordar durante a noite e registei tudo no diário. 53. Voltei a acordar durante a noite e registei tudo no diário. 54. Voltei a acordar durante a noite e registei tudo no diário. 55. Voltei a acordar durante a noite e registei tudo no diário. 56. Voltei a acordar durante a noite e registei tudo no diário. 57. Voltei a acordar durante a noite e registei tudo no diário. 58. Voltei a acordar durante a noite e registei tudo no diário. 59. Voltei a acordar durante a noite e registei tudo no diário. 60. Voltei a acordar durante a noite e registei tudo no diário."
+            ],
+            [
+              "07:00",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "",
+              "3",
+              "",
+              "umapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolongaumapalavramuitolonga"
+            ]
+          ],
+          "totals": {
+            "label": "Total diário:",
+            "fluids": "250",
+            "voids": "1 micção",
+            "leaks": "1 perda",
+            "pain": "-"
+          },
+          "disclaimer": "O Eleva Diary é um diário pessoal. Não é um dispositivo médico e não diagnostica, trata, cura nem previne qualquer doença. Fale com um profissional de saúde sobre os seus sintomas."
+        },
+        {
+          "title": "Diário miccional",
+          "date": "terça-feira, 22 de dezembro de 2026",
+          "headers": [
+            "Hora",
+            "Líquidos ingeridos",
+            "Vol. micção",
+            "Perdas de urina",
+            "Urg. (1-5)",
+            "Dor",
+            "Notas",
+            "Tipo",
+            "ml",
+            "Gotas",
+            "Méd.",
+            "Abund."
+          ],
+          "rows": [
+            [
+              "05:00",
+              "Água",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "totals": {
+            "label": "Total diário:",
+            "fluids": "250",
+            "voids": "0 micções",
+            "leaks": "0 perdas",
+            "pain": "-"
+          },
+          "disclaimer": "O Eleva Diary é um diário pessoal. Não é um dispositivo médico e não diagnostica, trata, cura nem previne qualquer doença. Fale com um profissional de saúde sobre os seus sintomas."
+        }
+      ]
+    }
+  ]
+}
