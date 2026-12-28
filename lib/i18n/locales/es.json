@@ -308,7 +308,12 @@
     "saveFailedDescription": "Es posible que los últimos cambios se pierdan al cerrar la aplicación. Libera espacio en el móvil y vuelve a hacer el cambio.",
     "startNew": "Empezar un diario nuevo",
     "startNewConfirm": "El diario que no se puede leer se queda en este móvil como copia de recuperación y no se borra. ¿Empezar un diario nuevo y vacío?",
-    "startNewFailed": "No se ha podido guardar una copia del diario, así que no se ha cambiado nada. Inténtalo más tarde."
+    "startNewFailed": "No se ha podido guardar una copia del diario, así que no se ha cambiado nada. Inténtalo más tarde.",
+    "damagedEntriesTitle": "No se han podido leer algunos registros",
+    "damagedEntries": {
+      "one": "No se ha podido leer {{count}} registro dañado, así que no aparece en el diario. No se ha borrado de este teléfono.",
+      "other": "No se han podido leer {{count}} registros dañados, así que no aparecen en el diario. No se han borrado de este teléfono."
+    }
   },
   "onboarding": {
     "welcome": {
