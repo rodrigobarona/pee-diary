@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eleva Diary: native Swift and Kotlin plan</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:var(--foreground,light-dark(#17252a,#e9f0f1));
+  --ink-2:var(--muted-foreground,light-dark(#4b5c62,#a9b9bd));
+  --line:var(--border,light-dark(#d5dee0,#34444a));
+  --soft:var(--secondary,light-dark(#f1f5f5,#1f2b30));
+  --teal:light-dark(#006d77,#63c3cc);
+  --easy:light-dark(#2f7d5b,#7fcfa9);
+  --mid:light-dark(#93600a,#e3b45c);
+  --hard:light-dark(#ab3b1f,#f0977c);
+  --r:var(--radius,10px);
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--font-sans,ui-sans-serif,system-ui,-apple-system,sans-serif);font-size:15px;line-height:1.55}
+main{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+body.alone main{padding:40px 20px 72px}
+section,header{display:flex;flex-direction:column;gap:14px;min-width:0}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1{font-size:1.9rem;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+body:not(.alone) h1{display:none}
+h2{font-size:1.3rem;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:1rem;line-height:1.35}
+p,li{max-width:70ch}
+.lede{font-size:1.15rem;line-height:1.45}
+.sub{color:var(--ink-2)}
+ul,ol{padding-left:1.2em;display:flex;flex-direction:column;gap:7px}
+a{color:var(--teal);text-underline-offset:2px}
+code{font-family:var(--font-mono,ui-monospace,Menlo,monospace);font-size:.88em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}
+th{font-weight:600;text-align:left;color:var(--ink-2);font-size:.84rem}
+th,td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.easy,.mid,.hard{font-weight:600;white-space:nowrap}
+.easy{color:var(--easy)}.mid{color:var(--mid)}.hard{color:var(--hard)}
+.pick td{background:var(--soft)}
+.pick td:first-child{padding-left:12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;border-block:1px solid var(--line);padding-block:18px}
+.facts dt{color:var(--ink-2);font-size:.86rem}
+.facts dd{font-size:1.45rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 36px}
+.two>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.box{background:var(--soft);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px}
+.lanes{display:grid;grid-template-columns:7.5em repeat(12,minmax(0,1fr));gap:8px 3px;font-size:.84rem;align-items:center;min-width:620px}
+.lanes .who{color:var(--ink-2);font-weight:600}
+.bar{border-radius:6px;padding:7px 9px;line-height:1.25;min-height:46px;display:flex;align-items:center}
+.me{background:light-dark(#d3e9eb,#1c454b)}
+.you{background:light-dark(#fbe3d9,#54321f)}
+.gate{background:light-dark(#17252a,#e9f0f1);color:light-dark(#fff,#17252a);font-weight:600}
+.src{font-size:.88rem;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Eleva Diary: native Swift and Kotlin plan</h1>
+  <p class="lede"><strong>It is a medium-sized job, and very doable.</strong> The app has no server, no accounts and no payments, and its design and texts are finished. The real cost comes later: you will own two apps, so every new feature gets built and tested twice.</p>
+  <p><strong>My recommendation:</strong> build native now, while you complete the store steps that only you can do. Keep today's Expo app ready to publish as a fallback. If the native apps don't match it by the time your accounts and legal review are done, launch the Expo version first.</p>
+  <p class="sub">Written 28 December 2026 from the code on branch <code>design/foldables-large-screens</code> and the current Apple and Google rules.</p>
+</header>
+
+<section>
+  <h2>What has to be rebuilt</h2>
+  <dl class="facts">
+    <div><dt>Lines of app code</dt><dd>19,012</dd></div>
+    <div><dt>Texts, in 3 languages</dt><dd>387 each</dd></div>
+    <div><dt>Automated test cases</dt><dd>183</dd></div>
+    <div><dt>Servers or accounts</dt><dd>None</dd></div>
+  </dl>
+  <p>None of the TypeScript carries over. The design, texts, data format, rules, legal pages and store listings do, and those took a lot of the effort.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Part</th><th>iPhone (Swift)</th><th>Android (Kotlin)</th><th>Difficulty</th></tr></thead>
+    <tbody>
+      <tr><td>Entry forms, Settings, welcome pages</td><td>SwiftUI forms and sheets</td><td>Compose with Material 3</td><td class="easy">Easy</td></tr>
+      <tr><td>Texts in English, Portuguese, Spanish</td><td>String Catalog</td><td>String resources</td><td class="easy">Easy: converted by script</td></tr>
+      <tr><td>Saving the diary</td><td>SwiftData, on the phone only</td><td>Room database</td><td class="mid">Medium: must never lose data</td></tr>
+      <tr><td>Backup files, CSV and JSON export</td><td>System file and share sheets</td><td>System file and share sheets</td><td class="mid">Medium: must read today's backup files</td></tr>
+      <tr><td>Charts on Today</td><td>Swift Charts (built in)</td><td>Drawn by hand in Compose</td><td class="mid">Medium</td></tr>
+      <tr><td>Calendar and History</td><td>SwiftUI split view</td><td>List-detail layout</td><td class="mid">Medium</td></tr>
+      <tr><td>Folding phones</td><td>Apple's hinge support, new in iOS 27.1</td><td>Google's adaptive layouts</td><td class="mid">Medium</td></tr>
+      <tr><td>Reminders</td><td>Daily repeating notifications</td><td>Alarms, set again after each restart</td><td class="hard">Easy on iPhone, hard on Android</td></tr>
+      <tr><td>PDF report for the doctor</td><td>Drawn page by page</td><td>Drawn page by page</td><td class="hard">Hard: long days and long notes must split across pages</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>What you gain and what it costs</h2>
+  <div class="two">
+    <div>
+      <h3>You gain</h3>
+      <ul>
+        <li><strong>No Expo or React Native upgrades.</strong> The app now depends on 44 packages, including two pre-release styling libraries, one of which we had to patch.</li>
+        <li><strong>A smaller app.</strong> Today's iPhone simulator build is 48 MB. About 26 MB is bundled frameworks and 6 MB is JavaScript, which a native app would mostly not need.</li>
+        <li><strong>New phone features straight away,</strong> such as widgets for quick logging and the iPhone Duo's hinge, without waiting for Expo to support them.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>It costs</h3>
+      <ul>
+        <li><strong>Two apps to maintain.</strong> Each change, bug fix and text needs doing in Swift and in Kotlin.</li>
+        <li><strong>A later first release</strong> than publishing the finished Expo app.</li>
+        <li><strong>Redoing tested work,</strong> including the folding layouts that passed on the iPhone Duo today.</li>
+        <li><strong>Harder sign-in later.</strong> Better Auth has no official Swift or Kotlin kit. It can still work through a standard browser sign-in, but we would build more ourselves.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box">
+    <h3>This reverses your November decision</h3>
+    <p>You chose to stay on Expo for two reasons: sign-in support and double the work. Both are still true. Sign-in matters less now, because version 1 has no accounts. The double work is the real trade-off. Users will notice little difference on day one, so choose native for control and long-term upkeep, not to launch faster.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Ways to do it</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Option</th><th>How it works</th><th>For this app</th></tr></thead>
+    <tbody>
+      <tr class="pick"><td>Two native apps (recommended)</td><td>Swift and SwiftUI; Kotlin and Compose</td><td>What you asked for. The simplest tools, with the best fit on each phone.</td></tr>
+      <tr><td>Shared Kotlin core</td><td>Data and rules written once in Kotlin; separate screens</td><td>Stable on iPhone, but only about 4,000 of the 19,012 lines are shared logic. It adds more setup than it saves.</td></tr>
+      <tr><td>One Kotlin app for both</td><td>Compose Multiplatform draws the iPhone screens too</td><td>Stable and written once, but it swaps one cross-platform framework for another.</td></tr>
+      <tr><td>Swift on Android</td><td>Shared Swift logic; separate Android screens</td><td>Official only since March 2026, and sources disagree on how mature it is. Too early for a health diary.</td></tr>
+      <tr><td>Stay on Expo</td><td>Publish what exists</td><td>The fastest launch and the least upkeep. This is the fallback.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Instead of sharing code, both apps will run the <strong>same set of test files</strong>: sample diaries with the expected totals, streaks, reminder times and exports. If the two apps ever disagree, a test fails.</p>
+</section>
+
+<section>
+  <h2>How each app would be built</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th></th><th>iPhone</th><th>Android</th></tr></thead>
+    <tbody>
+      <tr><td>Language and screens</td><td>Swift 6, SwiftUI</td><td>Kotlin, Jetpack Compose, Material 3</td></tr>
+      <tr><td>Oldest version supported</td><td>iOS 18 (today 16.4)</td><td>Android 9 (today Android 7)</td></tr>
+      <tr><td>Built for</td><td>iOS 27 with Xcode 27.3</td><td>Android 17 (API 37); Google requires 16 (API 36)</td></tr>
+      <tr><td>Storage</td><td>SwiftData, with iCloud sync switched off</td><td>Room</td></tr>
+      <tr><td>Outside libraries</td><td>None</td><td>Google's own AndroidX and Kotlin libraries only</td></tr>
+      <tr><td>App ID</td><td colspan="2"><code>care.eleva.peediary</code> on both, as today</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>One privacy trap to avoid.</strong> Your privacy policy says the iPhone diary is never in iCloud or computer backups. Today a library handles that without us doing anything. SwiftData files <em>are</em> normally backed up, so the native app must exclude them itself, and a test must prove it. Android needs its current backup rules carried over to the new database.</p>
+</section>
+
+<section>
+  <h2>The plan</h2>
+  <p>I can do the building here. I estimate <strong>9 to 13 hours of my working time</strong>, over several sessions. About 2 to 3 hours of that is writing; the rest is building and testing on simulators, which is slow on this Mac. It doesn't include your reviews or any waiting on the stores.</p>
+  <div class="scroll">
+    <div class="lanes" role="img" aria-label="Phases 0 to 4 run in order while you work on accounts and legal review in parallel. Both meet at a decision point, then store packages, testing on real phones and submission.">
+      <div class="who">Me</div>
+      <div class="bar me" style="grid-column:span 1">0</div>
+      <div class="bar me" style="grid-column:span 2">1 Data core</div>
+      <div class="bar me" style="grid-column:span 2">2 iPhone app</div>
+      <div class="bar me" style="grid-column:span 2">3 Android app</div>
+      <div class="bar me" style="grid-column:span 2">4 Side-by-side check</div>
+      <div class="bar gate" style="grid-column:span 1;grid-row:1/3;justify-content:center">Go?</div>
+      <div class="bar me" style="grid-column:span 2">5 Store packages</div>
+      <div class="who" style="grid-row:2;grid-column:1">You</div>
+      <div class="bar you" style="grid-row:2;grid-column:2/11">Developer accounts, company checks, public phone number, lawyer, countries</div>
+      <div class="bar you" style="grid-row:2;grid-column:12/14">Real phones, submit</div>
+    </div>
+  </div>
+  <p class="sub">The bars show the order of work, not its length.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Phase</th><th>What happens</th><th>Done when</th><th class="num">My time</th></tr></thead>
+    <tbody>
+      <tr><td>0. Lock the reference</td><td>Freeze the Expo app's behaviour. Export sample diaries, expected results, texts, colours and screenshots.</td><td>The Expo app passes the shared test files</td><td class="num">0.5–1 h</td></tr>
+      <tr><td>1. Data core, both apps</td><td>Storage, rules, streaks, backup, CSV and JSON, reminders. Test the PDF early, because it is the riskiest part.</td><td>Both apps pass the same files and restore a backup made by the Expo app</td><td class="num">1.5–2 h</td></tr>
+      <tr><td>2. iPhone app</td><td>All screens, charts, PDF, folding layouts, three languages</td><td>The full walkthrough passes on iPhone 18 Pro and iPhone Duo</td><td class="num">2–3 h</td></tr>
+      <tr><td>3. Android app</td><td>The same screens in Material 3, plus alarms that survive a restart</td><td>The walkthrough passes on a phone and on the Pixel Fold emulator</td><td class="num">2.5–3.5 h</td></tr>
+      <tr><td>4. Side-by-side check</td><td>Compare every screen with the Expo app. Check large text, screen readers, Clear All Data and backups.</td><td>No missing features and no data loss</td><td class="num">1.5–2 h</td></tr>
+      <tr><td>5. Store packages</td><td>Signed builds, new screenshots, updated review notes and legal mapping</td><td>Builds are ready for TestFlight and Play internal testing</td><td class="num">about 1 h</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The new apps would live in their own folders on a new branch, beside the Expo app. We delete Expo only after both native apps are live. Nobody uses the app yet, so no diaries need moving. Your own test data can move with a backup file.</p>
+</section>
+
+<section>
+  <h2>Getting into the stores</h2>
+  <p>Most of this is the same for Expo or native, and all of it needs you. Your release runbook still shows every step as open, so <strong>these steps may decide your launch date more than the code does.</strong></p>
+  <div class="two">
+    <div>
+      <h3>Only you can do</h3>
+      <ol>
+        <li>Apple Developer Program membership for BÚZIOS E TARTARUGAS - LDA</li>
+        <li>Google Play account as an <strong>Organisation</strong>, with its company checks</li>
+        <li>A company phone number, shown publicly in the EU</li>
+        <li>Your Portuguese lawyer's approval of the legal texts</li>
+        <li>The list of countries</li>
+        <li>About a day testing the store builds on a real iPhone and a real Android phone</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Rules that affect the build</h3>
+      <ul>
+        <li><strong>Google, health apps:</strong> must come from an Organisation account. The 12-tester, 14-day test is only for newer personal accounts.</li>
+        <li><strong>Google, now:</strong> new apps must target Android 16 (API 36) or later.</li>
+        <li><strong>Google, 1 February 2027:</strong> updates must support 16 KB memory pages. Kotlin-only apps already do.</li>
+        <li><strong>Apple, April 2027:</strong> apps built with the iOS 27.1 SDK or later need iPhone Duo screenshots.</li>
+        <li><strong>Apple, always:</strong> no personal health information in iCloud.</li>
+      </ul>
+    </div>
+  </div>
+  <p>The privacy promises stay the same, but some documents need updating:</p>
+  <ul>
+    <li><strong>Apple privacy answers:</strong> they rely on the Expo app's storage to keep the diary out of iCloud backup. The native app needs its own proof.</li>
+    <li><strong>Google's Data safety answers:</strong> they describe Android 7 to 8.1 and name the Expo plugin that sets the backup rules.</li>
+    <li><strong>Website:</strong> the privacy policy and Privacy Choices page describe Android 7 to 8.1, which the native app no longer supports.</li>
+    <li><strong>Review notes, release runbook and compliance mapping:</strong> they mention Expo or its storage.</li>
+  </ul>
+  <p>The store listing texts can stay as they are.</p>
+</section>
+
+<section>
+  <h2>Main risks</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Risk</th><th>What we do about it</th></tr></thead>
+    <tbody>
+      <tr><td>The two apps slowly drift apart</td><td>Shared test files, plus one feature list that both must pass before each release</td></tr>
+      <tr><td>Android reminders arrive late or stop</td><td>Use Android's normal, slightly flexible alarms, set them again after a restart, and test on a real phone. Some phone brands limit background apps, so exact timing can't be promised.</td></tr>
+      <tr><td>The PDF differs from today's</td><td>Build it in phase 1 and compare it with the current report page by page</td></tr>
+      <tr><td>The build computer runs out of space</td><td>Keep 40 GB free, and never build both apps at once.</td></tr>
+      <tr><td>The rewrite takes longer than planned</td><td>The decision point after phase 4: publish the Expo app if native isn't ready</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Decisions</h2>
+  <p><strong>Decided on 28 December 2026:</strong> build both native apps, following every recommendation below.</p>
+  <ol>
+    <li><strong>Are you happy to maintain two apps?</strong> If not, stay on Expo. This one decides everything else.</li>
+    <li><strong>Copy version 1 exactly, or add to it?</strong> I recommend an exact copy, with the quick-log widget as the first update.</li>
+    <li><strong>Can we drop older phones?</strong> I recommend iOS 18 and Android 9 as the minimum. From Android 9, every phone with a screen lock can use the encrypted backup the privacy policy describes.</li>
+    <li><strong>Which app goes first?</strong> I recommend iPhone, because its charts and reminders are simpler. Android then follows a proven design.</li>
+  </ol>
+  <h3>Still open: what the PDF report shows</h3>
+  <p>Version 1 copies today's report, including these four points. Do you want to change any of them, in both apps?</p>
+  <ol>
+    <li>A bathroom visit with "Any leakage? Yes" is marked under Drops, although the app never asked how much.</li>
+    <li>That visit is not counted in the day's number of leaks.</li>
+    <li>What caused a leak (coughing, exercise) is missing. I recommend adding it: a doctor will want it.</li>
+    <li>Days without entries are left out, and the chosen dates are not shown. I recommend showing the dates.</li>
+  </ol>
+</section>
+
+<section class="src">
+  <h2>Sources and limits</h2>
+  <ul>
+    <li>Google Play: <a href="https://support.google.com/googleplay/android-developer/answer/10788890">organisation accounts</a>, <a href="https://support.google.com/googleplay/android-developer/answer/14151465">tester rule</a>, <a href="https://support.google.com/googleplay/android-developer/answer/11926878">target version</a></li>
+    <li>Android: <a href="https://developer.android.com/guide/practices/page-sizes">16 KB pages</a>, <a href="https://developer.android.com/develop/background-work/services/alarms">alarms</a>, <a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/list-detail">list-detail layouts</a>, <a href="https://developer.android.com/about/versions/17/behavior-changes-17">Android 17 changes</a></li>
+    <li>Apple: <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/">screenshots</a>, <a href="https://developer.apple.com/app-store/review/guidelines/">review guidelines</a>. The hinge, SwiftData and Swift Charts facts were checked in the Xcode 27.3 SDK on this Mac.</li>
+    <li>Other options: <a href="https://kotlinlang.org/docs/multiplatform/supported-platforms.html">Kotlin Multiplatform status</a>, <a href="https://skip.dev/blog/swift-63-android-support/">Swift on Android</a>, <a href="https://github.com/better-auth/better-auth/issues/3220">Better Auth's closed Swift request</a></li>
+    <li>From this project: the code, <code>_docs/app-stores/release-runbook.md</code>, <code>_docs/compliance/</code> and the November strategy report</li>
+    <li><strong>Not confirmed:</strong> Google hasn't published its 2027 target version, though Android 17 is the likely next step. The hours are my estimate, not a measurement. I haven't checked the state of your developer accounts.</li>
+  </ul>
+</section>
+
+</main>
+<script>if(window.self===window.top)document.body.classList.add('alone')</script>
+</body>
+</html>

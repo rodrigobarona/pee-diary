@@ -15,7 +15,8 @@
     "lint": "eslint .",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "contract:update": "UPDATE_CONTRACT=1 jest __tests__/native-contract"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",
@@ -86,6 +87,11 @@
     "testEnvironment": "<rootDir>/jest.environment.js",
     "setupFiles": [
       "<rootDir>/jest.setup.js"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "<rootDir>/native/",
+      "<rootDir>/__tests__/native-contract/(build-contract|inputs)\\.ts$"
     ],
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/$1"

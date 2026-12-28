@@ -1,0 +1,3355 @@
+{
+  "entries": [
+    {
+      "name": "bathroom visit",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      "valid": true
+    },
+    {
+      "name": "drink",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": true
+    },
+    {
+      "name": "leak",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      "valid": true
+    },
+    {
+      "name": "no createdAt",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      "valid": true
+    },
+    {
+      "name": "empty id",
+      "value": {
+        "id": "",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": true
+    },
+    {
+      "name": "unknown extra field",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250,
+        "colour": "blue"
+      },
+      "valid": true
+    },
+    {
+      "name": "bathroom visit without id",
+      "value": {
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      "valid": false
+    },
+    {
+      "name": "bathroom visit without timestamp",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      "valid": false
+    },
+    {
+      "name": "bathroom visit without type",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      "valid": false
+    },
+    {
+      "name": "bathroom visit without volume",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      "valid": false
+    },
+    {
+      "name": "bathroom visit without urgency",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "hadLeak": false,
+        "hadPain": false
+      },
+      "valid": false
+    },
+    {
+      "name": "bathroom visit without hadLeak",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadPain": false
+      },
+      "valid": false
+    },
+    {
+      "name": "bathroom visit without hadPain",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false
+      },
+      "valid": false
+    },
+    {
+      "name": "drink without drinkType",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "amount": 250
+      },
+      "valid": false
+    },
+    {
+      "name": "drink without amount",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water"
+      },
+      "valid": false
+    },
+    {
+      "name": "leak without severity",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "urgency": 3
+      },
+      "valid": false
+    },
+    {
+      "name": "leak without urgency",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "drops"
+      },
+      "valid": false
+    },
+    {
+      "name": "amount 0",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 0
+      },
+      "valid": false
+    },
+    {
+      "name": "amount -1",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": -1
+      },
+      "valid": false
+    },
+    {
+      "name": "amount 0.5",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 0.5
+      },
+      "valid": true
+    },
+    {
+      "name": "amount \"250\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": "250"
+      },
+      "valid": false
+    },
+    {
+      "name": "amount null",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": null
+      },
+      "valid": false
+    },
+    {
+      "name": "volumeMl 0",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 0
+      },
+      "valid": false
+    },
+    {
+      "name": "volumeMl 250.5",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 250.5
+      },
+      "valid": true
+    },
+    {
+      "name": "volumeMl null",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": null
+      },
+      "valid": false
+    },
+    {
+      "name": "urgency 0",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 0
+      },
+      "valid": false
+    },
+    {
+      "name": "urgency 1",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 1
+      },
+      "valid": true
+    },
+    {
+      "name": "urgency 5",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 5
+      },
+      "valid": true
+    },
+    {
+      "name": "urgency 6",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 6
+      },
+      "valid": false
+    },
+    {
+      "name": "urgency 2.5",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 2.5
+      },
+      "valid": false
+    },
+    {
+      "name": "urgency \"3\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": "3"
+      },
+      "valid": false
+    },
+    {
+      "name": "volume \"huge\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "huge",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      "valid": false
+    },
+    {
+      "name": "volume \"\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      "valid": false
+    },
+    {
+      "name": "unknown drink",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "soup",
+        "amount": 250
+      },
+      "valid": false
+    },
+    {
+      "name": "unknown leak amount",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "flood",
+        "urgency": 3
+      },
+      "valid": false
+    },
+    {
+      "name": "unknown activity",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3,
+        "activity": "dancing"
+      },
+      "valid": false
+    },
+    {
+      "name": "null activity",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3,
+        "activity": null
+      },
+      "valid": false
+    },
+    {
+      "name": "unknown type",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "sleep",
+        "severity": "drops",
+        "urgency": 3
+      },
+      "valid": false
+    },
+    {
+      "name": "null notes",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250,
+        "notes": null
+      },
+      "valid": false
+    },
+    {
+      "name": "text instead of yes or no",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000020",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": "no",
+        "hadPain": false
+      },
+      "valid": false
+    },
+    {
+      "name": "time \"2026-12-28T07:10:00Z\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": true
+    },
+    {
+      "name": "time \"2026-12-28T07:10Z\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": false
+    },
+    {
+      "name": "time \"2026-12-28T07:10:00.123456Z\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.123456Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": true
+    },
+    {
+      "name": "time \"2026-12-28T07:10:00+01:00\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00+01:00",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": false
+    },
+    {
+      "name": "time \"2026-12-28T07:10:00\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": false
+    },
+    {
+      "name": "time \"2026-12-28\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": false
+    },
+    {
+      "name": "time \"2026-02-29T07:10:00Z\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-02-29T07:10:00Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": false
+    },
+    {
+      "name": "time \"2028-02-29T07:10:00Z\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2028-02-29T07:10:00Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": true
+    },
+    {
+      "name": "time \"2026-12-28T24:00:00Z\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T24:00:00Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": false
+    },
+    {
+      "name": "time \"2026-12-28 07:10:00Z\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28 07:10:00Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": false
+    },
+    {
+      "name": "time \"yesterday\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "yesterday",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": false
+    },
+    {
+      "name": "time \"\"",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "valid": false
+    },
+    {
+      "name": "edit history",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250,
+        "editHistory": [
+          {
+            "editedAt": "2026-12-28T08:00:00.000Z",
+            "changes": {
+              "amount": {
+                "from": 200,
+                "to": 250
+              },
+              "notes": {
+                "to": "added"
+              }
+            }
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "edit history with a bad date",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250,
+        "editHistory": [
+          {
+            "editedAt": "today",
+            "changes": {}
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "edit history without changes",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250,
+        "editHistory": [
+          {
+            "editedAt": "2026-12-28T08:00:00.000Z"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "edit history that is not a list",
+      "value": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250,
+        "editHistory": {}
+      },
+      "valid": false
+    },
+    {
+      "name": "null",
+      "value": null,
+      "valid": false
+    },
+    {
+      "name": "a list",
+      "value": [],
+      "valid": false
+    },
+    {
+      "name": "a number",
+      "value": 7,
+      "valid": false
+    }
+  ],
+  "backups": [
+    {
+      "name": "complete",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "current": {
+        "goals": {
+          "fluidTarget": 1234
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-01-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1234
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1234
+              }
+            }
+          }
+        ],
+        "language": "pt"
+      },
+      "expected": {
+        "ok": true,
+        "skippedEntries": 0,
+        "imported": {
+          "entries": [
+            {
+              "id": "00000000-0000-4000-8000-000000000020",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "urination",
+              "volume": "medium",
+              "urgency": 2,
+              "hadLeak": false,
+              "hadPain": false
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000021",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "fluid",
+              "drinkType": "water",
+              "amount": 250
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000022",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "leak",
+              "severity": "drops",
+              "urgency": 3
+            }
+          ],
+          "goals": {
+            "fluidTarget": 1750
+          },
+          "goalHistory": [],
+          "language": "en"
+        }
+      }
+    },
+    {
+      "name": "empty diary",
+      "text": "{\"version\":1,\"entries\":[],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "current": {
+        "goals": {
+          "fluidTarget": 1234
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-01-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1234
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1234
+              }
+            }
+          }
+        ],
+        "language": "pt"
+      },
+      "expected": {
+        "ok": true,
+        "skippedEntries": 0,
+        "imported": {
+          "entries": [],
+          "goals": {
+            "fluidTarget": 1750
+          },
+          "goalHistory": [],
+          "language": "en"
+        }
+      }
+    },
+    {
+      "name": "entries only",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250}]}",
+      "current": {
+        "goals": {
+          "fluidTarget": 1234
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-01-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1234
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1234
+              }
+            }
+          }
+        ],
+        "language": "pt"
+      },
+      "expected": {
+        "ok": true,
+        "skippedEntries": 0,
+        "imported": {
+          "entries": [
+            {
+              "id": "00000000-0000-4000-8000-000000000021",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "fluid",
+              "drinkType": "water",
+              "amount": 250
+            }
+          ],
+          "goals": {
+            "fluidTarget": 1234
+          },
+          "goalHistory": [
+            {
+              "changedAt": "2026-01-01T10:00:00.000Z",
+              "goals": {
+                "fluidTarget": 1234
+              },
+              "changes": {
+                "fluidTarget": {
+                  "from": null,
+                  "to": 1234
+                }
+              }
+            }
+          ],
+          "language": "pt"
+        }
+      }
+    },
+    {
+      "name": "old visit target",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":2000,\"voidTarget\":7},\"goalHistory\":[{\"changedAt\":\"2026-01-02T10:00:00.000Z\",\"goals\":{\"fluidTarget\":2000,\"voidTarget\":8},\"changes\":{\"voidTarget\":{\"from\":7,\"to\":8}}},{\"changedAt\":\"2026-01-03T10:00:00.000Z\",\"goals\":{\"fluidTarget\":2000,\"voidTarget\":7},\"changes\":{\"fluidTarget\":{\"from\":null,\"to\":2000}}}],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "current": {
+        "goals": {
+          "fluidTarget": 1234
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-01-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1234
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1234
+              }
+            }
+          }
+        ],
+        "language": "pt"
+      },
+      "expected": {
+        "ok": true,
+        "skippedEntries": 0,
+        "imported": {
+          "entries": [
+            {
+              "id": "00000000-0000-4000-8000-000000000020",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "urination",
+              "volume": "medium",
+              "urgency": 2,
+              "hadLeak": false,
+              "hadPain": false
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000021",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "fluid",
+              "drinkType": "water",
+              "amount": 250
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000022",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "leak",
+              "severity": "drops",
+              "urgency": 3
+            }
+          ],
+          "goals": {
+            "fluidTarget": 2000
+          },
+          "goalHistory": [
+            {
+              "changedAt": "2026-01-03T10:00:00.000Z",
+              "goals": {
+                "fluidTarget": 2000
+              },
+              "changes": {
+                "fluidTarget": {
+                  "from": null,
+                  "to": 2000
+                }
+              }
+            }
+          ],
+          "language": "en"
+        }
+      }
+    },
+    {
+      "name": "one damaged entry",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"flood\",\"urgency\":3}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "current": {
+        "goals": {
+          "fluidTarget": 1234
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-01-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1234
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1234
+              }
+            }
+          }
+        ],
+        "language": "pt"
+      },
+      "expected": {
+        "ok": true,
+        "skippedEntries": 1,
+        "imported": {
+          "entries": [
+            {
+              "id": "00000000-0000-4000-8000-000000000021",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "fluid",
+              "drinkType": "water",
+              "amount": 250
+            }
+          ],
+          "goals": {
+            "fluidTarget": 1750
+          },
+          "goalHistory": [],
+          "language": "en"
+        }
+      }
+    },
+    {
+      "name": "the same id twice",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":1}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "current": {
+        "goals": {
+          "fluidTarget": 1234
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-01-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1234
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1234
+              }
+            }
+          }
+        ],
+        "language": "pt"
+      },
+      "expected": {
+        "ok": true,
+        "skippedEntries": 1,
+        "imported": {
+          "entries": [
+            {
+              "id": "00000000-0000-4000-8000-000000000021",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "fluid",
+              "drinkType": "water",
+              "amount": 250
+            }
+          ],
+          "goals": {
+            "fluidTarget": 1750
+          },
+          "goalHistory": [],
+          "language": "en"
+        }
+      }
+    },
+    {
+      "name": "only damaged entries",
+      "text": "{\"version\":1,\"entries\":[{\"id\":1}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "unknown fields",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250,\"colour\":\"blue\"}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\",\"mood\":\"good\"}",
+      "current": {
+        "goals": {
+          "fluidTarget": 1234
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-01-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1234
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1234
+              }
+            }
+          }
+        ],
+        "language": "pt"
+      },
+      "expected": {
+        "ok": true,
+        "skippedEntries": 0,
+        "imported": {
+          "entries": [
+            {
+              "id": "00000000-0000-4000-8000-000000000021",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "fluid",
+              "drinkType": "water",
+              "amount": 250
+            }
+          ],
+          "goals": {
+            "fluidTarget": 1750
+          },
+          "goalHistory": [],
+          "language": "en"
+        }
+      }
+    },
+    {
+      "name": "edit history kept",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250,\"editHistory\":[{\"editedAt\":\"2026-12-28T08:00:00.000Z\",\"changes\":{\"amount\":{\"from\":200,\"to\":250},\"notes\":{\"from\":\"x\"}}}]}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "current": {
+        "goals": {
+          "fluidTarget": 1234
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-01-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1234
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1234
+              }
+            }
+          }
+        ],
+        "language": "pt"
+      },
+      "expected": {
+        "ok": true,
+        "skippedEntries": 0,
+        "imported": {
+          "entries": [
+            {
+              "id": "00000000-0000-4000-8000-000000000021",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "editHistory": [
+                {
+                  "editedAt": "2026-12-28T08:00:00.000Z",
+                  "changes": {
+                    "amount": {
+                      "from": 200,
+                      "to": 250
+                    },
+                    "notes": {
+                      "from": "x"
+                    }
+                  }
+                }
+              ],
+              "type": "fluid",
+              "drinkType": "water",
+              "amount": 250
+            }
+          ],
+          "goals": {
+            "fluidTarget": 1750
+          },
+          "goalHistory": [],
+          "language": "en"
+        }
+      }
+    },
+    {
+      "name": "newer version",
+      "text": "{\"version\":2,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "incompatibleVersion"
+      }
+    },
+    {
+      "name": "version 0",
+      "text": "{\"version\":0,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "version as text",
+      "text": "{\"version\":\"1\",\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "version 1.5",
+      "text": "{\"version\":1.5,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "no version",
+      "text": "{\"entries\":[]}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "no entries field",
+      "text": "{\"version\":1}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "entries not a list",
+      "text": "{\"version\":1,\"entries\":{},\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "negative target",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":-1},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "target removed",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":null},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "current": {
+        "goals": {
+          "fluidTarget": 1234
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-01-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1234
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1234
+              }
+            }
+          }
+        ],
+        "language": "pt"
+      },
+      "expected": {
+        "ok": true,
+        "skippedEntries": 0,
+        "imported": {
+          "entries": [
+            {
+              "id": "00000000-0000-4000-8000-000000000020",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "urination",
+              "volume": "medium",
+              "urgency": 2,
+              "hadLeak": false,
+              "hadPain": false
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000021",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "fluid",
+              "drinkType": "water",
+              "amount": 250
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000022",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "leak",
+              "severity": "drops",
+              "urgency": 3
+            }
+          ],
+          "goals": {
+            "fluidTarget": null
+          },
+          "goalHistory": [],
+          "language": "en"
+        }
+      }
+    },
+    {
+      "name": "unknown language",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"fr\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "negative streak",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":-1,\"lastActiveDate\":null},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "goals without a target field",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "no target yet",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":null},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":0,\"lastActiveDate\":null},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "current": {
+        "goals": {
+          "fluidTarget": 1234
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-01-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1234
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1234
+              }
+            }
+          }
+        ],
+        "language": "pt"
+      },
+      "expected": {
+        "ok": true,
+        "skippedEntries": 0,
+        "imported": {
+          "entries": [
+            {
+              "id": "00000000-0000-4000-8000-000000000020",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "urination",
+              "volume": "medium",
+              "urgency": 2,
+              "hadLeak": false,
+              "hadPain": false
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000021",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "fluid",
+              "drinkType": "water",
+              "amount": 250
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000022",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "leak",
+              "severity": "drops",
+              "urgency": 3
+            }
+          ],
+          "goals": {
+            "fluidTarget": null
+          },
+          "goalHistory": [],
+          "language": "en"
+        }
+      }
+    },
+    {
+      "name": "streak without a last day",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":0},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "goal change without from",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[{\"changedAt\":\"2026-01-03T10:00:00.000Z\",\"goals\":{\"fluidTarget\":2000},\"changes\":{\"fluidTarget\":{\"to\":2000}}}],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "goal change from nothing",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[{\"changedAt\":\"2026-01-03T10:00:00.000Z\",\"goals\":{\"fluidTarget\":2000},\"changes\":{\"fluidTarget\":{\"from\":null,\"to\":2000}}}],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "current": {
+        "goals": {
+          "fluidTarget": 1234
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-01-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1234
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1234
+              }
+            }
+          }
+        ],
+        "language": "pt"
+      },
+      "expected": {
+        "ok": true,
+        "skippedEntries": 0,
+        "imported": {
+          "entries": [
+            {
+              "id": "00000000-0000-4000-8000-000000000020",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "urination",
+              "volume": "medium",
+              "urgency": 2,
+              "hadLeak": false,
+              "hadPain": false
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000021",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "fluid",
+              "drinkType": "water",
+              "amount": 250
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000022",
+              "timestamp": "2026-12-28T07:10:00.000Z",
+              "createdAt": "2026-12-28T07:10:00.000Z",
+              "type": "leak",
+              "severity": "drops",
+              "urgency": 3
+            }
+          ],
+          "goals": {
+            "fluidTarget": 1750
+          },
+          "goalHistory": [
+            {
+              "changedAt": "2026-01-03T10:00:00.000Z",
+              "goals": {
+                "fluidTarget": 2000
+              },
+              "changes": {
+                "fluidTarget": {
+                  "from": null,
+                  "to": 2000
+                }
+              }
+            }
+          ],
+          "language": "en"
+        }
+      }
+    },
+    {
+      "name": "bad goal history",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":{\"fluidTarget\":1750},\"goalHistory\":[{\"changedAt\":\"never\"}],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "null goals",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"hadLeak\":false,\"hadPain\":false},{\"id\":\"00000000-0000-4000-8000-000000000021\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"fluid\",\"drinkType\":\"water\",\"amount\":250},{\"id\":\"00000000-0000-4000-8000-000000000022\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"leak\",\"severity\":\"drops\",\"urgency\":3}],\"goals\":null,\"goalHistory\":[],\"language\":\"en\",\"streak\":{\"currentStreak\":1,\"lastActiveDate\":\"2026-12-28\"},\"exportedAt\":\"2026-12-28T09:41:00.000Z\"}",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "a list",
+      "text": "[]",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "null",
+      "text": "null",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "empty file",
+      "text": "",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "cut short",
+      "text": "{\"version\":1,\"entries\":[{\"id\":\"00000000-0000-4000-8000-000000000020\",\"timestamp\":\"2026-12-28T07:10:00.000Z\",\"createdAt\":\"2026-12-28T07:10:00.000Z\",\"type\":\"urination\",\"volume\":\"medium\",\"urgency\":2,\"had",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    },
+    {
+      "name": "not JSON",
+      "text": "id,type\n1,fluid",
+      "expected": {
+        "ok": false,
+        "error": "invalidFormat"
+      }
+    }
+  ],
+  "backupsToWrite": [
+    {
+      "name": "a new diary",
+      "now": "2026-12-28T09:41:00.000Z",
+      "state": {
+        "entries": [],
+        "goals": {
+          "fluidTarget": null
+        },
+        "goalHistory": [],
+        "language": "pt",
+        "streak": {
+          "currentStreak": 0,
+          "lastActiveDate": null
+        }
+      },
+      "expected": {
+        "version": 1,
+        "entries": [],
+        "goals": {
+          "fluidTarget": null
+        },
+        "goalHistory": [],
+        "language": "pt",
+        "streak": {
+          "currentStreak": 0,
+          "lastActiveDate": null
+        },
+        "exportedAt": "2026-12-28T09:41:00.000Z"
+      }
+    },
+    {
+      "name": "targets, notes and edits",
+      "now": "2026-12-28T09:41:00.000Z",
+      "state": {
+        "entries": [
+          {
+            "id": "00000000-0000-4000-8000-000000000021",
+            "timestamp": "2026-12-28T07:10:00.000Z",
+            "createdAt": "2026-12-28T07:10:00.000Z",
+            "type": "fluid",
+            "drinkType": "water",
+            "amount": 250,
+            "notes": "with lemon",
+            "editHistory": [
+              {
+                "editedAt": "2026-12-28T08:00:00.000Z",
+                "changes": {
+                  "notes": {
+                    "to": "with lemon"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000024",
+            "timestamp": "2026-12-28T07:20:00.000Z",
+            "createdAt": "2026-12-28T07:20:00.000Z",
+            "type": "urination",
+            "volume": "medium",
+            "urgency": 2,
+            "hadLeak": false,
+            "hadPain": false,
+            "volumeMl": 250.5
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000025",
+            "timestamp": "2026-12-27T07:20:00.000Z",
+            "createdAt": "2026-12-27T07:20:00.000Z",
+            "type": "leak",
+            "severity": "drops",
+            "urgency": 3,
+            "activity": "other"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000026",
+            "timestamp": "2026-12-28T07:30:00.000Z",
+            "createdAt": "2026-12-28T07:30:00.000Z",
+            "type": "fluid",
+            "drinkType": "water",
+            "amount": 0
+          }
+        ],
+        "goals": {
+          "fluidTarget": null
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-12-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1500
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1500
+              }
+            }
+          },
+          {
+            "changedAt": "2026-12-20T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": null
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": 1500,
+                "to": null
+              }
+            }
+          }
+        ],
+        "language": "en",
+        "streak": {
+          "currentStreak": 2,
+          "lastActiveDate": "2026-12-28"
+        }
+      },
+      "expected": {
+        "version": 1,
+        "entries": [
+          {
+            "id": "00000000-0000-4000-8000-000000000021",
+            "timestamp": "2026-12-28T07:10:00.000Z",
+            "createdAt": "2026-12-28T07:10:00.000Z",
+            "type": "fluid",
+            "drinkType": "water",
+            "amount": 250,
+            "notes": "with lemon",
+            "editHistory": [
+              {
+                "editedAt": "2026-12-28T08:00:00.000Z",
+                "changes": {
+                  "notes": {
+                    "to": "with lemon"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000024",
+            "timestamp": "2026-12-28T07:20:00.000Z",
+            "createdAt": "2026-12-28T07:20:00.000Z",
+            "type": "urination",
+            "volume": "medium",
+            "urgency": 2,
+            "hadLeak": false,
+            "hadPain": false,
+            "volumeMl": 250.5
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000025",
+            "timestamp": "2026-12-27T07:20:00.000Z",
+            "createdAt": "2026-12-27T07:20:00.000Z",
+            "type": "leak",
+            "severity": "drops",
+            "urgency": 3,
+            "activity": "other"
+          }
+        ],
+        "goals": {
+          "fluidTarget": null
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-12-01T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1500
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1500
+              }
+            }
+          },
+          {
+            "changedAt": "2026-12-20T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": null
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": 1500,
+                "to": null
+              }
+            }
+          }
+        ],
+        "language": "en",
+        "streak": {
+          "currentStreak": 2,
+          "lastActiveDate": "2026-12-28"
+        },
+        "exportedAt": "2026-12-28T09:41:00.000Z"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "name": "nothing changed",
+      "entry": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "now": "2026-12-28T10:00:00.000Z",
+      "set": {
+        "amount": 250,
+        "drinkType": "water"
+      },
+      "clear": [],
+      "expected": {
+        "saved": true,
+        "entry": {
+          "id": "00000000-0000-4000-8000-000000000021",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250
+        }
+      }
+    },
+    {
+      "name": "amount and drink",
+      "entry": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "now": "2026-12-28T10:00:00.000Z",
+      "set": {
+        "amount": 300,
+        "drinkType": "tea"
+      },
+      "clear": [],
+      "expected": {
+        "saved": true,
+        "entry": {
+          "id": "00000000-0000-4000-8000-000000000021",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "fluid",
+          "drinkType": "tea",
+          "amount": 300,
+          "editHistory": [
+            {
+              "editedAt": "2026-12-28T10:00:00.000Z",
+              "changes": {
+                "amount": {
+                  "from": 250,
+                  "to": 300
+                },
+                "drinkType": {
+                  "from": "water",
+                  "to": "tea"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a note added",
+      "entry": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "now": "2026-12-28T10:00:00.000Z",
+      "set": {
+        "notes": "with lemon"
+      },
+      "clear": [],
+      "expected": {
+        "saved": true,
+        "entry": {
+          "id": "00000000-0000-4000-8000-000000000021",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "with lemon",
+          "editHistory": [
+            {
+              "editedAt": "2026-12-28T10:00:00.000Z",
+              "changes": {
+                "notes": {
+                  "to": "with lemon"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "a note removed",
+      "entry": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250,
+        "notes": "with lemon"
+      },
+      "now": "2026-12-28T10:00:00.000Z",
+      "set": {},
+      "clear": [
+        "notes"
+      ],
+      "expected": {
+        "saved": true,
+        "entry": {
+          "id": "00000000-0000-4000-8000-000000000021",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "editHistory": [
+            {
+              "editedAt": "2026-12-28T10:00:00.000Z",
+              "changes": {
+                "notes": {
+                  "from": "with lemon"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "clearing what was empty",
+      "entry": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "now": "2026-12-28T10:00:00.000Z",
+      "set": {},
+      "clear": [
+        "notes"
+      ],
+      "expected": {
+        "saved": true,
+        "entry": {
+          "id": "00000000-0000-4000-8000-000000000021",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250
+        }
+      }
+    },
+    {
+      "name": "a second edit",
+      "entry": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250,
+        "editHistory": [
+          {
+            "editedAt": "2026-12-28T08:00:00.000Z",
+            "changes": {
+              "amount": {
+                "from": 200,
+                "to": 250
+              }
+            }
+          }
+        ]
+      },
+      "now": "2026-12-28T10:00:00.000Z",
+      "set": {
+        "amount": 100
+      },
+      "clear": [],
+      "expected": {
+        "saved": true,
+        "entry": {
+          "id": "00000000-0000-4000-8000-000000000021",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 100,
+          "editHistory": [
+            {
+              "editedAt": "2026-12-28T08:00:00.000Z",
+              "changes": {
+                "amount": {
+                  "from": 200,
+                  "to": 250
+                }
+              }
+            },
+            {
+              "editedAt": "2026-12-28T10:00:00.000Z",
+              "changes": {
+                "amount": {
+                  "from": 250,
+                  "to": 100
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "refused: no amount",
+      "entry": {
+        "id": "00000000-0000-4000-8000-000000000021",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      "now": "2026-12-28T10:00:00.000Z",
+      "set": {
+        "amount": 0
+      },
+      "clear": [],
+      "expected": {
+        "saved": false,
+        "entry": {
+          "id": "00000000-0000-4000-8000-000000000021",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250
+        }
+      }
+    },
+    {
+      "name": "exact volume removed",
+      "entry": {
+        "id": "00000000-0000-4000-8000-000000000023",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 300
+      },
+      "now": "2026-12-28T10:00:00.000Z",
+      "set": {
+        "volume": "small"
+      },
+      "clear": [
+        "volumeMl"
+      ],
+      "expected": {
+        "saved": true,
+        "entry": {
+          "id": "00000000-0000-4000-8000-000000000023",
+          "timestamp": "2026-12-28T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "urination",
+          "volume": "small",
+          "urgency": 2,
+          "hadLeak": false,
+          "hadPain": false,
+          "editHistory": [
+            {
+              "editedAt": "2026-12-28T10:00:00.000Z",
+              "changes": {
+                "volume": {
+                  "from": "medium",
+                  "to": "small"
+                },
+                "volumeMl": {
+                  "from": 300
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "another time",
+      "entry": {
+        "id": "00000000-0000-4000-8000-000000000022",
+        "timestamp": "2026-12-28T07:10:00.000Z",
+        "createdAt": "2026-12-28T07:10:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      "now": "2026-12-28T10:00:00.000Z",
+      "set": {
+        "timestamp": "2026-12-27T07:10:00.000Z",
+        "activity": "lifting"
+      },
+      "clear": [],
+      "expected": {
+        "saved": true,
+        "entry": {
+          "id": "00000000-0000-4000-8000-000000000022",
+          "timestamp": "2026-12-27T07:10:00.000Z",
+          "createdAt": "2026-12-28T07:10:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "activity": "lifting",
+          "editHistory": [
+            {
+              "editedAt": "2026-12-28T10:00:00.000Z",
+              "changes": {
+                "timestamp": {
+                  "from": "2026-12-28T07:10:00.000Z",
+                  "to": "2026-12-27T07:10:00.000Z"
+                },
+                "activity": {
+                  "to": "lifting"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "reminders": [
+    {
+      "stored": null,
+      "settings": {
+        "enabled": false,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": []
+    },
+    {
+      "stored": {},
+      "settings": {
+        "enabled": false,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": []
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": [
+        {
+          "hour": 9,
+          "minute": 0,
+          "id": "diary-reminder-0900"
+        },
+        {
+          "hour": 12,
+          "minute": 0,
+          "id": "diary-reminder-1200"
+        },
+        {
+          "hour": 15,
+          "minute": 0,
+          "id": "diary-reminder-1500"
+        },
+        {
+          "hour": 18,
+          "minute": 0,
+          "id": "diary-reminder-1800"
+        },
+        {
+          "hour": 21,
+          "minute": 0,
+          "id": "diary-reminder-2100"
+        }
+      ]
+    },
+    {
+      "stored": {
+        "enabled": false,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "settings": {
+        "enabled": false,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": []
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 1,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 1,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": [
+        {
+          "hour": 7,
+          "minute": 0,
+          "id": "diary-reminder-0700"
+        },
+        {
+          "hour": 8,
+          "minute": 0,
+          "id": "diary-reminder-0800"
+        },
+        {
+          "hour": 9,
+          "minute": 0,
+          "id": "diary-reminder-0900"
+        },
+        {
+          "hour": 10,
+          "minute": 0,
+          "id": "diary-reminder-1000"
+        },
+        {
+          "hour": 11,
+          "minute": 0,
+          "id": "diary-reminder-1100"
+        },
+        {
+          "hour": 12,
+          "minute": 0,
+          "id": "diary-reminder-1200"
+        },
+        {
+          "hour": 13,
+          "minute": 0,
+          "id": "diary-reminder-1300"
+        },
+        {
+          "hour": 14,
+          "minute": 0,
+          "id": "diary-reminder-1400"
+        },
+        {
+          "hour": 15,
+          "minute": 0,
+          "id": "diary-reminder-1500"
+        },
+        {
+          "hour": 16,
+          "minute": 0,
+          "id": "diary-reminder-1600"
+        },
+        {
+          "hour": 17,
+          "minute": 0,
+          "id": "diary-reminder-1700"
+        },
+        {
+          "hour": 18,
+          "minute": 0,
+          "id": "diary-reminder-1800"
+        },
+        {
+          "hour": 19,
+          "minute": 0,
+          "id": "diary-reminder-1900"
+        },
+        {
+          "hour": 20,
+          "minute": 0,
+          "id": "diary-reminder-2000"
+        },
+        {
+          "hour": 21,
+          "minute": 0,
+          "id": "diary-reminder-2100"
+        }
+      ]
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 2,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 2,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": [
+        {
+          "hour": 8,
+          "minute": 0,
+          "id": "diary-reminder-0800"
+        },
+        {
+          "hour": 10,
+          "minute": 0,
+          "id": "diary-reminder-1000"
+        },
+        {
+          "hour": 12,
+          "minute": 0,
+          "id": "diary-reminder-1200"
+        },
+        {
+          "hour": 14,
+          "minute": 0,
+          "id": "diary-reminder-1400"
+        },
+        {
+          "hour": 16,
+          "minute": 0,
+          "id": "diary-reminder-1600"
+        },
+        {
+          "hour": 18,
+          "minute": 0,
+          "id": "diary-reminder-1800"
+        },
+        {
+          "hour": 20,
+          "minute": 0,
+          "id": "diary-reminder-2000"
+        }
+      ]
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 4,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 4,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": [
+        {
+          "hour": 8,
+          "minute": 0,
+          "id": "diary-reminder-0800"
+        },
+        {
+          "hour": 12,
+          "minute": 0,
+          "id": "diary-reminder-1200"
+        },
+        {
+          "hour": 16,
+          "minute": 0,
+          "id": "diary-reminder-1600"
+        },
+        {
+          "hour": 20,
+          "minute": 0,
+          "id": "diary-reminder-2000"
+        }
+      ]
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 6,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 6,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": [
+        {
+          "hour": 12,
+          "minute": 0,
+          "id": "diary-reminder-1200"
+        },
+        {
+          "hour": 18,
+          "minute": 0,
+          "id": "diary-reminder-1800"
+        }
+      ]
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 24,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 24,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": []
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 0,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": [
+        {
+          "hour": 9,
+          "minute": 0,
+          "id": "diary-reminder-0900"
+        },
+        {
+          "hour": 12,
+          "minute": 0,
+          "id": "diary-reminder-1200"
+        },
+        {
+          "hour": 15,
+          "minute": 0,
+          "id": "diary-reminder-1500"
+        },
+        {
+          "hour": 18,
+          "minute": 0,
+          "id": "diary-reminder-1800"
+        },
+        {
+          "hour": 21,
+          "minute": 0,
+          "id": "diary-reminder-2100"
+        }
+      ]
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 25,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": [
+        {
+          "hour": 9,
+          "minute": 0,
+          "id": "diary-reminder-0900"
+        },
+        {
+          "hour": 12,
+          "minute": 0,
+          "id": "diary-reminder-1200"
+        },
+        {
+          "hour": 15,
+          "minute": 0,
+          "id": "diary-reminder-1500"
+        },
+        {
+          "hour": 18,
+          "minute": 0,
+          "id": "diary-reminder-1800"
+        },
+        {
+          "hour": 21,
+          "minute": 0,
+          "id": "diary-reminder-2100"
+        }
+      ]
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 2.5,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": [
+        {
+          "hour": 9,
+          "minute": 0,
+          "id": "diary-reminder-0900"
+        },
+        {
+          "hour": 12,
+          "minute": 0,
+          "id": "diary-reminder-1200"
+        },
+        {
+          "hour": 15,
+          "minute": 0,
+          "id": "diary-reminder-1500"
+        },
+        {
+          "hour": 18,
+          "minute": 0,
+          "id": "diary-reminder-1800"
+        },
+        {
+          "hour": 21,
+          "minute": 0,
+          "id": "diary-reminder-2100"
+        }
+      ]
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": false,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": false,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": [
+        {
+          "hour": 0,
+          "minute": 0,
+          "id": "diary-reminder-0000"
+        },
+        {
+          "hour": 3,
+          "minute": 0,
+          "id": "diary-reminder-0300"
+        },
+        {
+          "hour": 6,
+          "minute": 0,
+          "id": "diary-reminder-0600"
+        },
+        {
+          "hour": 9,
+          "minute": 0,
+          "id": "diary-reminder-0900"
+        },
+        {
+          "hour": 12,
+          "minute": 0,
+          "id": "diary-reminder-1200"
+        },
+        {
+          "hour": 15,
+          "minute": 0,
+          "id": "diary-reminder-1500"
+        },
+        {
+          "hour": 18,
+          "minute": 0,
+          "id": "diary-reminder-1800"
+        },
+        {
+          "hour": 21,
+          "minute": 0,
+          "id": "diary-reminder-2100"
+        }
+      ]
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "12:00",
+        "quietHoursEnd": "15:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "12:00",
+        "quietHoursEnd": "15:00"
+      },
+      "expected": [
+        {
+          "hour": 0,
+          "minute": 0,
+          "id": "diary-reminder-0000"
+        },
+        {
+          "hour": 3,
+          "minute": 0,
+          "id": "diary-reminder-0300"
+        },
+        {
+          "hour": 6,
+          "minute": 0,
+          "id": "diary-reminder-0600"
+        },
+        {
+          "hour": 9,
+          "minute": 0,
+          "id": "diary-reminder-0900"
+        },
+        {
+          "hour": 15,
+          "minute": 0,
+          "id": "diary-reminder-1500"
+        },
+        {
+          "hour": 18,
+          "minute": 0,
+          "id": "diary-reminder-1800"
+        },
+        {
+          "hour": 21,
+          "minute": 0,
+          "id": "diary-reminder-2100"
+        }
+      ]
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "09:00",
+        "quietHoursEnd": "09:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "09:00",
+        "quietHoursEnd": "09:00"
+      },
+      "expected": [
+        {
+          "hour": 0,
+          "minute": 0,
+          "id": "diary-reminder-0000"
+        },
+        {
+          "hour": 3,
+          "minute": 0,
+          "id": "diary-reminder-0300"
+        },
+        {
+          "hour": 6,
+          "minute": 0,
+          "id": "diary-reminder-0600"
+        },
+        {
+          "hour": 9,
+          "minute": 0,
+          "id": "diary-reminder-0900"
+        },
+        {
+          "hour": 12,
+          "minute": 0,
+          "id": "diary-reminder-1200"
+        },
+        {
+          "hour": 15,
+          "minute": 0,
+          "id": "diary-reminder-1500"
+        },
+        {
+          "hour": 18,
+          "minute": 0,
+          "id": "diary-reminder-1800"
+        },
+        {
+          "hour": 21,
+          "minute": 0,
+          "id": "diary-reminder-2100"
+        }
+      ]
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "00:00",
+        "quietHoursEnd": "23:59"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "00:00",
+        "quietHoursEnd": "23:59"
+      },
+      "expected": []
+    },
+    {
+      "stored": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "24:00",
+        "quietHoursEnd": "7:00"
+      },
+      "settings": {
+        "enabled": true,
+        "intervalHours": 3,
+        "quietHoursEnabled": true,
+        "quietHoursStart": "22:00",
+        "quietHoursEnd": "07:00"
+      },
+      "expected": [
+        {
+          "hour": 9,
+          "minute": 0,
+          "id": "diary-reminder-0900"
+        },
+        {
+          "hour": 12,
+          "minute": 0,
+          "id": "diary-reminder-1200"
+        },
+        {
+          "hour": 15,
+          "minute": 0,
+          "id": "diary-reminder-1500"
+        },
+        {
+          "hour": 18,
+          "minute": 0,
+          "id": "diary-reminder-1800"
+        },
+        {
+          "hour": 21,
+          "minute": 0,
+          "id": "diary-reminder-2100"
+        }
+      ]
+    }
+  ],
+  "goalValues": [
+    {
+      "stored": {
+        "fluidTarget": 1500,
+        "voidTarget": 7
+      },
+      "expected": {
+        "fluidTarget": 1500
+      }
+    },
+    {
+      "stored": {
+        "fluidTarget": 0,
+        "voidTarget": 7
+      },
+      "expected": {
+        "fluidTarget": null
+      }
+    },
+    {
+      "stored": {
+        "fluidTarget": -5,
+        "voidTarget": 7
+      },
+      "expected": {
+        "fluidTarget": null
+      }
+    },
+    {
+      "stored": {
+        "fluidTarget": null,
+        "voidTarget": 7
+      },
+      "expected": {
+        "fluidTarget": null
+      }
+    },
+    {
+      "stored": {
+        "fluidTarget": "1500",
+        "voidTarget": 7
+      },
+      "expected": {
+        "fluidTarget": null
+      }
+    },
+    {
+      "stored": {
+        "fluidTarget": 250.5,
+        "voidTarget": 7
+      },
+      "expected": {
+        "fluidTarget": 250.5
+      }
+    },
+    {
+      "stored": {
+        "voidTarget": 7
+      },
+      "expected": {
+        "fluidTarget": null
+      }
+    },
+    {
+      "stored": {},
+      "expected": {
+        "fluidTarget": null
+      }
+    },
+    {
+      "stored": null,
+      "expected": {
+        "fluidTarget": null
+      }
+    }
+  ],
+  "weekStarts": [
+    {
+      "firstWeekday": 1,
+      "regionCode": "PT",
+      "expected": 0
+    },
+    {
+      "firstWeekday": 2,
+      "regionCode": "PT",
+      "expected": 1
+    },
+    {
+      "firstWeekday": 7,
+      "regionCode": "US",
+      "expected": 6
+    },
+    {
+      "firstWeekday": null,
+      "regionCode": "PT",
+      "expected": 0
+    },
+    {
+      "firstWeekday": null,
+      "regionCode": "ES",
+      "expected": 1
+    },
+    {
+      "firstWeekday": null,
+      "regionCode": "GB",
+      "expected": 1
+    },
+    {
+      "firstWeekday": null,
+      "regionCode": "AE",
+      "expected": 6
+    },
+    {
+      "firstWeekday": null,
+      "regionCode": null,
+      "expected": 1
+    }
+  ],
+  "launch": {
+    "currentTerms": "2026-11-11",
+    "cases": [
+      {
+        "state": {
+          "hasCompletedOnboarding": true,
+          "termsAcceptedVersion": "2026-11-11",
+          "openAddMenuOnLaunch": true
+        },
+        "expected": "addMenu"
+      },
+      {
+        "state": {
+          "hasCompletedOnboarding": true,
+          "termsAcceptedVersion": "2026-11-11",
+          "openAddMenuOnLaunch": false
+        },
+        "expected": "none"
+      },
+      {
+        "state": {
+          "hasCompletedOnboarding": true,
+          "termsAcceptedVersion": "2026-01-01",
+          "openAddMenuOnLaunch": true
+        },
+        "expected": "termsUpdate"
+      },
+      {
+        "state": {
+          "hasCompletedOnboarding": true,
+          "termsAcceptedVersion": "2026-01-01",
+          "openAddMenuOnLaunch": false
+        },
+        "expected": "termsUpdate"
+      },
+      {
+        "state": {
+          "hasCompletedOnboarding": true,
+          "termsAcceptedVersion": null,
+          "openAddMenuOnLaunch": true
+        },
+        "expected": "termsUpdate"
+      },
+      {
+        "state": {
+          "hasCompletedOnboarding": true,
+          "termsAcceptedVersion": null,
+          "openAddMenuOnLaunch": false
+        },
+        "expected": "termsUpdate"
+      },
+      {
+        "state": {
+          "hasCompletedOnboarding": false,
+          "termsAcceptedVersion": "2026-11-11",
+          "openAddMenuOnLaunch": true
+        },
+        "expected": "onboarding"
+      },
+      {
+        "state": {
+          "hasCompletedOnboarding": false,
+          "termsAcceptedVersion": "2026-11-11",
+          "openAddMenuOnLaunch": false
+        },
+        "expected": "onboarding"
+      },
+      {
+        "state": {
+          "hasCompletedOnboarding": false,
+          "termsAcceptedVersion": "2026-01-01",
+          "openAddMenuOnLaunch": true
+        },
+        "expected": "onboarding"
+      },
+      {
+        "state": {
+          "hasCompletedOnboarding": false,
+          "termsAcceptedVersion": "2026-01-01",
+          "openAddMenuOnLaunch": false
+        },
+        "expected": "onboarding"
+      },
+      {
+        "state": {
+          "hasCompletedOnboarding": false,
+          "termsAcceptedVersion": null,
+          "openAddMenuOnLaunch": true
+        },
+        "expected": "onboarding"
+      },
+      {
+        "state": {
+          "hasCompletedOnboarding": false,
+          "termsAcceptedVersion": null,
+          "openAddMenuOnLaunch": false
+        },
+        "expected": "onboarding"
+      }
+    ]
+  },
+  "formats": [
+    {
+      "language": "en",
+      "locale": "en-GB",
+      "uses24hourClock": true,
+      "numbers": [
+        {
+          "value": 0,
+          "text": "0"
+        },
+        {
+          "value": 250,
+          "text": "250"
+        },
+        {
+          "value": 250.5,
+          "text": "250.5"
+        },
+        {
+          "value": 1504,
+          "text": "1,504"
+        },
+        {
+          "value": 9999,
+          "text": "9,999"
+        },
+        {
+          "value": 10000,
+          "text": "10,000"
+        },
+        {
+          "value": 1234567,
+          "text": "1,234,567"
+        }
+      ],
+      "hourRanges": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "00:00–05:00"
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "text": "05:00–12:00"
+        },
+        {
+          "start": 12,
+          "end": 17,
+          "text": "12:00–17:00"
+        },
+        {
+          "start": 17,
+          "end": 21,
+          "text": "17:00–21:00"
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "text": "21:00–00:00"
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "locale": "en-GB",
+      "uses24hourClock": false,
+      "numbers": [
+        {
+          "value": 0,
+          "text": "0"
+        },
+        {
+          "value": 250,
+          "text": "250"
+        },
+        {
+          "value": 250.5,
+          "text": "250.5"
+        },
+        {
+          "value": 1504,
+          "text": "1,504"
+        },
+        {
+          "value": 9999,
+          "text": "9,999"
+        },
+        {
+          "value": 10000,
+          "text": "10,000"
+        },
+        {
+          "value": 1234567,
+          "text": "1,234,567"
+        }
+      ],
+      "hourRanges": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "12 am–5 am"
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "text": "5 am–12 pm"
+        },
+        {
+          "start": 12,
+          "end": 17,
+          "text": "12 pm–5 pm"
+        },
+        {
+          "start": 17,
+          "end": 21,
+          "text": "5 pm–9 pm"
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "text": "9 pm–12 am"
+        }
+      ]
+    },
+    {
+      "language": "es",
+      "locale": "es-ES",
+      "uses24hourClock": true,
+      "numbers": [
+        {
+          "value": 0,
+          "text": "0"
+        },
+        {
+          "value": 250,
+          "text": "250"
+        },
+        {
+          "value": 250.5,
+          "text": "250,5"
+        },
+        {
+          "value": 1504,
+          "text": "1504"
+        },
+        {
+          "value": 9999,
+          "text": "9999"
+        },
+        {
+          "value": 10000,
+          "text": "10.000"
+        },
+        {
+          "value": 1234567,
+          "text": "1.234.567"
+        }
+      ],
+      "hourRanges": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "00:00–05:00"
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "text": "05:00–12:00"
+        },
+        {
+          "start": 12,
+          "end": 17,
+          "text": "12:00–17:00"
+        },
+        {
+          "start": 17,
+          "end": 21,
+          "text": "17:00–21:00"
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "text": "21:00–00:00"
+        }
+      ]
+    },
+    {
+      "language": "es",
+      "locale": "es-ES",
+      "uses24hourClock": false,
+      "numbers": [
+        {
+          "value": 0,
+          "text": "0"
+        },
+        {
+          "value": 250,
+          "text": "250"
+        },
+        {
+          "value": 250.5,
+          "text": "250,5"
+        },
+        {
+          "value": 1504,
+          "text": "1504"
+        },
+        {
+          "value": 9999,
+          "text": "9999"
+        },
+        {
+          "value": 10000,
+          "text": "10.000"
+        },
+        {
+          "value": 1234567,
+          "text": "1.234.567"
+        }
+      ],
+      "hourRanges": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "12 a. m.–5 a. m."
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "text": "5 a. m.–12 p. m."
+        },
+        {
+          "start": 12,
+          "end": 17,
+          "text": "12 p. m.–5 p. m."
+        },
+        {
+          "start": 17,
+          "end": 21,
+          "text": "5 p. m.–9 p. m."
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "text": "9 p. m.–12 a. m."
+        }
+      ]
+    },
+    {
+      "language": "pt",
+      "locale": "pt-PT",
+      "uses24hourClock": true,
+      "numbers": [
+        {
+          "value": 0,
+          "text": "0"
+        },
+        {
+          "value": 250,
+          "text": "250"
+        },
+        {
+          "value": 250.5,
+          "text": "250,5"
+        },
+        {
+          "value": 1504,
+          "text": "1504"
+        },
+        {
+          "value": 9999,
+          "text": "9999"
+        },
+        {
+          "value": 10000,
+          "text": "10 000"
+        },
+        {
+          "value": 1234567,
+          "text": "1 234 567"
+        }
+      ],
+      "hourRanges": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "00:00–05:00"
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "text": "05:00–12:00"
+        },
+        {
+          "start": 12,
+          "end": 17,
+          "text": "12:00–17:00"
+        },
+        {
+          "start": 17,
+          "end": 21,
+          "text": "17:00–21:00"
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "text": "21:00–00:00"
+        }
+      ]
+    },
+    {
+      "language": "pt",
+      "locale": "pt-PT",
+      "uses24hourClock": false,
+      "numbers": [
+        {
+          "value": 0,
+          "text": "0"
+        },
+        {
+          "value": 250,
+          "text": "250"
+        },
+        {
+          "value": 250.5,
+          "text": "250,5"
+        },
+        {
+          "value": 1504,
+          "text": "1504"
+        },
+        {
+          "value": 9999,
+          "text": "9999"
+        },
+        {
+          "value": 10000,
+          "text": "10 000"
+        },
+        {
+          "value": 1234567,
+          "text": "1 234 567"
+        }
+      ],
+      "hourRanges": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "12 a.m.–5 a.m."
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "text": "5 a.m.–12 p.m."
+        },
+        {
+          "start": 12,
+          "end": 17,
+          "text": "12 p.m.–5 p.m."
+        },
+        {
+          "start": 17,
+          "end": 21,
+          "text": "5 p.m.–9 p.m."
+        },
+        {
+          "start": 21,
+          "end": 24,
+          "text": "9 p.m.–12 a.m."
+        }
+      ]
+    }
+  ]
+}
