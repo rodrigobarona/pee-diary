@@ -22,7 +22,6 @@ public struct ReportPDF {
 struct ReportLayout {
     enum Style {
         static let teal = color(0x006D77)
-        static let tealDark = color(0x005A63)
         static let white = color(0xFFFFFF)
         static let black = color(0x000000)
         static let date = color(0x374151)
@@ -86,12 +85,15 @@ struct ReportLayout {
     static let minimumRowHeight: CGFloat = 26
     /// Time, drink, ml, void volume, drops, medium, full, urgency, pain, notes
     static let columnWidths: [CGFloat] = {
-        let fixed: [CGFloat] = [62, 74, 50, 74, 46, 46, 46, 52, 46]
+        // Wide enough for "12:00 a. m." and "20 micciones" on one line
+        let fixed: [CGFloat] = [72, 74, 50, 86, 46, 46, 46, 52, 46]
         return fixed + [ReportPDF.pageSize.width - 2 * margin - fixed.reduce(0, +)]
     }()
+    /// Lines of a note that stay together at a page break.
+    static let keptLines = 3
     static let titleHeight: CGFloat = 54
-    static let headerRowHeight: CGFloat = 20
-    static let headerHeight = 2 * headerRowHeight + 4
+    static let headerRowHeight: CGFloat = 22
+    static let headerHeight = 2 * headerRowHeight
 
     let report: Report
     let footer: TextBlock
@@ -125,10 +127,10 @@ struct ReportLayout {
         for (position, entry) in day.rows.enumerated() {
             let background = position.isMultiple(of: 2) ? Style.white : Style.oddRow
             let row = entryRow(entry, background: background)
-            // Keep the totals with the last entry, so they never sit alone
-            let together = row.height + (position == day.rows.count - 1 ? totals.height : 0)
-            if together > free, together <= bodyHeight { newPage() }
-            if row.height <= free {
+            // Room kept so that the totals stay with the end of the last entry
+            let reserve = position == day.rows.count - 1 ? totals.height : 0
+            if row.height + reserve > free, row.height + reserve <= bodyHeight { newPage() }
+            if row.height + reserve <= free {
                 place(row)
                 continue
             }
@@ -136,22 +138,21 @@ struct ReportLayout {
             var note = noteText(entry.notes)
             var part = row
             part.isSplit = true
-            while true {
-                let room = Int((free - 2 * Self.padding.height) / note.lineHeight)
-                if room < min(3, note.lines.count) {
+            while !note.lines.isEmpty {
+                var count = min(note.lines.count, max(0, Int((free - 2 * Self.padding.height) / note.lineHeight)))
+                if count == note.lines.count, rowHeight(note.height) + reserve > free { count -= Self.keptLines }
+                if count < min(Self.keptLines, note.lines.count) {
                     newPage()
                     continue
                 }
-                let (now, later) = note.split(after: room)
+                let (now, later) = note.split(after: count)
                 part.cells[9].cell.text = now
-                part.height = max(Self.minimumRowHeight, now.height + 2 * Self.padding.height)
+                part.height = rowHeight(now.height)
                 place(part)
-                if later.lines.isEmpty { break }
                 note = later
-                part = continuedRow(background: background)
+                part = continuedRow(of: entry, background: background)
             }
         }
-        if totals.height > free { newPage() }
         place(totals)
         return pages
     }
@@ -181,9 +182,10 @@ struct ReportLayout {
         TextBlock(text, font: Style.font(9), color: Style.muted, width: Self.columnWidths[9] - 2 * Self.padding.width)
     }
 
-    /// The rest of a note, on the next page. "…" says it is not a new entry.
-    private func continuedRow(background: CGColor) -> Row {
-        var row = entryRow(Report.Row(time: "…", notes: ""), background: background)
+    /// The rest of a note, on the next page. "…" after the time says it is
+    /// not a new entry.
+    private func continuedRow(of entry: Report.Row, background: CGColor) -> Row {
+        var row = entryRow(Report.Row(time: "\(entry.time) …", notes: ""), background: background)
         row.kind = .continued
         row.isSplit = true
         return row
@@ -204,7 +206,10 @@ struct ReportLayout {
     }
 
     private func height(of cells: [(cell: Cell, columns: Range<Int>)]) -> CGFloat {
-        max(Self.minimumRowHeight, (cells.map(\.cell.text.height).max() ?? 0) + 2 * Self.padding.height)
+        rowHeight(cells.map(\.cell.text.height).max() ?? 0)
+    }
+    private func rowHeight(_ textHeight: CGFloat) -> CGFloat {
+        max(Self.minimumRowHeight, textHeight + 2 * Self.padding.height)
     }
 }
 
@@ -227,12 +232,20 @@ extension ReportPDF {
             context.beginPDFPage(nil)
             // Measure from the top of the page, as the layout does
             var canvas = Canvas(context: context, height: pageSize.height)
-            drawHeading(report.days[page.day], report: report, on: &canvas)
-            context.beginPDFTag(.table)
-            drawTableHeader(report.texts, on: &canvas)
-            drawRows(page.rows, on: &canvas)
-            context.endPDFTag()
-            drawFooter(number: index + 1, of: pages.count, report: report, on: &canvas)
+            // The language, so that a screen reader uses the right voice
+            canvas.tagged(.document, language: report.texts.language) { canvas in
+                drawHeading(report.days[page.day], report: report, on: &canvas)
+                canvas.tagged(.table) { canvas in
+                    drawTableHeader(report.texts, on: &canvas)
+                    drawRows(page.rows, on: &canvas)
+                }
+                let rows = page.rows.map(\.height).reduce(0, +)
+                canvas.stroke(CGRect(
+                    x: x(of: 0), y: ReportLayout.margin + ReportLayout.titleHeight,
+                    width: width(of: 0..<10), height: 2 * ReportLayout.headerRowHeight + rows
+                ), Style.black, width: 1.5)
+                drawFooter(number: index + 1, of: pages.count, report: report, on: &canvas)
+            }
             context.endPDFPage()
         }
         context.closePDF()
@@ -254,7 +267,7 @@ extension ReportPDF {
 
     private static func drawTableHeader(_ texts: Texts, on canvas: inout Canvas) {
         let top = ReportLayout.margin + ReportLayout.titleHeight
-        let row = ReportLayout.headerHeight / 2
+        let row = ReportLayout.headerRowHeight
         // Text, columns, and the half rows it covers
         let headings: [(String, Range<Int>, Range<Int>)] = [
             (texts("pdf.time"), 0..<1, 0..<2),
@@ -271,16 +284,26 @@ extension ReportPDF {
             (texts("pdf.notes"), 9..<10, 0..<2),
         ]
         let locale = Locale(identifier: texts.language.rawValue)
+        // On paper two groups have a heading above their columns. A screen
+        // reader gets one heading for each of the ten columns instead.
+        let groups = headings.filter { $0.1.count > 1 }
         canvas.tagged(.tableRow) { canvas in
-            for (text, columns, rows) in headings {
+            for (text, columns, rows) in headings.filter({ $0.1.count == 1 }) + groups {
                 let frame = CGRect(
                     x: x(of: columns.lowerBound), y: top + CGFloat(rows.lowerBound) * row,
                     width: width(of: columns), height: CGFloat(rows.count) * row
                 )
                 let heading = heading(text.uppercased(with: locale), in: frame.insetBy(dx: 3, dy: 2).size)
                 canvas.fill(frame, Style.teal)
-                canvas.stroke(frame, Style.tealDark, width: 0.75)
-                canvas.tagged(.tableHeaderCell) { $0.text(heading, in: frame.insetBy(dx: 3, dy: 0)) }
+                canvas.stroke(frame, Style.white, width: 0.75)
+                let box = frame.insetBy(dx: 3, dy: 0)
+                if columns.count > 1 {
+                    canvas.text(heading, in: box)
+                } else {
+                    let group = groups.first { $0.1.contains(columns.lowerBound) }
+                    let spoken = group.map { "\($0.0), \(text)" } ?? text
+                    canvas.tagged(.tableHeaderCell, spoken: spoken) { $0.text(heading, in: box) }
+                }
             }
         }
     }
@@ -312,6 +335,8 @@ extension ReportPDF {
                         box.size.height = cell.text.height
                     }
                     canvas.tagged(.tableDataCell) { $0.text(cell.text, in: box, alignment: cell.alignment) }
+                    // Ten cells in every row, so that a screen reader finds the column
+                    for _ in columns.dropFirst() { canvas.tagged(.tableDataCell) { _ in } }
                 }
             }
             if row.kind == .totals {
@@ -382,14 +407,15 @@ private struct Canvas {
     }
 
     /// Tells screen readers what the text drawn by `body` is.
-    mutating func tagged(_ tag: CGPDFTagType, _ body: (inout Canvas) -> Void) {
-        context.beginPDFTag(tag)
+    /// `spoken` replaces that text.
+    mutating func tagged(
+        _ tag: CGPDFTagType, spoken: String? = nil, language: AppLanguage? = nil, _ body: (inout Canvas) -> Void
+    ) {
+        var properties: [CFString: Any] = [:]
+        properties[CGPDFTagProperty.actualText.rawValue] = spoken
+        properties[CGPDFTagProperty.languageText.rawValue] = language.map { $0 == .pt ? "pt-PT" : $0 == .es ? "es-ES" : "en" }
+        CGPDFContextBeginTag(context, tag, properties as CFDictionary)
         body(&self)
-        context.endPDFTag()
+        CGPDFContextEndTag(context)
     }
-}
-
-private extension CGContext {
-    func beginPDFTag(_ tag: CGPDFTagType) { CGPDFContextBeginTag(self, tag, [:] as CFDictionary) }
-    func endPDFTag() { CGPDFContextEndTag(self) }
 }

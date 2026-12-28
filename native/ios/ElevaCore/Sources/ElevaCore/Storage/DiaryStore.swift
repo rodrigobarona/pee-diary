@@ -20,6 +20,9 @@ public final class DiaryStore {
     public private(set) var entriesByDay: [Day: [DiaryEntry]] = [:]
     /// Whether a save failed since the user was last told.
     public var saveFailed = false
+    /// Entries that could not be read at launch and were set aside, until the
+    /// user was told.
+    public var damagedEntries = 0
 
     public var entries: [DiaryEntry] { data.entries }
     public var settings: DiarySettings { data.settings }
@@ -61,7 +64,8 @@ public final class DiaryStore {
     public func load() {
         do {
             if let saved = try storage.load() {
-                data = saved
+                data = saved.data
+                damagedEntries = saved.damagedEntries
                 state = .ready
             } else {
                 // The first launch: a new diary in the phone's language
@@ -183,13 +187,16 @@ public final class DiaryStore {
         settings.termsAcceptedVersion = data.settings.termsAcceptedVersion
         settings.termsAcceptedAt = data.settings.termsAcceptedAt
         data = DiaryData(settings: settings)
-        save([.replace(data)])
+        // Each on its own: one failure must not keep the other
         do {
-            try storage.deleteRecoveryCopies()
-            try exports.deleteAll()
+            try storage.erase(keeping: settings)
+            mustSaveAll = false
         } catch {
+            mustSaveAll = true
             saveFailed = true
         }
+        do { try exports.deleteAll() } catch { saveFailed = true }
+        refresh()
     }
 
     /// Replaces the diary with a backup file's. All or nothing.

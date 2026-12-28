@@ -702,6 +702,84 @@
           "fluidTarget": 1600
         }
       ]
+    },
+    {
+      "name": "changed after the phone's clock was set back",
+      "steps": [
+        {
+          "now": "2026-12-05T10:00:00.000Z",
+          "fluidTarget": 1200
+        },
+        {
+          "now": "2026-12-20T10:00:00.000Z",
+          "fluidTarget": 1400
+        },
+        {
+          "now": "2026-12-10T10:00:00.000Z",
+          "fluidTarget": 1600
+        }
+      ],
+      "expected": {
+        "goals": {
+          "fluidTarget": 1600
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-12-05T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1200
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1200
+              }
+            }
+          },
+          {
+            "changedAt": "2026-12-20T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1400
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": 1200,
+                "to": 1400
+              }
+            }
+          },
+          {
+            "changedAt": "2026-12-10T10:00:00.000Z",
+            "goals": {
+              "fluidTarget": 1600
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": 1400,
+                "to": 1600
+              }
+            }
+          }
+        ]
+      },
+      "onDay": [
+        {
+          "day": "2026-12-04",
+          "fluidTarget": null
+        },
+        {
+          "day": "2026-12-05",
+          "fluidTarget": 1200
+        },
+        {
+          "day": "2026-12-12",
+          "fluidTarget": 1200
+        },
+        {
+          "day": "2026-12-20",
+          "fluidTarget": 1600
+        }
+      ]
     }
   ],
   "insights": {
@@ -3166,7 +3244,7 @@
         "createdAt": "2026-12-25T09:00:00.000Z",
         "type": "fluid",
         "drinkType": "water",
-        "amount": 1610
+        "amount": 1400
       },
       {
         "id": "00000000-0000-4000-8000-000000001714",
@@ -3312,6 +3390,112 @@
         "type": "fluid",
         "drinkType": "water",
         "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001900",
+        "timestamp": "2027-03-05T12:00:00.000Z",
+        "createdAt": "2027-03-05T12:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1000
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001901",
+        "timestamp": "2027-03-02T12:00:00.000Z",
+        "createdAt": "2027-03-02T12:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001902",
+        "timestamp": "2027-03-03T12:00:00.000Z",
+        "createdAt": "2027-03-03T12:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001903",
+        "timestamp": "2027-03-04T12:00:00.000Z",
+        "createdAt": "2027-03-04T12:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001904",
+        "timestamp": "2027-03-05T12:00:00.000Z",
+        "createdAt": "2027-03-05T12:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001905",
+        "timestamp": "2027-03-05T13:00:00.000Z",
+        "createdAt": "2027-03-05T13:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001906",
+        "timestamp": "2027-03-10T12:00:00.000Z",
+        "createdAt": "2027-03-10T12:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 990
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001907",
+        "timestamp": "2027-03-10T12:00:00.000Z",
+        "createdAt": "2027-03-10T12:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001908",
+        "timestamp": "2027-03-11T12:00:00.000Z",
+        "createdAt": "2027-03-11T12:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001909",
+        "timestamp": "2027-03-12T12:00:00.000Z",
+        "createdAt": "2027-03-12T12:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001910",
+        "timestamp": "2027-03-13T12:00:00.000Z",
+        "createdAt": "2027-03-13T12:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
       }
     ],
     "goals": {
@@ -3377,7 +3561,7 @@
             {
               "day": "2026-12-25",
               "voids": 2,
-              "fluids": 2010,
+              "fluids": 1800,
               "leaks": 0,
               "output": 650,
               "nightVoids": 1
@@ -3409,7 +3593,7 @@
           ],
           "stats": {
             "avgVoids": 2.5,
-            "avgFluids": 2012,
+            "avgFluids": 1977,
             "fluidGoalDays": 6,
             "totalDays": 6,
             "nightVoidsTotal": 10,
@@ -3417,13 +3601,13 @@
             "voidTrend": "down",
             "fluidTrend": "up",
             "voidDiff": 0.1,
-            "fluidDiff": 86
+            "fluidDiff": 51
           }
         },
         "month": {
           "stats": {
             "avgVoids": 2.5,
-            "avgFluids": 1881,
+            "avgFluids": 1872,
             "fluidGoalDays": 15,
             "totalDays": 24,
             "nightVoidsTotal": 31,
@@ -3431,7 +3615,7 @@
             "voidTrend": "up",
             "fluidTrend": "up",
             "voidDiff": 0,
-            "fluidDiff": 300
+            "fluidDiff": 291
           },
           "weeks": [
             {
@@ -3462,7 +3646,7 @@
                   "first": "2026-12-20",
                   "last": "2026-12-26",
                   "avgVoids": 2.6,
-                  "avgFluids": 1992,
+                  "avgFluids": 1950,
                   "totalLeaks": 3
                 },
                 {
@@ -3509,7 +3693,7 @@
                   "first": "2026-12-21",
                   "last": "2026-12-27",
                   "avgVoids": 2.4,
-                  "avgFluids": 2006,
+                  "avgFluids": 1964,
                   "totalLeaks": 2
                 },
                 {
@@ -3549,7 +3733,7 @@
                   "first": "2026-12-19",
                   "last": "2026-12-25",
                   "avgVoids": 2.4,
-                  "avgFluids": 1964.1,
+                  "avgFluids": 1922.1,
                   "totalLeaks": 2
                 },
                 {
@@ -3597,7 +3781,7 @@
             {
               "day": "2026-12-25",
               "voids": 2,
-              "fluids": 2010,
+              "fluids": 1800,
               "leaks": 0,
               "output": 650,
               "nightVoids": 1
@@ -3629,7 +3813,7 @@
           ],
           "stats": {
             "avgVoids": 2.4,
-            "avgFluids": 2018,
+            "avgFluids": 1976,
             "fluidGoalDays": 5,
             "totalDays": 5,
             "nightVoidsTotal": 9,
@@ -3639,7 +3823,7 @@
         "month": {
           "stats": {
             "avgVoids": 2.4,
-            "avgFluids": 2018,
+            "avgFluids": 1976,
             "fluidGoalDays": 5,
             "totalDays": 5,
             "nightVoidsTotal": 9,
@@ -3674,7 +3858,7 @@
                   "first": "2026-12-20",
                   "last": "2026-12-26",
                   "avgVoids": 2.3333333333333335,
-                  "avgFluids": 2006.6666666666667,
+                  "avgFluids": 1936.6666666666667,
                   "totalLeaks": 2
                 },
                 {
@@ -3721,7 +3905,7 @@
                   "first": "2026-12-21",
                   "last": "2026-12-27",
                   "avgVoids": 2.25,
-                  "avgFluids": 2012.5,
+                  "avgFluids": 1960,
                   "totalLeaks": 2
                 },
                 {
@@ -3761,7 +3945,7 @@
                   "first": "2026-12-19",
                   "last": "2026-12-25",
                   "avgVoids": 2,
-                  "avgFluids": 2000,
+                  "avgFluids": 1895,
                   "totalLeaks": 1
                 },
                 {
@@ -3855,7 +4039,7 @@
         "month": {
           "stats": {
             "avgVoids": 2.5,
-            "avgFluids": 1955,
+            "avgFluids": 1939,
             "fluidGoalDays": 13,
             "totalDays": 13,
             "nightVoidsTotal": 16,
@@ -3863,7 +4047,7 @@
             "voidTrend": "up",
             "fluidTrend": "up",
             "voidDiff": 0,
-            "fluidDiff": 242
+            "fluidDiff": 226
           },
           "weeks": [
             {
@@ -3887,7 +4071,7 @@
                   "first": "2026-12-20",
                   "last": "2026-12-26",
                   "avgVoids": 2.6,
-                  "avgFluids": 1992,
+                  "avgFluids": 1950,
                   "totalLeaks": 3
                 },
                 {
@@ -3934,7 +4118,7 @@
                   "first": "2026-12-21",
                   "last": "2026-12-27",
                   "avgVoids": 2.4,
-                  "avgFluids": 2006,
+                  "avgFluids": 1964,
                   "totalLeaks": 2
                 },
                 {
@@ -3967,7 +4151,7 @@
                   "first": "2026-12-19",
                   "last": "2026-12-25",
                   "avgVoids": 2.4,
-                  "avgFluids": 1964.1,
+                  "avgFluids": 1922.1,
                   "totalLeaks": 2
                 },
                 {
@@ -4200,6 +4384,222 @@
                   "first": "2026-12-26",
                   "last": "2027-01-01",
                   "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "differences of exactly a half, downwards",
+        "today": "2027-03-14",
+        "from": "2027-03-01",
+        "week": {
+          "days": [
+            {
+              "day": "2027-03-08",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2027-03-09",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2027-03-10",
+              "voids": 1,
+              "fluids": 990,
+              "leaks": 0,
+              "output": 250,
+              "nightVoids": 0
+            },
+            {
+              "day": "2027-03-11",
+              "voids": 1,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 250,
+              "nightVoids": 0
+            },
+            {
+              "day": "2027-03-12",
+              "voids": 1,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 250,
+              "nightVoids": 0
+            },
+            {
+              "day": "2027-03-13",
+              "voids": 1,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 250,
+              "nightVoids": 0
+            },
+            {
+              "day": "2027-03-14",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            }
+          ],
+          "stats": {
+            "avgVoids": 1,
+            "avgFluids": 248,
+            "fluidGoalDays": 0,
+            "totalDays": 4,
+            "nightVoidsTotal": 0,
+            "avgNightVoids": 0,
+            "voidTrend": "down",
+            "fluidTrend": "down",
+            "voidDiff": 0.2,
+            "fluidDiff": 2
+          }
+        },
+        "month": {
+          "stats": {
+            "avgVoids": 1.1,
+            "avgFluids": 249,
+            "fluidGoalDays": 0,
+            "totalDays": 8,
+            "nightVoidsTotal": 0,
+            "avgNightVoids": 0
+          },
+          "weeks": [
+            {
+              "weekStartsOn": 0,
+              "weeks": [
+                {
+                  "first": "2027-02-07",
+                  "last": "2027-02-13",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-02-14",
+                  "last": "2027-02-20",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-02-21",
+                  "last": "2027-02-27",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-02-28",
+                  "last": "2027-03-06",
+                  "avgVoids": 1.25,
+                  "avgFluids": 250,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-03-07",
+                  "last": "2027-03-13",
+                  "avgVoids": 1,
+                  "avgFluids": 247.5,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-03-14",
+                  "last": "2027-03-20",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                }
+              ]
+            },
+            {
+              "weekStartsOn": 1,
+              "weeks": [
+                {
+                  "first": "2027-02-08",
+                  "last": "2027-02-14",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-02-15",
+                  "last": "2027-02-21",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-02-22",
+                  "last": "2027-02-28",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-03-01",
+                  "last": "2027-03-07",
+                  "avgVoids": 1.25,
+                  "avgFluids": 250,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-03-08",
+                  "last": "2027-03-14",
+                  "avgVoids": 1,
+                  "avgFluids": 247.5,
+                  "totalLeaks": 0
+                }
+              ]
+            },
+            {
+              "weekStartsOn": 6,
+              "weeks": [
+                {
+                  "first": "2027-02-13",
+                  "last": "2027-02-19",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-02-20",
+                  "last": "2027-02-26",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-02-27",
+                  "last": "2027-03-05",
+                  "avgVoids": 1.25,
+                  "avgFluids": 250,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-03-06",
+                  "last": "2027-03-12",
+                  "avgVoids": 1,
+                  "avgFluids": 330,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-03-13",
+                  "last": "2027-03-19",
+                  "avgVoids": 1,
                   "avgFluids": 0,
                   "totalLeaks": 0
                 }

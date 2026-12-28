@@ -44,6 +44,56 @@ struct SharedContractTests {
         }
     }
 
+    @Test func aBackupLeavesOutWhatARestoreWouldRefuse() throws {
+        let entry = DiaryEntry(json: shared["edits"]!.list[0]["entry"]!)!
+        var wrong = entry
+        wrong.details = .fluid(Fluid(drinkType: .water, amount: 0))
+        let file = try Backup.file(of: DiaryData(entries: [wrong, entry]), now: .now, calendar: Contract.zones[0].calendar)
+        let backup = try Backup(reading: file)
+        #expect(backup.entries == [entry] && backup.skippedEntries == 0)
+    }
+
+    /// JavaScript writes half of an emoji that was cut as "\ud83d".
+    @Test func halfAnEmojiDoesNotSpoilABackup() throws {
+        func note(_ text: String) throws -> String? {
+            let file = #"{"version":1,"entries":[{"id":"1","timestamp":"2026-12-28T07:10:00Z","type":"fluid","drinkType":"tea","amount":1,"notes":"NOTE"}]}"#
+            return try Backup(reading: Data(file.replacingOccurrences(of: "NOTE", with: text).utf8)).entries[0].notes
+        }
+        #expect(try note(#"a\ud83d b"#) == "a\u{FFFD} b")
+        #expect(try note(#"\ude00\ud83d\ude00\ud83d"#) == "\u{FFFD}😀\u{FFFD}")
+        // An escaped backslash before a "u" is text
+        #expect(try note(#"\\ud83d \ud83d"#) == #"\ud83d "# + "\u{FFFD}")
+    }
+
+    @Test func quotesInCSV() {
+        #expect(CSVFile.escaped("a\"b") == "\"a\"\"b\"")
+        // To Swift, a quote and an accent after it are one character
+        #expect(Array(CSVFile.escaped("a\"\u{0301},b").unicodeScalars) == Array("\"a\"\"\u{0301},b\"".unicodeScalars))
+    }
+
+    @Test func plurals() {
+        let texts = Texts(.pt)
+        func shown(_ count: Int) -> String { texts("export.entryCount", count: count) }
+        // Portuguese rules of the system would use the singular for 0
+        #expect(shown(0) == texts("export.entryCount.other").replacingOccurrences(of: "{{count}}", with: "0"))
+        #expect(shown(1) == texts("export.entryCount.one").replacingOccurrences(of: "{{count}}", with: "1"))
+        #expect(shown(2) == texts("export.entryCount.other").replacingOccurrences(of: "{{count}}", with: "2"))
+        #expect(shown(0) != shown(1))
+    }
+
+    @Test func weekdays() {
+        var calendar = Contract.zones[0].calendar
+        calendar.firstWeekday = 2
+        func labels(_ language: AppLanguage) -> [String] {
+            let formats = Formats(language: language, region: "PT", uses24HourClock: true, calendar: calendar)
+            return formats.weekdays.map(formats.chartWeekday)
+        }
+        #expect(labels(.pt) == ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"])
+        #expect(labels(.en) == ["M", "T", "W", "T", "F", "S", "S"])
+        calendar.firstWeekday = 1
+        #expect(labels(.pt).first == "Dom")
+    }
+
     @Test func edits() throws {
         for item in shared["edits"]!.list {
             let entry = DiaryEntry(json: item["entry"]!)!

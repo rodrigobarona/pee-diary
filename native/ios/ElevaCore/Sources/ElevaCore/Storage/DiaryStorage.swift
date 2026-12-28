@@ -5,12 +5,25 @@ import Foundation
 public protocol DiaryStorage: AnyObject {
     /// Reads the diary; nil when nothing has been saved yet. Throws when it
     /// cannot be read, and then nothing may be written.
-    func load() throws -> DiaryData?
+    func load() throws -> SavedDiary?
     func save(_ changes: [DiaryChange]) throws
     /// Puts whatever is saved, readable or not, in a recovery copy, so the
     /// next `load` finds nothing. Throws and changes nothing if it cannot.
     func moveToRecovery() throws
-    func deleteRecoveryCopies() throws
+    /// Erases the diary and its recovery copies, the text in the files too,
+    /// and keeps only these settings.
+    func erase(keeping settings: DiarySettings) throws
+}
+
+/// What was read from the phone.
+public struct SavedDiary: Hashable, Sendable {
+    public var data: DiaryData
+    /// Entries that could not be read and are now in a recovery copy.
+    public var damagedEntries = 0
+    public init(_ data: DiaryData, damagedEntries: Int = 0) {
+        self.data = data
+        self.damagedEntries = damagedEntries
+    }
 }
 
 public enum DiaryChange: Sendable {

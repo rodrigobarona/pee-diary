@@ -11,13 +11,19 @@ private enum Samples {
     static func named(_ name: String) -> Report {
         all[zone["reports"].list.firstIndex { $0["name"]!.text == name }!]
     }
-    static func note(_ text: String) -> Report {
-        let entry = DiaryEntry(
-            id: "1", timestamp: Timestamp("2026-12-28T10:00:00Z")!, createdAt: nil, notes: text,
-            details: .fluid(Fluid(drinkType: .water, amount: 250))
-        )
+    static func note(_ text: String) -> Report { day([text]) }
+
+    /// A day with a drink for each note, a minute apart.
+    static func day(_ notes: [String]) -> Report {
+        let start = Timestamp("2026-12-28T10:00:00Z")!.date
+        let entries = notes.enumerated().map { index, note in
+            DiaryEntry(
+                id: "\(index)", timestamp: Timestamp(start.addingTimeInterval(Double(index) * 60)), createdAt: nil, notes: note,
+                details: .fluid(Fluid(drinkType: .water, amount: 250))
+            )
+        }
         let formats = Formats(language: .pt, region: "PT", uses24HourClock: true, calendar: zone.calendar)
-        return Report([entry], texts: Texts(.pt), formats: formats)
+        return Report(entries, texts: Texts(.pt), formats: formats)
     }
 }
 
@@ -92,6 +98,51 @@ struct ReportPDFTests {
         let words = (0..<pdf.pageCount).compactMap { pdf.page(at: $0)?.string }.joined(separator: "\n")
             .split(whereSeparator: \.isWhitespace).filter { $0.hasPrefix("palavra") }
         #expect(words.map(String.init) == note.split(separator: " ").map(String.init))
+    }
+
+    @Test func theTotalsAlwaysHaveARowAbove() {
+        // Around the end of a page they must take part of the note along
+        for lines in 0...120 {
+            let note = (0..<lines).map { "linha \($0)" }.joined(separator: "\n")
+            for notes in [[note], Array(repeating: "", count: 13) + [note], [note, "", note]] {
+                let report = Samples.day(notes)
+                let layout = ReportLayout(report: report)
+                let pages = layout.pages()
+                #expect(pages.last!.rows.count > 1 && pages.last!.rows.last!.kind == .totals, "\(lines) lines")
+                for page in pages { #expect(page.rows.map(\.height).reduce(0, +) <= layout.bodyHeight) }
+                let drawn = pages.flatMap(\.rows).filter { $0.kind != .totals }.map { $0.cells[9].cell.text.lines.count }.reduce(0, +)
+                #expect(drawn == notes.map { $0.isEmpty ? 0 : $0.split(separator: "\n").count }.reduce(0, +))
+            }
+        }
+    }
+
+    @Test func aContinuedRowRepeatsItsTime() throws {
+        let report = Samples.day([(0..<100).map { "linha \($0)" }.joined(separator: "\n")])
+        let pdf = try #require(PDFDocument(data: ReportPDF.data(for: report)))
+        #expect(pdf.pageCount > 2)
+        #expect(pdf.page(at: 1)?.string?.contains("10:00 …") == true)
+    }
+
+    /// Times and totals of an ordinary day stay on one line.
+    @Test(arguments: AppLanguage.allCases, [true, false])
+    func ordinaryValuesDoNotWrap(language: AppLanguage, uses24HourClock: Bool) {
+        let start = Timestamp("2026-12-28T00:59:00Z")!.date
+        let visit = DiaryEntry.Details.urination(
+            Urination(volume: .medium, volumeMl: 1_250.5, urgency: Urgency(5)!, hadLeak: true, hadPain: true)
+        )
+        let entries = (0..<20).map { index in
+            DiaryEntry(id: "\(index)", timestamp: Timestamp(start.addingTimeInterval(Double(index) * 3_600)), createdAt: nil, details: visit)
+        }
+        for region in ["PT", "ES", "MX", "US", "GB"] {
+            let formats = Formats(language: language, region: region, uses24HourClock: uses24HourClock, calendar: Samples.zone.calendar)
+            let layout = ReportLayout(report: Report(entries, texts: Texts(language), formats: formats))
+            for row in layout.pages().flatMap(\.rows) {
+                for (cell, columns) in row.cells {
+                    let lines = cell.text.lines.count
+                    #expect(lines <= 1, "\(language) \(region) column \(columns.lowerBound)")
+                }
+            }
+        }
     }
 
     @Test(arguments: ["", "\n", "a\r\nb\n\nc", "👩‍⚕️ ☕️ não", String(repeating: "x", count: 5_000), String(repeating: "\n", count: 300)])

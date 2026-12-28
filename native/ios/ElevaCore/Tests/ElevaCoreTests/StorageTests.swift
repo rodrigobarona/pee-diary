@@ -1,4 +1,5 @@
 import Foundation
+import SQLite3
 import SwiftData
 import Testing
 @testable import ElevaCore
@@ -12,9 +13,9 @@ final class MemoryStorage: DiaryStorage {
     var failsToRecover = false
     var writes = 0
 
-    func load() throws -> DiaryData? {
+    func load() throws -> SavedDiary? {
         if failsToLoad { throw CocoaError(.fileReadCorruptFile) }
-        return saved
+        return saved.map { SavedDiary($0) }
     }
     func save(_ changes: [DiaryChange]) throws {
         if failsToSave { throw CocoaError(.fileWriteOutOfSpace) }
@@ -40,7 +41,10 @@ final class MemoryStorage: DiaryStorage {
         saved = nil
         failsToLoad = false
     }
-    func deleteRecoveryCopies() {}
+    func erase(keeping settings: DiarySettings) throws {
+        if failsToSave { throw CocoaError(.fileWriteOutOfSpace) }
+        saved = DiaryData(settings: settings)
+    }
 }
 
 extension ExportFolder {
@@ -164,6 +168,22 @@ struct DiaryStoreTests {
         storage.failsToSave = false
         #expect(try store.importBackup(file).entries.isEmpty)
         #expect(store.entries.isEmpty)
+        // What Today shows must follow
+        #expect(store.entriesByDay.isEmpty && store.streak.currentStreak == 0)
+    }
+
+    @Test func aFailedClearIsToldAndCaughtUp() throws {
+        let store = makeStore()
+        store.add(drink, at: noon)
+        let file = try exports.write(Data(), name: ExportFolder.backupName)
+        storage.failsToSave = true
+        store.clearAll()
+        #expect(store.saveFailed && store.entries.isEmpty)
+        // One failure does not keep the exported files
+        #expect(!FileManager.default.fileExists(atPath: file.path))
+        storage.failsToSave = false
+        store.setFluidTarget(1500)
+        #expect(storage.saved == store.data)
     }
 
     @Test func exportsOfAnEarlierRunAreDeletedAtLaunch() throws {
@@ -204,7 +224,7 @@ struct DiskStorageTests {
         data.settings.goalHistory = [GoalChange(changedAt: Timestamp(noon), from: nil, to: 1750)]
         data.settings.reminders.quietHoursEnd = ClockTime(hour: 6, minute: 30)
         try DiskStorage(folder: folder).save([.replace(data)])
-        #expect(try DiskStorage(folder: folder).load() == data)
+        #expect(try DiskStorage(folder: folder).load()?.data == data)
         // One entry changed, one deleted, one added
         var edited = data.entries[2]
         edited.notes = "changed"
@@ -216,7 +236,7 @@ struct DiskStorageTests {
         data.entries[2] = edited
         data.entries.remove(at: 4)
         data.entries.append(added)
-        #expect(try DiskStorage(folder: folder).load() == data)
+        #expect(try DiskStorage(folder: folder).load()?.data == data)
     }
 
     /// The privacy policy promises this. SwiftData files are in iCloud and
@@ -247,12 +267,12 @@ struct DiskStorageTests {
         let context = ModelContext(container)
         context.insert(EntryRow(id: "damaged", position: 99, json: Data(#"{"id":"damaged","type":"sleep"}"#.utf8)))
         try context.save()
-        #expect(try DiskStorage(folder: folder).load()?.entries == sample.entries)
+        #expect(try DiskStorage(folder: folder).load() == SavedDiary(sample, damagedEntries: 1))
         let copies = recoveryCopies()
         #expect(copies.count == 1)
         #expect(try String(contentsOf: copies[0], encoding: .utf8).contains(#""type":"sleep""#))
         // Told once, not at every launch
-        #expect(try DiskStorage(folder: folder).load()?.entries == sample.entries)
+        #expect(try DiskStorage(folder: folder).load() == SavedDiary(sample))
         #expect(recoveryCopies().count == 1)
     }
 
@@ -271,7 +291,7 @@ struct DiskStorageTests {
         try diary.startNewDiary()
         #expect(diary.state == .ready && diary.add(drink, at: noon))
         #expect(try Data(contentsOf: recoveryCopies()[0].appending(path: "diary.store")) == garbage)
-        #expect(try DiskStorage(folder: folder).load()?.entries.count == 1)
+        #expect(try DiskStorage(folder: folder).load()?.data.entries.count == 1)
         // Clear All Data deletes the recovery copy too
         diary.clearAll()
         #expect(recoveryCopies().isEmpty)
@@ -279,11 +299,88 @@ struct DiskStorageTests {
 
     @Test func onlyTheLastRecoveryCopiesStay() throws {
         let storage = DiskStorage(folder: folder)
+        var made: [String] = []
         for _ in 0..<5 {
             try storage.save([.replace(sample)])
+            let before = Set(recoveryCopies().map(\.lastPathComponent))
             try storage.moveToRecovery()
+            made += recoveryCopies().map(\.lastPathComponent).filter { !before.contains($0) }
+            // The names sort by time, to the millisecond
+            Thread.sleep(forTimeInterval: 0.002)
         }
-        #expect(recoveryCopies().count == DiskStorage.recoveryCopies)
+        #expect(Set(recoveryCopies().map(\.lastPathComponent)) == Set(made.suffix(DiskStorage.recoveryCopies)))
+    }
+
+    /// Changes the saved rows behind the app's back.
+    private func tamper(_ change: (ModelContext) throws -> Void) throws {
+        let container = try ModelContainer(
+            for: EntryRow.self, SettingsRow.self,
+            configurations: ModelConfiguration(url: folder.appending(path: "Store/diary.store"), cloudKitDatabase: .none)
+        )
+        let context = ModelContext(container)
+        try change(context)
+        try context.save()
+    }
+
+    @Test func damagedSettingsAreKeptAndDoNotHideTheEntries() throws {
+        try DiskStorage(folder: folder).save([.replace(sample)])
+        try tamper { try $0.fetch(FetchDescriptor<SettingsRow>()).first!.json = Data("damaged".utf8) }
+        #expect(try DiskStorage(folder: folder).load()?.data.entries == sample.entries)
+        #expect(try recoveryCopies().map { try String(contentsOf: $0, encoding: .utf8) } == ["damaged"])
+        _ = try DiskStorage(folder: folder).load()
+        #expect(recoveryCopies().count == 1)
+    }
+
+    @Test func entriesWithoutSettingsAreNotANewDiary() throws {
+        try DiskStorage(folder: folder).save([.replace(sample)])
+        try tamper { try $0.fetch(FetchDescriptor<SettingsRow>()).forEach($0.delete) }
+        #expect(try DiskStorage(folder: folder).load()?.data.entries == sample.entries)
+    }
+
+    /// A database keeps the text of deleted rows until it needs the space.
+    @Test func clearAllLeavesNoTextInTheFiles() throws {
+        let diary = DiaryStore(storage: DiskStorage(folder: folder), exports: .temporary)
+        for index in 0..<200 { diary.add(drink, at: noon, notes: "secret \(index)") }
+        func filesWithNotes() throws -> [String] {
+            let names = FileManager.default.enumerator(atPath: folder.path)!.allObjects as! [String]
+            return names.filter { name in
+                (try? Data(contentsOf: folder.appending(path: name)))?.range(of: Data("secret".utf8)) != nil
+            }
+        }
+        #expect(try !filesWithNotes().isEmpty)
+        diary.clearAll()
+        #expect(!diary.saveFailed)
+        #expect(try filesWithNotes().isEmpty)
+        // And the diary goes on
+        #expect(diary.add(drink, at: noon))
+        #expect(try DiskStorage(folder: folder).load()?.data == diary.data)
+    }
+
+    @Test func aFailedSaveChangesNothing() throws {
+        let storage = DiskStorage(folder: folder)
+        try storage.save([.replace(sample)])
+        // The database refuses new entries, as it would on a full disk
+        var other: OpaquePointer?
+        sqlite3_open(folder.appending(path: "Store/diary.store").path, &other)
+        #expect(sqlite3_exec(
+            other, "CREATE TRIGGER full BEFORE INSERT ON ZENTRYROW BEGIN INSERT INTO missing VALUES (1); END", nil, nil, nil
+        ) == SQLITE_OK)
+        let imported = DiaryEntry(id: "imported", timestamp: Timestamp(noon), createdAt: nil, details: drink)
+        #expect(throws: (any Error).self) { try storage.save([.replace(DiaryData(entries: [imported]))]) }
+        sqlite3_exec(other, "DROP TRIGGER full", nil, nil, nil)
+        sqlite3_close(other)
+        // The next entry comes last, and nothing of the import is saved with it
+        let added = DiaryEntry(id: "added", timestamp: Timestamp(noon), createdAt: nil, details: drink)
+        try storage.save([.save(added)])
+        #expect(try DiskStorage(folder: folder).load()?.data.entries == sample.entries + [added])
+    }
+
+    @Test func replacingKeepsTheNewOrder() throws {
+        let storage = DiskStorage(folder: folder)
+        try storage.save([.replace(sample)])
+        let reversed = DiaryData(entries: sample.entries.reversed())
+        try storage.save([.replace(reversed)])
+        #expect(try DiskStorage(folder: folder).load()?.data == reversed)
     }
 
     @Test func aLargeDiaryOpensQuickly() throws {

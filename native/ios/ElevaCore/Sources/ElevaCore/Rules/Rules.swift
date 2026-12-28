@@ -54,7 +54,9 @@ extension [GoalChange] {
     public func fluidTarget(on day: Day, current: Double?, calendar: Calendar) -> Double? {
         guard let first else { return current }
         let nextDay = day.adding(days: 1).start(in: calendar)
-        return last { $0.changedAt.date < nextDay }.map(\.to) ?? first.from
+        // Up to the first later change, as the other apps do: the phone's
+        // clock may have been set back between two changes
+        return prefix { $0.changedAt.date < nextDay }.last.map(\.to) ?? first.from
     }
 }
 

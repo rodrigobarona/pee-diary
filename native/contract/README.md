@@ -48,7 +48,7 @@ These rules need storage or a screen, so each native app tests them itself. The 
 - **A4 landscape** (842 × 595 pt), 28 pt margins.
 - A new page for each day. A day that does not fit continues on the next page, with the day's title and the table header repeated.
 - **Nothing is ever cut.** A note wraps, and a note longer than a page carries on over the next one.
-- The totals come once, after the day's last row. The page number and the disclaimer are on every page.
+- The totals come once, after the day's last row, never on a page of their own. The page number and the disclaimer are on every page.
 - Line breaks the user typed in a note are kept.
 - Marks use one neutral colour. The report records; it does not rate.
 
@@ -63,6 +63,8 @@ The words are the same. The layout differs here, so expect these when comparing 
 | Title, page number, disclaimer | Once per day | On every page |
 | Totals of a long day | May repeat on every page | Once, after the last row |
 | Line breaks in notes | Shown as a space | Kept |
+| Lines between the headings | Dark teal | White, so they also show on a grey printer |
+| The rest of a note on the next page | – | The entry's time with "…", such as "11:00 …" |
 
 ### Known oddities, kept on purpose
 

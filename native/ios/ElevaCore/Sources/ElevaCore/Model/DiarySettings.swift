@@ -4,8 +4,8 @@ public enum AppLanguage: String, CaseIterable, Sendable, Identifiable {
     case en, es, pt
     public var id: String { rawValue }
 
-    /// The first of the phone's languages that the app has, English otherwise.
-    /// Every kind of Portuguese and Spanish counts.
+    /// The phone's first language if the app has it, English otherwise. Every
+    /// kind of Portuguese and Spanish counts.
     public static func preferred(from languages: [String] = Locale.preferredLanguages) -> AppLanguage {
         let code = languages.first.flatMap { Locale(identifier: $0).language.languageCode?.identifier }
         return code.flatMap(AppLanguage.init(rawValue:)) ?? .en
