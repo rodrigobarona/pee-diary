@@ -15,4 +15,4 @@ The privacy policy and the store answers say these. The Expo app gets some of th
 
 - **iPhone:** the diary is not in iCloud or computer backups. SwiftData files are included unless they are excluded.
 - **Android:** the diary is in Google's cloud backup only when that is end-to-end encrypted, which needs a screen lock.
-- **Both:** exported files are deleted at launch, before each new export and by Clear All Data.
+- **Both:** exported files and backup files are deleted at launch, before each new export and by Clear All Data. The copy of a backup file picked for import is deleted once it has been read.

@@ -1610,6 +1610,14 @@
             "severity": "drops",
             "urgency": 3,
             "activity": "other"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000026",
+            "timestamp": "2026-12-28T07:30:00.000Z",
+            "createdAt": "2026-12-28T07:30:00.000Z",
+            "type": "fluid",
+            "drinkType": "water",
+            "amount": 0
           }
         ],
         "goals": {

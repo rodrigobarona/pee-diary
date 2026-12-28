@@ -209,6 +209,8 @@ export const BACKUPS_TO_WRITE = [
         { ...valid.fluid, notes: "with lemon", editHistory: [{ editedAt: "2026-12-28T08:00:00.000Z", changes: { notes: { from: undefined, to: "with lemon" } } }] } as DiaryEntry,
         urination(24, "2026-12-28T07:20:00.000Z", { volumeMl: 250.5 }),
         leak(25, "2026-12-27T07:20:00.000Z", { activity: "other" }),
+        // Saved by an older build: a restore could not read it back
+        fluid(26, "2026-12-28T07:30:00.000Z", { amount: 0 }),
       ],
       goals: { fluidTarget: null },
       goalHistory: [
