@@ -1,4 +1,3 @@
-import { eachDayOfInterval, getHours, parseISO, subDays } from "date-fns";
 import { useRouter } from "expo-router";
 import * as React from "react";
 import {
@@ -20,7 +19,6 @@ import {
   StreakBadge,
   TimeGroupSummary,
   type TimePeriod,
-  VOLUME_ESTIMATES,
   WeeklyChart,
 } from "@/components/diary";
 import { AddEntryFab } from "@/components/add-entry-fab";
@@ -48,41 +46,22 @@ import {
   MAX_CONTENT_WIDTH,
 } from "@/lib/theme/styles";
 import { formatDateHeader } from "@/lib/utils/date";
-import { groupByDay, parseDayKey, toDayKey } from "@/lib/utils/day";
+import { addDaysToKey, groupByDay, parseDayKey, toDayKey } from "@/lib/utils/day";
+import {
+  greetingAt,
+  periodStats,
+  totalsOfDay,
+  totalsOfDays,
+} from "@/lib/utils/insights";
 import { useWindowClass } from "@/hooks/use-window-class";
 import { fitsTwoPanes } from "@/lib/layout/window-class";
 import { NAVIGATION_RAIL_WIDTH } from "@/components/navigation-rail";
 
 const NO_ENTRIES: DiaryEntry[] = [];
 
-// Days whose fluids reached the target that applied on that day (days
-// without a target do not count)
-const countTargetDays = (
-  days: readonly { date: Date; fluids: number }[],
-  goalsForDate: (dayKey: string) => { fluidTarget: number | null }
-): number =>
-  days.filter((day) => {
-    const target = goalsForDate(toDayKey(day.date)).fluidTarget;
-    return target !== null && day.fluids >= target;
-  }).length;
-
-// Helper to check if an entry is between 21:00 and 05:00, for the count of
-// bathroom visits logged in that time window
-const isNighttimeEntry = (entry: DiaryEntry): boolean => {
-  const hour = getHours(parseISO(entry.timestamp));
-  // Nighttime: 9pm (21:00) to 5am
-  return hour >= 21 || hour < 5;
-};
-
-// Get greeting based on time of day. In Portugal and Spain "boa tarde" /
-// "buenas tardes" lasts until about 20:00.
-const getGreeting = (t: (key: string) => string, locale: string): string => {
-  const hour = getHours(new Date());
-  const eveningStarts = locale === "en" ? 18 : 20;
-  if (hour >= 5 && hour < 12) return t("greeting.morning");
-  if (hour >= 12 && hour < eveningStarts) return t("greeting.afternoon");
-  return t("greeting.evening");
-};
+// Get greeting based on time of day
+const getGreeting = (t: (key: string) => string, locale: string): string =>
+  t(`greeting.${greetingAt(new Date().getHours(), locale)}`);
 
 // The side pane (the day's timeline): narrowest at the default text size,
 // and widest
@@ -148,23 +127,13 @@ export default function HomeScreen() {
     () => groupByDay(allEntries),
     [allEntries]
   );
-  const getDayEntries = React.useCallback(
-    (day: Date) => entriesByDay.get(toDayKey(day)) ?? NO_ENTRIES,
-    [entriesByDay]
-  );
-
   // Entries for today
   const todayEntries = entriesByDay.get(todayKey) ?? NO_ENTRIES;
 
-  // Compute summary from filtered entries
-  const summary = React.useMemo(() => {
-    const voids = todayEntries.filter((e) => e.type === "urination").length;
-    const fluids = todayEntries
-      .filter((e) => e.type === "fluid")
-      .reduce((sum, e) => sum + (e.type === "fluid" ? e.amount : 0), 0);
-    const leaks = todayEntries.filter((e) => e.type === "leak").length;
-    return { voids, fluids, leaks };
-  }, [todayEntries]);
+  const summary = React.useMemo(
+    () => totalsOfDay(todayKey, todayEntries),
+    [todayKey, todayEntries]
+  );
 
   // Progress against the user's own fluid target, if they set one
   const fluidTarget = goals.fluidTarget;
@@ -174,302 +143,45 @@ export default function HomeScreen() {
   const dateLabel = formatDateHeader(today);
   const greeting = getGreeting(t, locale);
 
-  // Compute weekly chart data (last 7 days)
-  const weeklyData = React.useMemo(() => {
-    const days = eachDayOfInterval({
-      start: subDays(today, 6),
-      end: today,
-    });
+  // The last 7 and 30 days, for the charts
+  const weeklyData = React.useMemo(
+    () => totalsOfDays(entriesByDay, todayKey, 7),
+    [entriesByDay, todayKey]
+  );
+  const monthlyData = React.useMemo(
+    () => totalsOfDays(entriesByDay, todayKey, 30),
+    [entriesByDay, todayKey]
+  );
+  const fluidBalanceData = React.useMemo(
+    () =>
+      weeklyData.map((day) => ({
+        date: day.date,
+        fluidIntake: day.fluids,
+        urinationOutput: day.output,
+      })),
+    [weeklyData]
+  );
 
-    return days.map((day) => {
-      const dayEntries = getDayEntries(day);
-
-      const voids = dayEntries.filter((e) => e.type === "urination").length;
-      const fluids = dayEntries
-        .filter((e) => e.type === "fluid")
-        .reduce((sum, e) => sum + (e.type === "fluid" ? e.amount : 0), 0);
-      const leaks = dayEntries.filter((e) => e.type === "leak").length;
-
-      return { date: day, voids, fluids, leaks };
-    });
-  }, [getDayEntries, today]);
-
-  // Compute fluid balance data (last 7 days)
-  const fluidBalanceData = React.useMemo(() => {
-    const days = eachDayOfInterval({
-      start: subDays(today, 6),
-      end: today,
-    });
-
-    return days.map((day) => {
-      const dayEntries = getDayEntries(day);
-
-      // Fluid intake
-      const fluidIntake = dayEntries
-        .filter((e) => e.type === "fluid")
-        .reduce((sum, e) => sum + (e.type === "fluid" ? e.amount : 0), 0);
-
-      // Urination output (use precise volumeMl if available, otherwise estimate)
-      const urinationOutput = dayEntries
-        .filter((e) => e.type === "urination")
-        .reduce((sum, e) => {
-          if (e.type === "urination") {
-            // Use precise measurement if available, otherwise estimate from volume size
-            return sum + (e.volumeMl ?? VOLUME_ESTIMATES[e.volume]);
-          }
-          return sum;
-        }, 0);
-
-      return { date: day, fluidIntake, urinationOutput };
-    });
-  }, [getDayEntries, today]);
-
-  // Compute weekly stats for insight cards
-  const weeklyStats = React.useMemo(() => {
-    // This week (last 7 days)
-    const thisWeekDays = weeklyData;
-    const daysWithEntries = thisWeekDays.filter(
-      (d) => d.voids > 0 || d.fluids > 0
+  // The insight cards, compared with the 7 or 30 days before
+  const currentStats = React.useMemo(() => {
+    const isWeek = insightsPeriod === "week";
+    const days = isWeek ? weeklyData : monthlyData;
+    const { voidDiff, fluidDiff, ...stats } = periodStats(
+      days,
+      totalsOfDays(entriesByDay, addDaysToKey(todayKey, -days.length), days.length),
+      (day) => getGoalsForDate(day).fluidTarget
     );
-
-    // Last week (7-14 days ago)
-    const lastWeekStart = subDays(today, 13);
-    const lastWeekEnd = subDays(today, 7);
-    const lastWeekDays = eachDayOfInterval({
-      start: lastWeekStart,
-      end: lastWeekEnd,
-    });
-
-    const lastWeekData = lastWeekDays.map((day) => {
-      const dayEntries = getDayEntries(day);
-
-      const voids = dayEntries.filter((e) => e.type === "urination").length;
-      const fluids = dayEntries
-        .filter((e) => e.type === "fluid")
-        .reduce((sum, e) => sum + (e.type === "fluid" ? e.amount : 0), 0);
-
-      return { voids, fluids };
-    });
-
-    // Calculate averages
-    const thisWeekAvgVoids =
-      daysWithEntries.length > 0
-        ? thisWeekDays.reduce((sum, d) => sum + d.voids, 0) /
-          daysWithEntries.length
-        : 0;
-    const thisWeekAvgFluids =
-      daysWithEntries.length > 0
-        ? thisWeekDays.reduce((sum, d) => sum + d.fluids, 0) /
-          daysWithEntries.length
-        : 0;
-
-    const lastWeekDaysWithEntries = lastWeekData.filter(
-      (d) => d.voids > 0 || d.fluids > 0
-    );
-    const lastWeekAvgVoids =
-      lastWeekDaysWithEntries.length > 0
-        ? lastWeekData.reduce((sum, d) => sum + d.voids, 0) /
-          lastWeekDaysWithEntries.length
-        : 0;
-    const lastWeekAvgFluids =
-      lastWeekDaysWithEntries.length > 0
-        ? lastWeekData.reduce((sum, d) => sum + d.fluids, 0) /
-          lastWeekDaysWithEntries.length
-        : 0;
-
-    // Days on which the fluid target that applied that day was reached
-    const fluidGoalDays = countTargetDays(thisWeekDays, getGoalsForDate);
-
-    // Count bathroom visits logged between 21:00 and 05:00 this week
-    const weekEntries = eachDayOfInterval({
-      start: subDays(today, 6),
-      end: today,
-    }).flatMap(getDayEntries);
-    const nightVoidsTotal = weekEntries.filter(
-      (e) => e.type === "urination" && isNighttimeEntry(e)
-    ).length;
-    const avgNightVoids =
-      daysWithEntries.length > 0 ? nightVoidsTotal / daysWithEntries.length : 0;
-
-    // Trends
-    const voidTrend: "up" | "down" | "stable" =
-      thisWeekAvgVoids > lastWeekAvgVoids
-        ? "up"
-        : thisWeekAvgVoids < lastWeekAvgVoids
-        ? "down"
-        : "stable";
-    const fluidTrend: "up" | "down" | "stable" =
-      thisWeekAvgFluids > lastWeekAvgFluids
-        ? "up"
-        : thisWeekAvgFluids < lastWeekAvgFluids
-        ? "down"
-        : "stable";
-
-    const voidDiff = Math.abs(
-      Math.round((thisWeekAvgVoids - lastWeekAvgVoids) * 10) / 10
-    );
-    const fluidDiff = Math.abs(
-      Math.round(thisWeekAvgFluids - lastWeekAvgFluids)
-    );
-
-    // No earlier data: nothing to compare with, so no trend
-    const hasPrevious = lastWeekDaysWithEntries.length > 0;
-    const vs = t("insights.vsLastWeek");
-
+    const vs = t(isWeek ? "insights.vsLastWeek" : "insights.vsLastMonth");
     return {
-      avgVoids: Math.round(thisWeekAvgVoids * 10) / 10,
-      avgFluids: Math.round(thisWeekAvgFluids),
-      fluidGoalDays,
-      // Out of the days with entries, like the averages beside it
-      totalDays: daysWithEntries.length,
-      voidTrend: hasPrevious ? voidTrend : undefined,
-      fluidTrend: hasPrevious ? fluidTrend : undefined,
-      voidDiff:
-        hasPrevious && voidDiff > 0
-          ? `${numberFormatters.decimal.format(voidDiff)} ${vs}`
-          : undefined,
-      fluidDiff:
-        hasPrevious && fluidDiff > 0
-          ? `${numberFormatters.decimal.format(fluidDiff)} ml ${vs}`
-          : undefined,
-      nightVoidsTotal,
-      avgNightVoids: Math.round(avgNightVoids * 10) / 10,
+      ...stats,
+      voidDiff: voidDiff
+        ? `${numberFormatters.decimal.format(voidDiff)} ${vs}`
+        : undefined,
+      fluidDiff: fluidDiff
+        ? `${numberFormatters.decimal.format(fluidDiff)} ml ${vs}`
+        : undefined,
     };
-  }, [weeklyData, getDayEntries, today, getGoalsForDate, t]);
-
-  // Compute monthly chart data (last 30 days)
-  const monthlyData = React.useMemo(() => {
-    const days = eachDayOfInterval({
-      start: subDays(today, 29),
-      end: today,
-    });
-
-    return days.map((day) => {
-      const dayEntries = getDayEntries(day);
-
-      const voids = dayEntries.filter((e) => e.type === "urination").length;
-      const fluids = dayEntries
-        .filter((e) => e.type === "fluid")
-        .reduce((sum, e) => sum + (e.type === "fluid" ? e.amount : 0), 0);
-      const leaks = dayEntries.filter((e) => e.type === "leak").length;
-
-      return { date: day, voids, fluids, leaks };
-    });
-  }, [getDayEntries, today]);
-
-  // Compute monthly stats for insight cards
-  const monthlyStats = React.useMemo(() => {
-    const thisMonthDays = monthlyData;
-    const daysWithEntries = thisMonthDays.filter(
-      (d) => d.voids > 0 || d.fluids > 0
-    );
-
-    // Previous month (30-60 days ago)
-    const lastMonthStart = subDays(today, 59);
-    const lastMonthEnd = subDays(today, 30);
-    const lastMonthDays = eachDayOfInterval({
-      start: lastMonthStart,
-      end: lastMonthEnd,
-    });
-
-    const lastMonthData = lastMonthDays.map((day) => {
-      const dayEntries = getDayEntries(day);
-
-      const voids = dayEntries.filter((e) => e.type === "urination").length;
-      const fluids = dayEntries
-        .filter((e) => e.type === "fluid")
-        .reduce((sum, e) => sum + (e.type === "fluid" ? e.amount : 0), 0);
-
-      return { voids, fluids };
-    });
-
-    // Calculate averages
-    const thisMonthAvgVoids =
-      daysWithEntries.length > 0
-        ? thisMonthDays.reduce((sum, d) => sum + d.voids, 0) /
-          daysWithEntries.length
-        : 0;
-    const thisMonthAvgFluids =
-      daysWithEntries.length > 0
-        ? thisMonthDays.reduce((sum, d) => sum + d.fluids, 0) /
-          daysWithEntries.length
-        : 0;
-
-    const lastMonthDaysWithEntries = lastMonthData.filter(
-      (d) => d.voids > 0 || d.fluids > 0
-    );
-    const lastMonthAvgVoids =
-      lastMonthDaysWithEntries.length > 0
-        ? lastMonthData.reduce((sum, d) => sum + d.voids, 0) /
-          lastMonthDaysWithEntries.length
-        : 0;
-    const lastMonthAvgFluids =
-      lastMonthDaysWithEntries.length > 0
-        ? lastMonthData.reduce((sum, d) => sum + d.fluids, 0) /
-          lastMonthDaysWithEntries.length
-        : 0;
-
-    // Days on which the fluid target that applied that day was reached
-    const fluidGoalDays = countTargetDays(thisMonthDays, getGoalsForDate);
-
-    // Count bathroom visits logged between 21:00 and 05:00 this month
-    const monthEntries = eachDayOfInterval({
-      start: subDays(today, 29),
-      end: today,
-    }).flatMap(getDayEntries);
-    const nightVoidsTotal = monthEntries.filter(
-      (e) => e.type === "urination" && isNighttimeEntry(e)
-    ).length;
-    const avgNightVoids =
-      daysWithEntries.length > 0 ? nightVoidsTotal / daysWithEntries.length : 0;
-
-    // Trends
-    const voidTrend: "up" | "down" | "stable" =
-      thisMonthAvgVoids > lastMonthAvgVoids
-        ? "up"
-        : thisMonthAvgVoids < lastMonthAvgVoids
-        ? "down"
-        : "stable";
-    const fluidTrend: "up" | "down" | "stable" =
-      thisMonthAvgFluids > lastMonthAvgFluids
-        ? "up"
-        : thisMonthAvgFluids < lastMonthAvgFluids
-        ? "down"
-        : "stable";
-
-    const voidDiff = Math.abs(
-      Math.round((thisMonthAvgVoids - lastMonthAvgVoids) * 10) / 10
-    );
-    const fluidDiff = Math.abs(
-      Math.round(thisMonthAvgFluids - lastMonthAvgFluids)
-    );
-
-    // No earlier data: nothing to compare with, so no trend
-    const hasPrevious = lastMonthDaysWithEntries.length > 0;
-    const vs = t("insights.vsLastMonth");
-
-    return {
-      avgVoids: Math.round(thisMonthAvgVoids * 10) / 10,
-      avgFluids: Math.round(thisMonthAvgFluids),
-      fluidGoalDays,
-      totalDays: daysWithEntries.length,
-      voidTrend: hasPrevious ? voidTrend : undefined,
-      fluidTrend: hasPrevious ? fluidTrend : undefined,
-      voidDiff:
-        hasPrevious && voidDiff > 0
-          ? `${numberFormatters.decimal.format(voidDiff)} ${vs}`
-          : undefined,
-      fluidDiff:
-        hasPrevious && fluidDiff > 0
-          ? `${numberFormatters.decimal.format(fluidDiff)} ml ${vs}`
-          : undefined,
-      nightVoidsTotal,
-      avgNightVoids: Math.round(avgNightVoids * 10) / 10,
-    };
-  }, [monthlyData, getDayEntries, today, getGoalsForDate, t]);
-
-  // Get current period stats based on toggle
-  const currentStats = insightsPeriod === "week" ? weeklyStats : monthlyStats;
+  }, [insightsPeriod, weeklyData, monthlyData, entriesByDay, todayKey, getGoalsForDate, t]);
 
   // Handle stat card press - show action sheet with options (navigation:
   // no haptic)

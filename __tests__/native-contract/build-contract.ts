@@ -18,7 +18,7 @@ import type { DiaryEntry } from "@/lib/store/types";
 import { resolveWeekStartsOn } from "@/lib/i18n/device-format";
 import { exportBackupFile } from "@/lib/utils/backup";
 import { buildImportedState, parseBackupFile } from "@/lib/utils/backup-file";
-import { addDaysToKey, isDayKey, parseDayKey, toDayKey } from "@/lib/utils/day";
+import { addDaysToKey, groupByDay, isDayKey, parseDayKey, toDayKey } from "@/lib/utils/day";
 import {
   filterEntriesByDateRange,
   formatToCSV,
@@ -27,6 +27,7 @@ import {
   getDateRangePreset,
 } from "@/lib/utils/export";
 import { csvLabels, pdfLabels } from "@/lib/utils/export-labels";
+import { greetingAt, periodStats, totalsOfDays, weeklyAverages } from "@/lib/utils/insights";
 import { getLaunchAction } from "@/lib/utils/launch";
 import { getReminderTimes, reminderIdentifier } from "@/lib/utils/reminder-schedule";
 
@@ -39,6 +40,9 @@ import {
   EDITS,
   ENTRY_SAMPLES,
   GOAL_STEPS,
+  INSIGHTS,
+  INSIGHT_ENTRIES,
+  INSIGHT_GOALS,
   LAUNCH_STATES,
   RANGE_ENTRIES,
   REMINDER_SETTINGS,
@@ -218,6 +222,36 @@ export function buildZoneContract(
     };
   });
 
+  useDiaryStore.setState({ goals: { fluidTarget: 2000 }, goalHistory: INSIGHT_GOALS });
+  const targetOfDay = (day: string) => useDiaryStore.getState().getGoalsForDate(day).fluidTarget;
+  const insights = {
+    entries: INSIGHT_ENTRIES, goals: { fluidTarget: 2000 }, goalHistory: INSIGHT_GOALS,
+    cases: INSIGHTS.map(({ name, today, from }) => {
+      const byDay = groupByDay(INSIGHT_ENTRIES.filter((entry) => entry.timestamp >= from));
+      const stats = (count: number) =>
+        periodStats(
+          totalsOfDays(byDay, today, count),
+          totalsOfDays(byDay, addDaysToKey(today, -count), count),
+          targetOfDay
+        );
+      return {
+        name, today, from,
+        week: { days: totalsOfDays(byDay, today, 7).map(({ date: _date, ...day }) => day), stats: stats(7) },
+        month: {
+          stats: stats(30),
+          weeks: [0, 1, 6].map((weekStartsOn) => ({
+            weekStartsOn,
+            weeks: weeklyAverages(totalsOfDays(byDay, today, 30), weekStartsOn).map(
+              ({ weekStart, weekEnd, ...week }) => ({
+                first: toDayKey(weekStart), last: toDayKey(weekEnd), ...week,
+              })
+            ),
+          })),
+        },
+      };
+    }),
+  };
+
   const now = "2026-12-28T09:41:00.000Z";
   const writeCSV = (language: Language, entries: DiaryEntry[]) => ({
     language, labels: csvLabels(translator(language)), entries,
@@ -252,7 +286,7 @@ export function buildZoneContract(
   return {
     timeZone, days, streaks, presets,
     customRanges: { entries: RANGE_ENTRIES, cases: customRanges },
-    goals, csv, json, reports,
+    goals, insights, csv, json, reports,
   };
 }
 
@@ -331,6 +365,11 @@ export async function buildSharedContract(
     firstWeekday, regionCode, expected: resolveWeekStartsOn(firstWeekday, regionCode),
   }));
 
+  const greetings = LANGUAGES.map((language) => ({
+    language,
+    byHour: Array.from({ length: 24 }, (_, hour) => greetingAt(hour, language)),
+  }));
+
   const currentTerms = "2026-11-11";
   const launch = {
     currentTerms,
@@ -357,7 +396,7 @@ export async function buildSharedContract(
   );
 
   return {
-    entries, backups, backupsToWrite, edits, reminders, goalValues, weekStarts, launch, formats,
+    entries, backups, backupsToWrite, edits, reminders, goalValues, weekStarts, greetings, launch, formats,
   };
 }
 

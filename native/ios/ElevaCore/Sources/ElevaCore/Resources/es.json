@@ -1,0 +1,495 @@
+{
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edited": "Editado",
+    "back": "Volver",
+    "loading": "Cargando…",
+    "error": "Error",
+    "yes": "Sí",
+    "no": "No",
+    "notesPlaceholder": "Añade una nota…",
+    "options": "Opciones",
+    "close": "Cerrar",
+    "discard": "Descartar",
+    "discardChanges": "Descartar cambios",
+    "discardChangesTitle": "¿Descartar los cambios?",
+    "keepEditing": "Seguir editando",
+    "ok": "Aceptar"
+  },
+  "tabs": {
+    "home": "Hoy",
+    "history": "Historial",
+    "settings": "Ajustes"
+  },
+  "greeting": {
+    "morning": "¡Buenos días!",
+    "afternoon": "¡Buenas tardes!",
+    "evening": "¡Buenas noches!"
+  },
+  "home": {
+    "noEntries": "Aún no hay registros hoy",
+    "addFirst": "Pulsa el botón + de abajo para añadir tu primer registro",
+    "editGoals": "Editar objetivo de líquidos",
+    "exportData": "Exportar tus datos",
+    "todayActivity": "Actividad de hoy",
+    "viewInHistory": "Ver en el historial",
+    "addNew": "Añadir registro",
+    "noLeaks": "Ninguna",
+    "summary": {
+      "voids": "Micciones",
+      "fluids": "Líquidos",
+      "leaks": "Pérdidas"
+    },
+    "setTarget": "Fijar un objetivo"
+  },
+  "insights": {
+    "title": "Resumen",
+    "avgFluids": "Media de líquidos",
+    "avgVoids": "Media de micciones",
+    "fluidGoalReached": "Objetivo de líquidos alcanzado",
+    "thisWeek": "Esta semana",
+    "week": "Semana",
+    "month": "Mes",
+    "nightVoidsAvg": "media de {{value}} por noche",
+    "fluidBalance": "Líquidos ingeridos y orina",
+    "fluidIntake": "Líquidos ingeridos",
+    "urinationOutput": "Orina estimada",
+    "intake": "Ingesta",
+    "output": "Orina (estimada)",
+    "outputEstimateNote": "El volumen de orina se estima a partir de los tamaños que elegiste (pequeño, mediano, grande), salvo cuando indicaste una cantidad exacta.",
+    "nightVoidsBetween": "Micciones {{range}}",
+    "vsLastWeek": "respecto a la semana anterior",
+    "vsLastMonth": "respecto al mes anterior"
+  },
+  "goals": {
+    "title": "Objetivo de líquidos",
+    "description": "Fija tu propio objetivo diario de líquidos, por ejemplo el que te haya indicado tu profesional de la salud. Es solo para tu referencia.",
+    "fluidTarget": "Ingesta de líquidos",
+    "fluidDescription": "Tu objetivo diario de líquidos",
+    "targetsInfo": "Tu objetivo es para tu propio registro. Pregunta a tu profesional de la salud qué es adecuado para ti.",
+    "history": "Historial de objetivos",
+    "historyEmpty": "Aún no hay cambios",
+    "fluids": "Líquidos",
+    "noTarget": "Sin objetivo",
+    "noTargetDescription": "No tienes un objetivo de líquidos. Fija uno solo si quieres comparar cada día con él, por ejemplo uno que te haya indicado tu profesional de la salud.",
+    "setTarget": "Fijar un objetivo",
+    "removeTarget": "Quitar objetivo"
+  },
+  "streak": {
+    "day": "día",
+    "days": "días"
+  },
+  "timePeriod": {
+    "earlyMorning": "Madrugada",
+    "morning": "Mañana",
+    "afternoon": "Tarde",
+    "evening": "Atardecer",
+    "night": "Noche",
+    "noEntries": "Aún no hay registros"
+  },
+  "add": {
+    "title": "Añadir registro",
+    "subtitle": "¿Qué quieres registrar?",
+    "urination": "Micción",
+    "urinationDesc": "Registrar una ida al baño",
+    "fluid": "Bebida",
+    "fluidDesc": "Registrar lo que has bebido",
+    "leak": "Pérdida",
+    "leakDesc": "Registrar una pérdida"
+  },
+  "entry": {
+    "urination": "Micción",
+    "fluid": "Bebida",
+    "leak": "Pérdida",
+    "addUrination": "Registrar micción",
+    "addFluid": "Registrar bebida",
+    "addLeak": "Registrar pérdida"
+  },
+  "urination": {
+    "title": "Registrar micción",
+    "volume": "Volumen",
+    "volumeSmall": "Pequeño",
+    "volumeMedium": "Mediano",
+    "volumeLarge": "Grande",
+    "volumePrecise": "Introducir cantidad exacta (ml)",
+    "volumePrecisePlaceholder": "p. ej., 250",
+    "urgency": "Nivel de urgencia",
+    "hadLeak": "¿Hubo alguna pérdida?",
+    "hadPain": "¿Has notado dolor o molestias?",
+    "notes": "Notas",
+    "exactAmount": "Cantidad exacta (opcional)"
+  },
+  "fluid": {
+    "title": "Registrar bebida",
+    "drinkType": "Tipo de bebida",
+    "water": "Agua",
+    "coffee": "Café",
+    "tea": "Té",
+    "juice": "Zumo",
+    "alcohol": "Alcohol",
+    "other": "Otro",
+    "amount": "Cantidad",
+    "notes": "Notas",
+    "amountRequired": "Indica una cantidad superior a 0 ml."
+  },
+  "leak": {
+    "title": "Registrar pérdida",
+    "severity": "Cantidad",
+    "drops": "Gotas",
+    "dropsDesc": "Unas gotas",
+    "moderate": "Media",
+    "moderateDesc": "Cantidad apreciable",
+    "full": "Abundante",
+    "fullDesc": "Pérdida completa",
+    "urgency": "Nivel de urgencia",
+    "activity": "Actividad (opcional)",
+    "activities": {
+      "coughing": "Tosiendo",
+      "sneezing": "Estornudando",
+      "laughing": "Riendo",
+      "exercise": "Haciendo ejercicio",
+      "lifting": "Levantando peso",
+      "standing": "Al levantarse",
+      "walking": "Caminando",
+      "sleeping": "Durmiendo",
+      "other": "Otro"
+    },
+    "notes": "Notas"
+  },
+  "history": {
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "all": "Todo",
+    "startTracking": "Empieza a registrar para ver tu historial",
+    "noDataForDay": "Sin registros para este día",
+    "noEntriesForDate": "No hay nada registrado en esta fecha",
+    "tapToAdd": "Pulsa aquí para añadir",
+    "noEntrySelected": "Elige un registro",
+    "noEntrySelectedHint": "Toca un registro de la lista para ver todo lo que apuntaste y editarlo.",
+    "activity": "Actividad"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "general": "General",
+    "language": "Idioma",
+    "languageSubtitle": "Elige tu idioma preferido",
+    "english": "Inglés",
+    "spanish": "Español",
+    "portuguese": "Portugués",
+    "export": "Exportar datos",
+    "exportDescription": "Comparte tu diario en PDF, CSV o JSON",
+    "data": "Datos",
+    "noDataToExport": "No hay registros para exportar.",
+    "clearData": "Borrar todos los datos",
+    "clearDataDescription": "Esta acción no se puede deshacer",
+    "clearDataConfirm": "¿Seguro que quieres eliminar todos tus registros, objetivos y ajustes? Esta acción no se puede deshacer.",
+    "clearDataTypeConfirm": "Escribe \"BORRAR\" para confirmar",
+    "clearDataConfirmWord": "BORRAR",
+    "about": "Acerca de",
+    "version": "Versión",
+    "medicalInfo": "Información médica",
+    "madeWithCare": "Hecho con cariño",
+    "byElevaCare": "por Eleva Care",
+    "entriesRecorded": {
+      "one": "{{count}} registro guardado",
+      "other": "{{count}} registros guardados"
+    },
+    "waitForData": "Tus datos aún se están cargando. Inténtalo de nuevo en un momento.",
+    "editGoals": "Editar objetivo",
+    "restore": "Restaurar",
+    "localBackup": "Copia local",
+    "exportBackup": "Exportar copia de seguridad",
+    "exportBackupDescription": "Guardar una copia de tus datos en un archivo",
+    "importBackup": "Importar copia de seguridad",
+    "importBackupDescription": "Restaurar datos desde un archivo de copia de seguridad",
+    "importBackupSuccess": {
+      "one": "Se ha restaurado {{count}} registro de la copia de seguridad",
+      "other": "Se han restaurado {{count}} registros de la copia de seguridad"
+    },
+    "importBackupConfirm": "Esto sustituirá tus datos actuales por los de la copia de seguridad. ¿Continuar?",
+    "importBackupError": "No se ha podido importar la copia de seguridad. Puede que el archivo no sea válido.",
+    "importBackupIncompatible": "Esta versión de la aplicación no puede leer este archivo de copia de seguridad.",
+    "exportBackupError": "No se ha podido crear el archivo de copia de seguridad.",
+    "sharingUnavailable": "Compartir no está disponible en este dispositivo.",
+    "openAddMenuOnLaunch": "Abrir menú al iniciar",
+    "openAddMenuOnLaunchDescription": "Mostrar el menú para añadir registros al abrir la aplicación",
+    "viewTutorial": "Ver introducción",
+    "viewTutorialDescription": "Volver a ver las pantallas de bienvenida",
+    "legal": "Información legal",
+    "privacyPolicy": "Política de privacidad",
+    "terms": "Términos de uso",
+    "privacyChoices": "Opciones de privacidad",
+    "privacyChoicesDescription": "Cómo eliminar tus datos",
+    "reminders": "Recordatorios",
+    "remindersEnabled": "Activar recordatorios",
+    "remindersEnabledDescription": "Recibe un aviso para actualizar tu diario",
+    "reminderInterval": "Intervalo de recordatorios",
+    "everyXHours": "Cada {{count}} horas",
+    "quietHoursEnabled": "Activar horas de silencio",
+    "quietHoursEnabledDescription": "Sin recordatorios durante este horario",
+    "reminderNotificationTitle": "Recordatorio del diario",
+    "reminderNotificationBody": "Es hora de actualizar tu diario.",
+    "permissionRequired": "Permiso necesario",
+    "permissionRequiredDescription": "Activa las notificaciones en los ajustes del móvil para recibir recordatorios.",
+    "importBackupSkipped": {
+      "one": "No se ha podido leer {{count}} registro dañado del archivo, así que no se ha importado.",
+      "other": "No se han podido leer {{count}} registros dañados del archivo, así que no se han importado."
+    },
+    "notificationsOff": "Las notificaciones están desactivadas",
+    "notificationsOffDescription": "Los recordatorios no aparecerán hasta que permitas las notificaciones de Eleva Diary en los ajustes del móvil."
+  },
+  "urgency": {
+    "1": "Ninguna",
+    "2": "Leve",
+    "3": "Moderada",
+    "4": "Fuerte",
+    "5": "Urgente"
+  },
+  "time": {
+    "when": "Cuándo",
+    "date": "Fecha",
+    "time": "Hora"
+  },
+  "detail": {
+    "editEntry": "Editar registro",
+    "editUrination": "Editar micción",
+    "editFluid": "Editar bebida",
+    "editLeak": "Editar pérdida",
+    "editHistory": "Historial de ediciones",
+    "edited": "Editado",
+    "changedFrom": "de",
+    "changedTo": "a",
+    "deleteConfirm": "¿Seguro que quieres eliminar este registro?",
+    "update": "Actualizar",
+    "notFound": "Este registro ya no está en tu diario.",
+    "deleteEntry": "Eliminar registro",
+    "leakage": "Pérdida",
+    "pain": "Dolor o molestias"
+  },
+  "export": {
+    "title": "Exportar datos",
+    "dateRange": "Periodo",
+    "startDate": "Fecha de inicio",
+    "endDate": "Fecha de fin",
+    "last7Days": "Últimos 7 días",
+    "last30Days": "Últimos 30 días",
+    "thisMonth": "Este mes",
+    "allTime": "Todo el periodo",
+    "customRange": "Periodo personalizado",
+    "format": "Formato",
+    "csv": "CSV",
+    "csvDesc": "Hoja de cálculo",
+    "json": "JSON",
+    "jsonDesc": "Para desarrolladores",
+    "pdf": "PDF",
+    "pdfDesc": "Fácil de leer",
+    "noEntries": "No hay registros en el periodo seleccionado",
+    "exportAndShare": "Exportar y compartir",
+    "exporting": "Exportando…",
+    "error": "No se han podido exportar los datos",
+    "fileUnavailable": "No se ha podido crear el archivo de exportación en este dispositivo.",
+    "entryCount": {
+      "one": "{{count}} registro",
+      "other": "{{count}} registros"
+    }
+  },
+  "error": {
+    "title": "Algo ha ido mal",
+    "description": "Se ha producido un error inesperado. Inténtalo de nuevo.",
+    "tryAgain": "Reintentar",
+    "showDetails": "Mostrar detalles",
+    "hideDetails": "Ocultar detalles",
+    "loadFailedTitle": "No se ha podido abrir tu diario",
+    "loadFailedDescription": "Tus registros siguen en este móvil, pero la aplicación no ha podido leerlos ahora. Inténtalo de nuevo. Si vuelve a pasar, reinicia el móvil o escribe a support@eleva.care.",
+    "saveRefused": "No se ha podido guardar este registro. Revisa los valores e inténtalo de nuevo.",
+    "saveFailedTitle": "No se ha podido guardar tu diario",
+    "saveFailedDescription": "Es posible que los últimos cambios se pierdan al cerrar la aplicación. Libera espacio en el móvil y vuelve a hacer el cambio.",
+    "startNew": "Empezar un diario nuevo",
+    "startNewConfirm": "El diario que no se puede leer se queda en este móvil como copia de recuperación y no se borra. ¿Empezar un diario nuevo y vacío?",
+    "startNewFailed": "No se ha podido guardar una copia del diario, así que no se ha cambiado nada. Inténtalo más tarde."
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Te damos la bienvenida a Eleva Diary",
+      "subtitle": "Tu diario miccional personal",
+      "description": "Apunta tus idas al baño, lo que bebes y las pérdidas. Tu diario se queda en tu móvil."
+    },
+    "track": {
+      "title": "Registro fácil",
+      "subtitle": "Sencillo y rápido",
+      "description": "Registra micciones, bebidas y pérdidas en pocos toques. Tu racha muestra cuántos días seguidos has registrado."
+    },
+    "share": {
+      "title": "Comparte tu diario",
+      "subtitle": "Consulta tus totales",
+      "description": "Consulta los totales diarios y gráficos sencillos de lo que has registrado, y exporta tu diario en PDF, CSV o JSON para compartirlo si quieres."
+    },
+    "getStarted": "Empezar",
+    "next": "Siguiente",
+    "skip": "Omitir",
+    "acceptance": "Al continuar, aceptas los {{terms}}. Consulta cómo se tratan tus datos en la {{privacy}}."
+  },
+  "pdf": {
+    "title": "Diario miccional",
+    "generatedBy": "Eleva Diary, de Eleva Care",
+    "generatedOn": "Generado el",
+    "page": "Página",
+    "of": "de",
+    "time": "Hora",
+    "fluidIntake": "Líquidos ingeridos",
+    "type": "Tipo",
+    "ml": "ml",
+    "voidVolume": "Vol. micción",
+    "urineLeaks": "Pérdidas de orina",
+    "drops": "Gotas",
+    "moderate": "Med.",
+    "full": "Abund.",
+    "urgency": "Urg.",
+    "pain": "Dolor",
+    "notes": "Notas",
+    "dailyTotal": "Total diario:",
+    "voids": {
+      "one": "micción",
+      "other": "micciones"
+    },
+    "leaks": {
+      "one": "pérdida",
+      "other": "pérdidas"
+    },
+    "withPain": "con dolor",
+    "fluidTypes": {
+      "water": "Agua",
+      "coffee": "Café",
+      "tea": "Té",
+      "juice": "Zumo",
+      "alcohol": "Alcohol",
+      "other": "Otro"
+    },
+    "volumes": {
+      "small": "Pequeño",
+      "medium": "Mediano",
+      "large": "Grande"
+    }
+  },
+  "termsUpdate": {
+    "titleChanged": "Los Términos de uso han cambiado",
+    "titleReview": "Revisa los Términos de uso",
+    "body": "Lee los Términos de uso y pulsa Aceptar para aceptarlos.",
+    "keepUsing": "Mientras tanto, puedes seguir usando tu diario y puedes eliminar tus datos en cualquier momento con Borrar todos los datos en Ajustes.",
+    "read": "Leer los Términos de uso",
+    "accept": "Aceptar",
+    "later": "Ahora no"
+  },
+  "disclaimer": {
+    "text": "Eleva Diary es un diario personal. No es un producto sanitario y no diagnostica, trata, cura ni previene ninguna afección. Consulta a un profesional de la salud sobre tus síntomas."
+  },
+  "a11y": {
+    "forms": {
+      "urgencyValue": "{{value}} de 5",
+      "volumeSmallRange": "menos de 100 mililitros",
+      "volumeMediumRange": "de 100 a 300 mililitros",
+      "volumeLargeRange": "más de 300 mililitros",
+      "amountValue": "{{amount}} mililitros",
+      "decreaseAmount": "Reducir {{step}} mililitros",
+      "increaseAmount": "Aumentar {{step}} mililitros",
+      "quickAmounts": "Cantidades habituales"
+    },
+    "history": {
+      "entryCount": {
+        "one": "{{count}} registro",
+        "other": "{{count}} registros"
+      },
+      "voidCount": {
+        "one": "{{count}} micción",
+        "other": "{{count}} micciones"
+      },
+      "leakCount": {
+        "one": "{{count}} pérdida",
+        "other": "{{count}} pérdidas"
+      },
+      "millilitres": {
+        "one": "{{count}} mililitro",
+        "other": "{{count}} mililitros"
+      },
+      "urgencyShort": "Urgencia {{value}}",
+      "urgencyOfFive": "Urgencia {{value}} de 5, {{description}}",
+      "withLeak": "con pérdida",
+      "note": "Nota: {{notes}}",
+      "chooseDateHint": "Abre un calendario para elegir una fecha",
+      "goToTodayHint": "Muestra los registros de hoy",
+      "previousWeek": "Semana anterior",
+      "nextWeek": "Semana siguiente"
+    },
+    "settings": {
+      "millilitres": "{{value}} mililitros",
+      "decreaseBy": "Reducir {{amount}} ml",
+      "increaseBy": "Aumentar {{amount}} ml",
+      "goalChange": "{{date}}, objetivo de líquidos cambiado de {{from}} a {{to}}",
+      "pageOf": "Página {{page}} de {{total}}"
+    },
+    "today": {
+      "streak": {
+        "one": "Registros durante {{count}} día seguido",
+        "other": "Registros durante {{count}} días seguidos"
+      },
+      "streakHint": "Muestra el resumen",
+      "statWithTarget": "{{label}}, {{value}} de {{target}} mililitros",
+      "statHint": "Muestra opciones para ver estos registros en el historial o añadir uno",
+      "periodPicker": "Periodo del resumen",
+      "timeRange": "de {{start}} a {{end}}",
+      "periodHint": "Abre esta franja del día en el historial",
+      "voids": {
+        "one": "{{count}} micción",
+        "other": "{{count}} micciones"
+      },
+      "drinks": {
+        "one": "{{count}} bebida, {{amount}} mililitros",
+        "other": "{{count}} bebidas, {{amount}} mililitros"
+      },
+      "leaks": {
+        "one": "{{count}} pérdida",
+        "other": "{{count}} pérdidas"
+      },
+      "millilitres": "{{amount}} mililitros",
+      "weeklyChart": "Gráfico de micciones y líquidos de cada uno de los últimos 7 días",
+      "monthlyChart": "Gráfico de la media diaria de micciones y líquidos, semana a semana, de los últimos 30 días",
+      "fluidBalanceChart": "Gráfico de líquidos ingeridos y orina estimada de cada uno de los últimos 7 días",
+      "chartDay": "{{date}}: {{details}}",
+      "chartWeek": "Semana del {{start}} al {{end}}: {{details}}",
+      "avgVoidsPerDay": "una media de {{count}} micciones al día",
+      "avgFluidsPerDay": "una media de {{amount}} mililitros de líquidos al día",
+      "intakeOutput": "ingesta {{intake}} mililitros, orina estimada {{output}} mililitros",
+      "dayHint": "Abre este día en el historial",
+      "trendUp": "{{value}} más que en el periodo anterior",
+      "trendDown": "{{value}} menos que en el periodo anterior",
+      "daysOf": "{{count}} de {{total}} días con registros",
+      "statFluids": "{{label}}, {{value}} mililitros"
+    }
+  },
+  "csv": {
+    "headers": {
+      "id": "ID",
+      "type": "Tipo",
+      "timestamp": "Fecha y hora",
+      "date": "Fecha",
+      "time": "Hora",
+      "volume": "Volumen",
+      "volumeMl": "Volumen (ml)",
+      "urgency": "Urgencia",
+      "hadLeak": "Pérdida",
+      "hadPain": "Dolor",
+      "drinkType": "Tipo de bebida",
+      "amountMl": "Cantidad (ml)",
+      "severity": "Cantidad de la pérdida",
+      "activity": "Actividad",
+      "notes": "Notas"
+    },
+    "types": {
+      "urination": "Micción",
+      "fluid": "Bebida",
+      "leak": "Pérdida"
+    }
+  }
+}

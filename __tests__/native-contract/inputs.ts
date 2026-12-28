@@ -97,6 +97,16 @@ export const GOAL_STEPS = [
     ],
     days: ["2026-12-03", "2026-12-04", "2026-12-05", "2026-12-10", "2026-12-11", "2026-12-15", "2026-12-16"],
   },
+  {
+    // The first change dated later ends the search, whatever comes after it
+    name: "changed after the phone's clock was set back",
+    steps: [
+      { now: "2026-12-05T10:00:00.000Z", fluidTarget: 1200 },
+      { now: "2026-12-20T10:00:00.000Z", fluidTarget: 1400 },
+      { now: "2026-12-10T10:00:00.000Z", fluidTarget: 1600 },
+    ],
+    days: ["2026-12-04", "2026-12-05", "2026-12-12", "2026-12-20"],
+  },
 ];
 
 const valid = {
@@ -220,6 +230,46 @@ export const BACKUPS_TO_WRITE = [
       language: "en" as const, streak: { currentStreak: 2, lastActiveDate: "2026-12-28" },
     },
   },
+];
+
+/**
+ * Two and a half months of entries for the Summary: a visit at every hour of
+ * the day, days with only a leak, days with nothing, and measured amounts.
+ */
+const AUTUMN: DiaryEntry[] = Array.from({ length: 75 }, (_, i) => {
+  const at = (hour: number, minute = 0) =>
+    new Date(Date.UTC(2026, 9, 15 + i, hour, minute)).toISOString();
+  if (i % 9 === 4) return [];
+  if (i % 9 === 7) return [leak(1000 + i * 10, at(10))];
+  return [
+    urination(1000 + i * 10, at(i % 24, 30), { volume: ["small", "medium", "large"][i % 3] }),
+    urination(1001 + i * 10, at((i * 7) % 24), i % 4 === 0 ? { volumeMl: 180.5 } : {}),
+    ...(i % 2 === 0 ? [urination(1002 + i * 10, at(4, 59))] : []),
+    // On 25 December the day's total is exactly that day's target
+    fluid(1003 + i * 10, at(9), { amount: i === 71 ? 1400 : 900 + i * 10 }),
+    fluid(1004 + i * 10, at(15), { amount: i % 5 === 0 ? 330.5 : 400 }),
+    ...(i % 6 === 0 ? [leak(1005 + i * 10, at(20))] : []),
+  ];
+}).flat();
+export const INSIGHT_ENTRIES: DiaryEntry[] = [
+  ...AUTUMN,
+  // Differences of exactly -2.5 ml and -0.25 visits: half of what is shown
+  fluid(1900, "2027-03-05T12:00:00.000Z", { amount: 1000 }),
+  ...[0, 1, 2, 3].map((i) => urination(1901 + i, `2027-03-0${2 + i}T12:00:00.000Z`)),
+  urination(1905, "2027-03-05T13:00:00.000Z"),
+  fluid(1906, "2027-03-10T12:00:00.000Z", { amount: 990 }),
+  ...[0, 1, 2, 3].map((i) => urination(1907 + i, `2027-03-${10 + i}T12:00:00.000Z`)),
+];
+export const INSIGHT_GOALS = [
+  { changedAt: "2026-12-10T12:00:00.000Z", goals: { fluidTarget: 1800 }, changes: { fluidTarget: { from: null, to: 1800 } } },
+  { changedAt: "2026-12-26T12:00:00.000Z", goals: { fluidTarget: 2000 }, changes: { fluidTarget: { from: 1800, to: 2000 } } },
+];
+export const INSIGHTS = [
+  { name: "a full diary", today: "2026-12-28", from: "2026-10-15" },
+  { name: "nothing to compare with", today: "2026-12-28", from: "2026-12-23" },
+  { name: "an older diary, now empty", today: "2027-01-10", from: "2026-10-15" },
+  { name: "no entries", today: "2026-12-28", from: "2027-01-01" },
+  { name: "differences of exactly a half, downwards", today: "2027-03-14", from: "2027-03-01" },
 ];
 
 /** The device's own first weekday (1 = Sunday) and region. */
