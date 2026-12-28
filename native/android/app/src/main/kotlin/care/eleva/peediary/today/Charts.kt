@@ -80,7 +80,8 @@ private fun PairChart(
                         Box(Modifier.align(Alignment.TopCenter).padding(top = 2.dp).size(8.dp).background(EntryType.Leak.fill, CircleShape))
                     }
                 }
-                LimitedTextScale(1.3f) {
+                // Months and "This week" are longer than a weekday
+                LimitedTextScale(if (labelLines > 1) 1.15f else 1.3f) {
                     Text(
                         pair.label, Modifier.padding(vertical = Space.xs), if (pair.isCurrent) Palette.teal else Palette.inkSecondary,
                         fontWeight = if (pair.isCurrent) FontWeight.Bold else FontWeight.Medium, textAlign = TextAlign.Center,
@@ -176,11 +177,12 @@ fun MonthChart(days: List<DayTotals>, target: Double?) {
         EntryType.Urination.fill to t["insights.avgVoids"], EntryType.Fluid.fill to t["insights.avgFluids"],
         (EntryType.Leak.fill to t["home.summary.leaks"]).takeIf { weeks.any { it.leaks > 0 } },
     )
-    // "22–28" over "Dec", or "26–1" over "Oct–Nov"
+    val hasRoom = TextScale.current <= 1.05f
+    // "22–28" over "Dec", or "26–1" over "Oct–Nov", which is "Nov" when the text is large
     fun label(week: WeekAverages): String {
         val first = formats.month(week.first)
         val last = formats.month(week.last)
-        return "${week.first.dayOfMonth}–${week.last.dayOfMonth}\n${if (first == last) first else "$first–$last"}"
+        return "${week.first.dayOfMonth}–${week.last.dayOfMonth}\n${if (first == last || !hasRoom) last else "$first–$last"}"
     }
     ChartCard(legend) {
         PairChart(

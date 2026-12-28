@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -58,7 +59,8 @@ private fun Entry(entry: DiaryEntry, modifier: Modifier) {
     val app = LocalApp.current
     val t = app.texts
     Column(
-        modifier.testTag("history-detail").verticalScroll(rememberScrollState()).padding(Space.xl), Arrangement.spacedBy(Space.lg),
+        // TalkBack says that it opened: the list keeps the focus
+        modifier.testTag("history-detail").semantics { paneTitle = t["entry.${entry.type.code}"] }.verticalScroll(rememberScrollState()).padding(Space.xl), Arrangement.spacedBy(Space.lg),
     ) {
         Row(
             Modifier.semantics(mergeDescendants = true) { heading() }, Arrangement.spacedBy(Space.md), Alignment.CenterVertically,

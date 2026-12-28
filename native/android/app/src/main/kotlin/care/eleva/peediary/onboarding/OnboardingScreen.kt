@@ -76,9 +76,11 @@ fun OnboardingScreen() {
     // button of the footer goes there. Once moved it stays: without it the page
     // may fit again.
     val isHuge = TextScale.isHuge
-    var isTall by remember(LocalWindowSize.current, TextScale.current) { mutableStateOf(isHuge) }
+    val window = LocalWindowSize.current
+    val scale = TextScale.current
+    var isTall by remember(window, scale) { mutableStateOf(isHuge) }
     // The largest number stands for not measured yet
-    LaunchedEffect(lastScroll, isTall) { snapshotFlow { lastScroll.maxValue }.collect { if (it in 1..<Int.MAX_VALUE) isTall = true } }
+    LaunchedEffect(window, scale) { snapshotFlow { lastScroll.maxValue }.collect { if (it in 1..<Int.MAX_VALUE) isTall = true } }
     val nearEnd = with(LocalDensity.current) { 48.dp.roundToPx() }
     val seesStart by remember { derivedStateOf { lastScroll.maxValue - lastScroll.value < nearEnd } }
 
@@ -104,7 +106,7 @@ fun OnboardingScreen() {
         }
         HorizontalPager(pager, Modifier.weight(1f)) { index ->
             val shown = Step.entries[index]
-            PageContent(shown, if (shown == Step.Share) lastScroll else rememberScrollState(), titles[index]) { if (isTall) Start(app) }
+            PageContent(shown, if (shown == Step.Share) lastScroll else rememberScrollState(), titles[index], shown == Step.Share && isTall) { if (isTall) Start(app) }
         }
         Column(
             Modifier.widthIn(max = 440.dp).padding(horizontal = Space.xl).padding(top = Space.md, bottom = Space.lg),
@@ -130,7 +132,7 @@ fun OnboardingScreen() {
 }
 
 @Composable
-private fun PageContent(step: Step, scroll: ScrollState, title: FocusRequester, start: @Composable () -> Unit) {
+private fun PageContent(step: Step, scroll: ScrollState, title: FocusRequester, isTall: Boolean, start: @Composable () -> Unit) {
     val t = LocalApp.current.texts
     val window = LocalWindowSize.current
     val typography = MaterialTheme.typography
@@ -139,7 +141,7 @@ private fun PageContent(step: Step, scroll: ScrollState, title: FocusRequester, 
             Modifier.verticalScroll(scroll).widthIn(max = 480.dp).padding(horizontal = Space.xl, vertical = Space.lg),
             Arrangement.spacedBy(Space.md), Alignment.CenterHorizontally,
         ) {
-            if (!window.isShort) Illustration(step, if (window.height < 740 || TextScale.isLarge) 116.dp else 168.dp)
+            if (!window.isShort) Illustration(step, if (isTall || window.height < 740 || TextScale.isLarge) 116.dp else 168.dp)
             Text(
                 t["onboarding.${step.key}.title"],
                 Modifier.focusRequester(title).focusable().semantics { heading() }.testTag("onboarding-title-${step.ordinal}"),

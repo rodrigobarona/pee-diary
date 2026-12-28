@@ -90,7 +90,7 @@ private fun Pages(app: AppModel, window: WindowSize) {
                     BackHandler { router.showsSettings = false }
                     Titled(app.texts["tabs.settings"]) { SettingsScreen() }
                 }
-                Page.Kind.Form -> checkNotNull(shown.form).let { Titled(app.texts[it.titleKey]) { EntryForm(it) } }
+                Page.Kind.Form -> checkNotNull(shown.form).let { Titled(app.texts[it.titleKey]) { Surface { EntryForm(it) } } }
             }
         }
     }

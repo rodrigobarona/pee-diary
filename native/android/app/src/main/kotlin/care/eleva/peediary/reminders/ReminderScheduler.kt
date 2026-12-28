@@ -79,8 +79,7 @@ class ReminderScheduler(private val context: Context) {
 
     /** An alarm rang: shows the reminder and sets the next one, unless the other alarm did so already. */
     fun deliver() {
-        if (System.currentTimeMillis() < saved.getLong(NEXT, Long.MAX_VALUE)) return
-        show()
+        if (System.currentTimeMillis() >= saved.getLong(NEXT, Long.MAX_VALUE)) show()
         scheduleNext()
     }
 
