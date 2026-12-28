@@ -364,6 +364,143 @@
       ]
     }
   ],
+  "customRanges": {
+    "entries": [
+      {
+        "id": "00000000-0000-4000-8000-000000000500",
+        "timestamp": "2026-12-26T23:59:59.999Z",
+        "createdAt": "2026-12-26T23:59:59.999Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000501",
+        "timestamp": "2026-12-27T00:00:00.000Z",
+        "createdAt": "2026-12-27T00:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000502",
+        "timestamp": "2026-12-27T00:59:59.999Z",
+        "createdAt": "2026-12-27T00:59:59.999Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000503",
+        "timestamp": "2026-12-27T01:00:00.000Z",
+        "createdAt": "2026-12-27T01:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000504",
+        "timestamp": "2026-12-27T04:59:59.999Z",
+        "createdAt": "2026-12-27T04:59:59.999Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000505",
+        "timestamp": "2026-12-27T05:00:00.000Z",
+        "createdAt": "2026-12-27T05:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000506",
+        "timestamp": "2026-12-28T23:59:59.999Z",
+        "createdAt": "2026-12-28T23:59:59.999Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000507",
+        "timestamp": "2026-12-29T00:00:00.000Z",
+        "createdAt": "2026-12-29T00:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000508",
+        "timestamp": "2026-12-29T00:59:59.999Z",
+        "createdAt": "2026-12-29T00:59:59.999Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000509",
+        "timestamp": "2026-12-29T01:00:00.000Z",
+        "createdAt": "2026-12-29T01:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000510",
+        "timestamp": "2026-12-29T04:59:59.999Z",
+        "createdAt": "2026-12-29T04:59:59.999Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000511",
+        "timestamp": "2026-12-29T05:00:00.000Z",
+        "createdAt": "2026-12-29T05:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 250
+      }
+    ],
+    "cases": [
+      {
+        "start": "2026-12-27T15:20:00.000Z",
+        "end": "2026-12-28T15:20:00.000Z",
+        "entryIds": [
+          "00000000-0000-4000-8000-000000000503",
+          "00000000-0000-4000-8000-000000000504",
+          "00000000-0000-4000-8000-000000000505",
+          "00000000-0000-4000-8000-000000000506",
+          "00000000-0000-4000-8000-000000000507",
+          "00000000-0000-4000-8000-000000000508"
+        ]
+      },
+      {
+        "start": "2026-12-28T15:20:00.000Z",
+        "end": "2026-12-28T06:00:00.000Z",
+        "entryIds": [
+          "00000000-0000-4000-8000-000000000506",
+          "00000000-0000-4000-8000-000000000507",
+          "00000000-0000-4000-8000-000000000508"
+        ]
+      },
+      {
+        "start": "2026-12-27T12:00:00.000Z",
+        "end": "2026-12-27T12:00:00.000Z",
+        "entryIds": [
+          "00000000-0000-4000-8000-000000000503",
+          "00000000-0000-4000-8000-000000000504",
+          "00000000-0000-4000-8000-000000000505"
+        ]
+      },
+      {
+        "start": "2026-12-28T12:00:00.000Z",
+        "end": "2026-12-26T12:00:00.000Z",
+        "entryIds": []
+      }
+    ]
+  },
   "goals": [
     {
       "name": "never set",
@@ -472,6 +609,96 @@
         {
           "day": "2026-12-28",
           "fluidTarget": null
+        }
+      ]
+    },
+    {
+      "name": "changed around midnight",
+      "steps": [
+        {
+          "now": "2026-12-05T00:30:00.000Z",
+          "fluidTarget": 1200
+        },
+        {
+          "now": "2026-12-11T04:30:00.000Z",
+          "fluidTarget": 1400
+        },
+        {
+          "now": "2026-12-15T23:59:59.999Z",
+          "fluidTarget": 1600
+        }
+      ],
+      "expected": {
+        "goals": {
+          "fluidTarget": 1600
+        },
+        "goalHistory": [
+          {
+            "changedAt": "2026-12-05T00:30:00.000Z",
+            "goals": {
+              "fluidTarget": 1200
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": null,
+                "to": 1200
+              }
+            }
+          },
+          {
+            "changedAt": "2026-12-11T04:30:00.000Z",
+            "goals": {
+              "fluidTarget": 1400
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": 1200,
+                "to": 1400
+              }
+            }
+          },
+          {
+            "changedAt": "2026-12-15T23:59:59.999Z",
+            "goals": {
+              "fluidTarget": 1600
+            },
+            "changes": {
+              "fluidTarget": {
+                "from": 1400,
+                "to": 1600
+              }
+            }
+          }
+        ]
+      },
+      "onDay": [
+        {
+          "day": "2026-12-03",
+          "fluidTarget": null
+        },
+        {
+          "day": "2026-12-04",
+          "fluidTarget": 1200
+        },
+        {
+          "day": "2026-12-05",
+          "fluidTarget": 1200
+        },
+        {
+          "day": "2026-12-10",
+          "fluidTarget": 1200
+        },
+        {
+          "day": "2026-12-11",
+          "fluidTarget": 1400
+        },
+        {
+          "day": "2026-12-15",
+          "fluidTarget": 1600
+        },
+        {
+          "day": "2026-12-16",
+          "fluidTarget": 1600
         }
       ]
     }
@@ -926,6 +1153,222 @@
         }
       ],
       "expected": "﻿ID,Tipo,Data e hora,Data,Hora,Volume,Volume (ml),Urgência,Perda,Dor,Tipo de bebida,Quantidade (ml),Quantidade da perda,Atividade,Notas\r\n00000000-0000-4000-8000-000000000001,Micção,2026-12-28T07:10:00.000Z,2026-12-28,06:10,Grande,420,2,Não,Não,,,,,Measured with the jug\r\n00000000-0000-4000-8000-000000000002,Bebida,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Café,150,,,\r\n00000000-0000-4000-8000-000000000003,Perda,2026-12-27T23:30:00.000Z,2026-12-27,22:30,,,3,,,,,Média,A tossir,\"Constipação, à noite\"\r\n00000000-0000-4000-8000-000000000004,Micção,2026-12-28T00:20:00.000Z,2026-12-27,23:20,Pequeno,,5,Sim,Sim,,,,,\r\n00000000-0000-4000-8000-000000000005,Bebida,2026-12-01T00:15:00.000Z,2026-11-30,23:15,,,,,,Álcool,330.5,,,'=SUM(A1:A2)\r\n00000000-0000-4000-8000-000000000006,Bebida,2026-11-30T12:00:00.000Z,2026-11-30,11:00,,,,,,Outro,250,,,\"Said \"\"less than <200 ml\"\", & went on\nsecond line\"\r\n00000000-0000-4000-8000-000000000007,Perda,2026-10-25T00:30:00.000Z,2026-10-25,00:30,,,4,,,,,Abundante,,\r\n00000000-0000-4000-8000-000000000008,Perda,2026-03-29T01:30:00.000Z,2026-03-29,01:30,,,3,,,,,Gotas,A fazer exercício,'-5 today\r\n00000000-0000-4000-8000-000000000009,Micção,2026-03-29T00:59:59.999Z,2026-03-28,23:59,Médio,90.25,1,Não,Não,,,,,"
+    },
+    {
+      "language": "en",
+      "labels": {
+        "headers": [
+          "ID",
+          "Type",
+          "Date and time",
+          "Date",
+          "Time",
+          "Volume",
+          "Volume (ml)",
+          "Urgency",
+          "Leak",
+          "Pain",
+          "Drink type",
+          "Amount (ml)",
+          "Leak amount",
+          "Activity",
+          "Notes"
+        ],
+        "yes": "Yes",
+        "no": "No",
+        "values": {
+          "type": {
+            "urination": "Bathroom visit",
+            "fluid": "Drink",
+            "leak": "Leak"
+          },
+          "volume": {
+            "small": "Small",
+            "medium": "Medium",
+            "large": "Large"
+          },
+          "drinkType": {
+            "water": "Water",
+            "coffee": "Coffee",
+            "tea": "Tea",
+            "juice": "Juice",
+            "alcohol": "Alcohol",
+            "other": "Other"
+          },
+          "severity": {
+            "drops": "Drops",
+            "moderate": "Medium",
+            "full": "Full"
+          },
+          "activity": {
+            "coughing": "Coughing",
+            "sneezing": "Sneezing",
+            "laughing": "Laughing",
+            "exercise": "Exercising",
+            "lifting": "Lifting",
+            "standing": "Standing up",
+            "walking": "Walking",
+            "sleeping": "Sleeping",
+            "other": "Other"
+          }
+        }
+      },
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000400",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "=SUM(A1:A2)"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000401",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "+351 900 000 000"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000402",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "-5 today"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000403",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "@home"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000404",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "\tindented"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000405",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "\rreturn"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000406",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": " =not first"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000407",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "one, two"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000408",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "a \"quoted\" word"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000409",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "=\"both\", really"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000410",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "windows\r\nline"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000411",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "unix\nline"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000412",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "old mac\rline"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000413",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "não, às 3h ☕️"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000414",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": ""
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000415",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "'already"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000416",
+          "timestamp": "2026-12-28T08:15:00.000Z",
+          "createdAt": "2026-12-28T08:15:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "semi;colon"
+        }
+      ],
+      "expected": "﻿ID,Type,Date and time,Date,Time,Volume,Volume (ml),Urgency,Leak,Pain,Drink type,Amount (ml),Leak amount,Activity,Notes\r\n00000000-0000-4000-8000-000000000400,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,'=SUM(A1:A2)\r\n00000000-0000-4000-8000-000000000401,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,'+351 900 000 000\r\n00000000-0000-4000-8000-000000000402,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,'-5 today\r\n00000000-0000-4000-8000-000000000403,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,'@home\r\n00000000-0000-4000-8000-000000000404,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,'\tindented\r\n00000000-0000-4000-8000-000000000405,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,\"'\rreturn\"\r\n00000000-0000-4000-8000-000000000406,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,, =not first\r\n00000000-0000-4000-8000-000000000407,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,\"one, two\"\r\n00000000-0000-4000-8000-000000000408,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,\"a \"\"quoted\"\" word\"\r\n00000000-0000-4000-8000-000000000409,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,\"'=\"\"both\"\", really\"\r\n00000000-0000-4000-8000-000000000410,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,\"windows\r\nline\"\r\n00000000-0000-4000-8000-000000000411,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,\"unix\nline\"\r\n00000000-0000-4000-8000-000000000412,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,\"old mac\rline\"\r\n00000000-0000-4000-8000-000000000413,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,\"não, às 3h ☕️\"\r\n00000000-0000-4000-8000-000000000414,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,\r\n00000000-0000-4000-8000-000000000415,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,'already\r\n00000000-0000-4000-8000-000000000416,Drink,2026-12-28T08:15:00.000Z,2026-12-28,07:15,,,,,,Water,250,,,semi;colon"
     }
   ],
   "json": {
@@ -4007,6 +4450,111 @@
             "pain": "8 com dor"
           },
           "disclaimer": "O Eleva Diary é um diário pessoal. Não é um dispositivo médico e não diagnostica, trata, cura nem previne qualquer doença. Fale com um profissional de saúde sobre os seus sintomas."
+        }
+      ]
+    },
+    {
+      "name": "entries at the same minute, out of order",
+      "language": "en",
+      "device": {
+        "regionCode": "GB",
+        "uses24hourClock": true,
+        "firstWeekday": 2
+      },
+      "locale": "en-GB",
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000310",
+          "timestamp": "2026-12-23T10:00:00.000Z",
+          "createdAt": "2026-12-23T10:00:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "third"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000311",
+          "timestamp": "2026-12-23T09:00:00.000Z",
+          "createdAt": "2026-12-23T09:00:00.000Z",
+          "type": "fluid",
+          "drinkType": "water",
+          "amount": 250,
+          "notes": "first of two at 9:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000312",
+          "timestamp": "2026-12-23T09:00:00.000Z",
+          "createdAt": "2026-12-23T09:00:00.000Z",
+          "type": "leak",
+          "severity": "drops",
+          "urgency": 3,
+          "notes": "second of two at 9:00"
+        }
+      ],
+      "days": [
+        {
+          "title": "Bladder Diary",
+          "date": "Wednesday, 23 December 2026",
+          "headers": [
+            "Time",
+            "Fluid Intake",
+            "Void Volume",
+            "Urine Leaks",
+            "Urg. (1-5)",
+            "Pain",
+            "Notes",
+            "Type",
+            "ml",
+            "Drops",
+            "Med.",
+            "Full"
+          ],
+          "rows": [
+            [
+              "08:00",
+              "Water",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "first of two at 9:00"
+            ],
+            [
+              "08:00",
+              "",
+              "",
+              "",
+              "X",
+              "",
+              "",
+              "3",
+              "",
+              "second of two at 9:00"
+            ],
+            [
+              "09:00",
+              "Water",
+              "250",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "third"
+            ]
+          ],
+          "totals": {
+            "label": "Daily Total:",
+            "fluids": "500",
+            "voids": "0 voids",
+            "leaks": "1 leak",
+            "pain": "-"
+          },
+          "disclaimer": "Eleva Diary is a personal diary. It is not a medical device and does not diagnose, treat, cure or prevent any condition. Talk to a health professional about your symptoms."
         }
       ]
     },

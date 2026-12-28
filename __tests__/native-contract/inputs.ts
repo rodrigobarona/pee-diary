@@ -34,6 +34,33 @@ export const DAY_ENTRIES: DiaryEntry[] = [
   urination(9, "2026-03-29T00:59:59.999Z", { volumeMl: 90.25, urgency: 1 }),
 ];
 
+/** Entries at the very edges of 27 and 28 December in each of the zones. */
+export const RANGE_ENTRIES: DiaryEntry[] = [
+  "2026-12-27T00:00:00.000Z", // Lisbon midnight
+  "2026-12-27T01:00:00.000Z", // Azores midnight
+  "2026-12-27T05:00:00.000Z", // New York midnight
+  "2026-12-29T00:00:00.000Z",
+  "2026-12-29T01:00:00.000Z",
+  "2026-12-29T05:00:00.000Z",
+].flatMap((midnight, i) => [
+  fluid(500 + i * 2, new Date(Date.parse(midnight) - 1).toISOString()),
+  fluid(501 + i * 2, midnight),
+]);
+export const CUSTOM_RANGES = [
+  { start: "2026-12-27T15:20:00.000Z", end: "2026-12-28T15:20:00.000Z" },
+  { start: "2026-12-28T15:20:00.000Z", end: "2026-12-28T06:00:00.000Z" },
+  { start: "2026-12-27T12:00:00.000Z", end: "2026-12-27T12:00:00.000Z" },
+  { start: "2026-12-28T12:00:00.000Z", end: "2026-12-26T12:00:00.000Z" },
+];
+
+/** Notes a spreadsheet could run as a formula, or that could break a row. */
+export const CSV_NOTES: DiaryEntry[] = [
+  "=SUM(A1:A2)", "+351 900 000 000", "-5 today", "@home", "\tindented", "\rreturn",
+  " =not first", "one, two", 'a "quoted" word', "=\"both\", really",
+  "windows\r\nline", "unix\nline", "old mac\rline", "não, às 3h ☕️",
+  "", "'already", "semi;colon",
+].map((notes, i) => fluid(400 + i, "2026-12-28T08:15:00.000Z", { notes }));
+
 export const STREAKS = [
   { name: "empty diary", now: "2026-12-28T12:00:00.000Z", timestamps: [] },
   { name: "today only", now: "2026-12-28T12:00:00.000Z", timestamps: ["2026-12-28T10:00:00.000Z"] },
@@ -59,6 +86,16 @@ export const GOAL_STEPS = [
       { now: "2026-12-20T10:00:00.000Z", fluidTarget: null },
     ],
     days: ["2026-11-30", "2026-12-01", "2026-12-10", "2026-12-11", "2026-12-19", "2026-12-20", "2026-12-28"],
+  },
+  {
+    // These change on different local days in the three zones
+    name: "changed around midnight",
+    steps: [
+      { now: "2026-12-05T00:30:00.000Z", fluidTarget: 1200 },
+      { now: "2026-12-11T04:30:00.000Z", fluidTarget: 1400 },
+      { now: "2026-12-15T23:59:59.999Z", fluidTarget: 1600 },
+    ],
+    days: ["2026-12-03", "2026-12-04", "2026-12-05", "2026-12-10", "2026-12-11", "2026-12-15", "2026-12-16"],
   },
 ];
 
@@ -142,6 +179,11 @@ export const BACKUP_FILES: { name: string; text: string }[] = [
   { name: "target removed", text: backup({ goals: { fluidTarget: null } }) },
   { name: "unknown language", text: backup({ language: "fr" }) },
   { name: "negative streak", text: backup({ streak: { currentStreak: -1, lastActiveDate: null } }) },
+  { name: "goals without a target field", text: backup({ goals: {} }) },
+  { name: "no target yet", text: backup({ goals: { fluidTarget: null }, streak: { currentStreak: 0, lastActiveDate: null } }) },
+  { name: "streak without a last day", text: backup({ streak: { currentStreak: 0 } }) },
+  { name: "goal change without from", text: backup({ goalHistory: [{ changedAt: "2026-01-03T10:00:00.000Z", goals: { fluidTarget: 2000 }, changes: { fluidTarget: { to: 2000 } } }] }) },
+  { name: "goal change from nothing", text: backup({ goalHistory: [{ changedAt: "2026-01-03T10:00:00.000Z", goals: { fluidTarget: 2000 }, changes: { fluidTarget: { from: null, to: 2000 } } }] }) },
   { name: "bad goal history", text: backup({ goalHistory: [{ changedAt: "never" }] }) },
   { name: "null goals", text: backup({ goals: null }) },
   { name: "a list", text: "[]" },
@@ -149,6 +191,41 @@ export const BACKUP_FILES: { name: string; text: string }[] = [
   { name: "empty file", text: "" },
   { name: "cut short", text: backup().slice(0, 200) },
   { name: "not JSON", text: "id,type\n1,fluid" },
+];
+
+/** Diaries to back up, and so what a backup file must contain. */
+export const BACKUPS_TO_WRITE = [
+  {
+    name: "a new diary",
+    state: {
+      entries: [] as DiaryEntry[], goals: { fluidTarget: null }, goalHistory: [],
+      language: "pt" as const, streak: { currentStreak: 0, lastActiveDate: null },
+    },
+  },
+  {
+    name: "targets, notes and edits",
+    state: {
+      entries: [
+        { ...valid.fluid, notes: "with lemon", editHistory: [{ editedAt: "2026-12-28T08:00:00.000Z", changes: { notes: { from: undefined, to: "with lemon" } } }] } as DiaryEntry,
+        urination(24, "2026-12-28T07:20:00.000Z", { volumeMl: 250.5 }),
+        leak(25, "2026-12-27T07:20:00.000Z", { activity: "other" }),
+      ],
+      goals: { fluidTarget: null },
+      goalHistory: [
+        { changedAt: "2026-12-01T10:00:00.000Z", goals: { fluidTarget: 1500 }, changes: { fluidTarget: { from: null, to: 1500 } } },
+        { changedAt: "2026-12-20T10:00:00.000Z", goals: { fluidTarget: null }, changes: { fluidTarget: { from: 1500, to: null } } },
+      ],
+      language: "en" as const, streak: { currentStreak: 2, lastActiveDate: "2026-12-28" },
+    },
+  },
+];
+
+/** The device's own first weekday (1 = Sunday) and region. */
+export const WEEK_STARTS = [
+  { firstWeekday: 1, regionCode: "PT" }, { firstWeekday: 2, regionCode: "PT" },
+  { firstWeekday: 7, regionCode: "US" }, { firstWeekday: null, regionCode: "PT" },
+  { firstWeekday: null, regionCode: "ES" }, { firstWeekday: null, regionCode: "GB" },
+  { firstWeekday: null, regionCode: "AE" }, { firstWeekday: null, regionCode: null },
 ];
 
 export const EDITS: {
@@ -218,6 +295,15 @@ export const REPORTS: {
     ],
   },
   { name: "a day longer than a page", entries: BUSY_DAY, variants: [{ language: "pt", device: device("PT", true) }] },
+  {
+    name: "entries at the same minute, out of order",
+    entries: [
+      fluid(310, "2026-12-23T10:00:00.000Z", { notes: "third" }),
+      fluid(311, "2026-12-23T09:00:00.000Z", { notes: "first of two at 9:00" }),
+      leak(312, "2026-12-23T09:00:00.000Z", { notes: "second of two at 9:00" }),
+    ],
+    variants: [{ language: "en", device: device("GB", true) }],
+  },
   {
     name: "a note longer than a page",
     entries: [

@@ -62,6 +62,7 @@ secrets/
 /research_notes
 /e2e
 /__tests__
+/native
 /walkthrough-output
 /store-screenshots
 /.agents

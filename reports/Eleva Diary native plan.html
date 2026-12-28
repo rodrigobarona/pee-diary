@@ -218,7 +218,13 @@ td:first-child{font-weight:600}
       </ul>
     </div>
   </div>
-  <p>The store listings, privacy answers and website can stay as they are. The review notes, release runbook and compliance mapping mention Expo or its storage and need updating.</p>
+  <p>The privacy promises stay the same, but some documents need updating:</p>
+  <ul>
+    <li><strong>Apple privacy answers:</strong> they rely on the Expo app's storage to keep the diary out of iCloud backup. The native app needs its own proof.</li>
+    <li><strong>Website:</strong> the privacy policy and Privacy Choices page describe Android 7 to 8.1, which the native app no longer supports.</li>
+    <li><strong>Review notes, release runbook and compliance mapping:</strong> they mention Expo or its storage.</li>
+  </ul>
+  <p>The store listing texts can stay as they are.</p>
 </section>
 
 <section>
@@ -230,7 +236,7 @@ td:first-child{font-weight:600}
       <tr><td>The two apps slowly drift apart</td><td>Shared test files, plus one feature list that both must pass before each release</td></tr>
       <tr><td>Android reminders arrive late or stop</td><td>Use Android's normal, slightly flexible alarms, set them again after a restart, and test on a real phone. Some phone brands limit background apps, so exact timing can't be promised.</td></tr>
       <tr><td>The PDF differs from today's</td><td>Build it in phase 1 and compare it with the current report page by page</td></tr>
-      <tr><td>This Mac runs out of space</td><td>Only 13 GB was free after today's build. Free at least 40 GB first, and never build both apps at once.</td></tr>
+      <tr><td>The build computer runs out of space</td><td>Keep 40 GB free, and never build both apps at once.</td></tr>
       <tr><td>The rewrite takes longer than planned</td><td>The decision point after phase 4: publish the Expo app if native isn't ready</td></tr>
     </tbody>
   </table>
@@ -238,11 +244,12 @@ td:first-child{font-weight:600}
 </section>
 
 <section>
-  <h2>Decisions I need from you</h2>
+  <h2>Decisions</h2>
+  <p><strong>Decided on 28 December 2026:</strong> build both native apps, following every recommendation below.</p>
   <ol>
     <li><strong>Are you happy to maintain two apps?</strong> If not, stay on Expo. This one decides everything else.</li>
     <li><strong>Copy version 1 exactly, or add to it?</strong> I recommend an exact copy, with the quick-log widget as the first update.</li>
-    <li><strong>Can we drop older phones?</strong> I recommend iOS 18 and Android 9 as the minimum. From Android 9, every phone can use the encrypted backup your privacy policy describes.</li>
+    <li><strong>Can we drop older phones?</strong> I recommend iOS 18 and Android 9 as the minimum. From Android 9, every phone with a screen lock can use the encrypted backup the privacy policy describes.</li>
     <li><strong>Which app goes first?</strong> I recommend iPhone, because its charts and reminders are simpler. Android then follows a proven design.</li>
   </ol>
 </section>

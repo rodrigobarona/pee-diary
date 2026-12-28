@@ -38,9 +38,8 @@ import {
   getEarliestTimestamp,
   getDateRangePreset,
   type ExportFormat,
-  type CSVLabels,
-  type PDFTranslations,
 } from "@/lib/utils/export";
+import { csvLabels, pdfLabels } from "@/lib/utils/export-labels";
 import { SheetPresentation, sheetDialogStyles, useSheetIsDialog } from "@/components/ui/sheet-presentation";
 
 type PresetKey =
@@ -109,75 +108,6 @@ export default function ExportScreen() {
     setSelectedFormat(fmt);
   }, []);
 
-  // Build PDF translations from i18n
-  const pdfTranslations: PDFTranslations = React.useMemo(
-    () => ({
-      title: t("pdf.title"),
-      generatedBy: t("pdf.generatedBy"),
-      generatedOn: t("pdf.generatedOn"),
-      page: t("pdf.page"),
-      of: t("pdf.of"),
-      time: t("pdf.time"),
-      fluidIntake: t("pdf.fluidIntake"),
-      type: t("pdf.type"),
-      ml: t("pdf.ml"),
-      voidVolume: t("pdf.voidVolume"),
-      urineLeaks: t("pdf.urineLeaks"),
-      drops: t("pdf.drops"),
-      moderate: t("pdf.moderate"),
-      full: t("pdf.full"),
-      urgency: t("pdf.urgency"),
-      pain: t("pdf.pain"),
-      notes: t("pdf.notes"),
-      dailyTotal: t("pdf.dailyTotal"),
-      voids: { one: t("pdf.voids.one"), other: t("pdf.voids.other") },
-      leaks: { one: t("pdf.leaks.one"), other: t("pdf.leaks.other") },
-      withPain: t("pdf.withPain"),
-      disclaimer: t("disclaimer.text"),
-      fluidTypes: {
-        water: t("pdf.fluidTypes.water"),
-        coffee: t("pdf.fluidTypes.coffee"),
-        tea: t("pdf.fluidTypes.tea"),
-        juice: t("pdf.fluidTypes.juice"),
-        alcohol: t("pdf.fluidTypes.alcohol"),
-        other: t("pdf.fluidTypes.other"),
-      },
-      volumes: {
-        small: t("pdf.volumes.small"),
-        medium: t("pdf.volumes.medium"),
-        large: t("pdf.volumes.large"),
-      },
-    }),
-    [t],
-  );
-
-  // CSV column names and values in the user's language
-  const csvLabels: CSVLabels = React.useMemo(() => {
-    const record = (prefix: string, codes: string[]) =>
-      Object.fromEntries(codes.map((code) => [code, t(`${prefix}.${code}`)]));
-    return {
-      headers: [
-        "id", "type", "timestamp", "date", "time", "volume", "volumeMl",
-        "urgency", "hadLeak", "hadPain", "drinkType", "amountMl", "severity",
-        "activity", "notes",
-      ].map((key) => t(`csv.headers.${key}`)) as CSVLabels["headers"],
-      yes: t("common.yes"),
-      no: t("common.no"),
-      values: {
-        type: record("csv.types", ["urination", "fluid", "leak"]),
-        volume: record("pdf.volumes", ["small", "medium", "large"]),
-        drinkType: record("fluid", [
-          "water", "coffee", "tea", "juice", "alcohol", "other",
-        ]),
-        severity: record("leak", ["drops", "moderate", "full"]),
-        activity: record("leak.activities", [
-          "coughing", "sneezing", "laughing", "exercise", "lifting",
-          "standing", "walking", "sleeping", "other",
-        ]),
-      },
-    };
-  }, [t]);
-
   // Handle export
   const handleExport = React.useCallback(async () => {
     if (filteredEntries.length === 0) {
@@ -192,9 +122,9 @@ export default function ExportScreen() {
         filteredEntries,
         selectedFormat,
         { start: startDate, end: endDate },
-        pdfTranslations,
+        pdfLabels(t),
         locale,
-        csvLabels,
+        csvLabels(t),
       );
 
       if (result.success) {
@@ -215,7 +145,7 @@ export default function ExportScreen() {
     } finally {
       setIsExporting(false);
     }
-  }, [filteredEntries, selectedFormat, startDate, endDate, t, pdfTranslations, locale, csvLabels]);
+  }, [filteredEntries, selectedFormat, startDate, endDate, t, locale]);
 
   // Preset options
   const presets: { key: PresetKey; label: string; icon: IconName }[] = [

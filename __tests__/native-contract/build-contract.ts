@@ -15,6 +15,8 @@ import {
 } from "@/lib/store/diary-store";
 import { isValidEntry, sanitizeReminderSettings } from "@/lib/store/persistence";
 import type { DiaryEntry } from "@/lib/store/types";
+import { resolveWeekStartsOn } from "@/lib/i18n/device-format";
+import { exportBackupFile } from "@/lib/utils/backup";
 import { buildImportedState, parseBackupFile } from "@/lib/utils/backup-file";
 import { addDaysToKey, isDayKey, parseDayKey, toDayKey } from "@/lib/utils/day";
 import {
@@ -23,22 +25,26 @@ import {
   formatToJSON,
   generatePDFHTML,
   getDateRangePreset,
-  type CSVLabels,
-  type PDFTranslations,
 } from "@/lib/utils/export";
+import { csvLabels, pdfLabels } from "@/lib/utils/export-labels";
 import { getLaunchAction } from "@/lib/utils/launch";
 import { getReminderTimes, reminderIdentifier } from "@/lib/utils/reminder-schedule";
 
 import {
   BACKUP_FILES,
+  BACKUPS_TO_WRITE,
+  CSV_NOTES,
+  CUSTOM_RANGES,
   DAY_ENTRIES,
   EDITS,
   ENTRY_SAMPLES,
   GOAL_STEPS,
   LAUNCH_STATES,
+  RANGE_ENTRIES,
   REMINDER_SETTINGS,
   REPORTS,
   STREAKS,
+  WEEK_STARTS,
 } from "./inputs";
 
 // The app has no Node types: name the little this file needs
@@ -79,51 +85,6 @@ const translator = (language: Language) => {
   };
 };
 
-// The labels the export screen passes (app/(formSheets)/export.tsx)
-const FLUIDS = ["water", "coffee", "tea", "juice", "alcohol", "other"];
-const record = (t: (key: string) => string, prefix: string, codes: string[]) =>
-  Object.fromEntries(codes.map((code) => [code, t(`${prefix}.${code}`)]));
-
-export const pdfLabels = (language: Language): PDFTranslations => {
-  const t = translator(language);
-  const plain = [
-    "title", "generatedBy", "generatedOn", "page", "of", "time",
-    "fluidIntake", "type", "ml", "voidVolume", "urineLeaks", "drops",
-    "moderate", "full", "urgency", "pain", "notes", "dailyTotal", "withPain",
-  ];
-  return {
-    ...record(t, "pdf", plain),
-    voids: record(t, "pdf.voids", ["one", "other"]),
-    leaks: record(t, "pdf.leaks", ["one", "other"]),
-    disclaimer: t("disclaimer.text"),
-    fluidTypes: record(t, "pdf.fluidTypes", FLUIDS),
-    volumes: record(t, "pdf.volumes", ["small", "medium", "large"]),
-  } as unknown as PDFTranslations;
-};
-
-const csvLabels = (language: Language): CSVLabels => {
-  const t = translator(language);
-  return {
-    headers: [
-      "id", "type", "timestamp", "date", "time", "volume", "volumeMl",
-      "urgency", "hadLeak", "hadPain", "drinkType", "amountMl", "severity",
-      "activity", "notes",
-    ].map((key) => t(`csv.headers.${key}`)) as CSVLabels["headers"],
-    yes: t("common.yes"),
-    no: t("common.no"),
-    values: {
-      type: record(t, "csv.types", ["urination", "fluid", "leak"]),
-      volume: record(t, "pdf.volumes", ["small", "medium", "large"]),
-      drinkType: record(t, "fluid", FLUIDS),
-      severity: record(t, "leak", ["drops", "moderate", "full"]),
-      activity: record(t, "leak.activities", [
-        "coughing", "sneezing", "laughing", "exercise", "lifting",
-        "standing", "walking", "sleeping", "other",
-      ]),
-    },
-  };
-};
-
 const unescapeHTML = (value: string) =>
   value
     .replace(/<br\/>/g, " ")
@@ -134,11 +95,8 @@ const unescapeHTML = (value: string) =>
     .replace(/&amp;/g, "&");
 
 const cells = (html: string, tag: "td" | "th") =>
-  [...html.matchAll(new RegExp(`<${tag}([^>]*)>([\\s\\S]*?)</${tag}>`, "g"))].map(
-    ([, attributes, text]) => ({
-      text: unescapeHTML(text),
-      marked: attributes.includes("has-mark"),
-    })
+  [...html.matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, "g"))].map(
+    ([, text]) => unescapeHTML(text)
   );
 
 /** What the report says, day by day, read back from the HTML it prints. */
@@ -157,19 +115,17 @@ function reportContent(html: string) {
       return {
         title: pick(/<h2>([\s\S]*?)<\/h2>/),
         date: pick(/<div class="day-date">([\s\S]*?)<\/div>/),
-        headers: cells(/<thead>([\s\S]*?)<\/thead>/.exec(page)![1], "th").map(
-          (cell) => cell.text
-        ),
+        headers: cells(/<thead>([\s\S]*?)<\/thead>/.exec(page)![1], "th"),
         // Time, drink, ml, void volume, drops, medium, full, urgency, pain, notes
         rows: [...body.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(([, row]) =>
-          cells(row, "td").map((cell) => cell.text)
+          cells(row, "td")
         ),
         totals: {
-          label: totals[0].text,
-          fluids: totals[1].text,
-          voids: totals[2].text,
-          leaks: totals[3].text,
-          pain: totals[4].text,
+          label: totals[0],
+          fluids: totals[1],
+          voids: totals[2],
+          leaks: totals[3],
+          pain: totals[4],
         },
         disclaimer: pick(/<div class="page-disclaimer">([\s\S]*?)<\/div>/),
       };
@@ -239,6 +195,12 @@ export function buildZoneContract(
     )
   );
 
+  // Dates the user picks in the calendar keep the time of day they had
+  const customRanges = CUSTOM_RANGES.map(({ start, end }) => ({
+    start, end,
+    entryIds: filterEntriesByDateRange(RANGE_ENTRIES, at(start), at(end)).map((e) => e.id),
+  }));
+
   const goals = GOAL_STEPS.map(({ name, steps, days: askedDays }) => {
     useDiaryStore.setState({ goals: { fluidTarget: null }, goalHistory: [] });
     for (const step of steps) {
@@ -257,10 +219,14 @@ export function buildZoneContract(
   });
 
   const now = "2026-12-28T09:41:00.000Z";
-  const csv = LANGUAGES.map((language) => ({
-    language, labels: csvLabels(language), entries: DAY_ENTRIES,
-    expected: formatToCSV(DAY_ENTRIES, csvLabels(language)),
-  }));
+  const writeCSV = (language: Language, entries: DiaryEntry[]) => ({
+    language, labels: csvLabels(translator(language)), entries,
+    expected: formatToCSV(entries, csvLabels(translator(language))),
+  });
+  const csv = [
+    ...LANGUAGES.map((language) => writeCSV(language, DAY_ENTRIES)),
+    writeCSV("en", CSV_NOTES),
+  ];
   const json = {
     now, entries: DAY_ENTRIES,
     expected: withNow(now, () => JSON.parse(formatToJSON(DAY_ENTRIES))),
@@ -277,18 +243,24 @@ export function buildZoneContract(
       return {
         name, language, device, locale: intlLocale(language), entries,
         days: reportContent(
-          generatePDFHTML(entries, range, pdfLabels(language), language)
+          generatePDFHTML(entries, range, pdfLabels(translator(language)), language)
         ),
       };
     })
   );
 
-  return { timeZone, days, streaks, presets, goals, csv, json, reports };
+  return {
+    timeZone, days, streaks, presets,
+    customRanges: { entries: RANGE_ENTRIES, cases: customRanges },
+    goals, csv, json, reports,
+  };
 }
 
-export function buildSharedContract(
-  setDevice: (settings: DeviceSettings) => void
-): Record<string, unknown> {
+export async function buildSharedContract(
+  setDevice: (settings: DeviceSettings) => void,
+  // The text of the file the app last wrote, from the mock in the test file
+  lastWrittenFile: () => string
+): Promise<Record<string, unknown>> {
   const entries = ENTRY_SAMPLES.map(({ name, value }) => ({
     name, value, valid: isValidEntry(value),
   }));
@@ -297,7 +269,14 @@ export function buildSharedContract(
     const parsed = parseBackupFile(text);
     if (!parsed.ok) return { name, text, expected: { ok: false, error: parsed.error } };
     const current = {
-      goals: { fluidTarget: 1234 }, goalHistory: [], language: "pt" as const,
+      goals: { fluidTarget: 1234 },
+      goalHistory: [
+        {
+          changedAt: "2026-01-01T10:00:00.000Z", goals: { fluidTarget: 1234 },
+          changes: { fluidTarget: { from: null, to: 1234 } },
+        },
+      ],
+      language: "pt" as const,
     };
     const { streak: _streak, ...imported } = buildImportedState(parsed.backup, current);
     return {
@@ -305,6 +284,17 @@ export function buildSharedContract(
       expected: { ok: true, skippedEntries: parsed.skippedEntries, imported },
     };
   });
+
+  const backupsToWrite = [];
+  for (const { name, state } of BACKUPS_TO_WRITE) {
+    const now = "2026-12-28T09:41:00.000Z";
+    useDiaryStore.setState(state);
+    jest.useFakeTimers({ now: new Date(now) });
+    const { success } = await exportBackupFile();
+    jest.useRealTimers();
+    if (!success) throw new Error(`Backup not written: ${name}`);
+    backupsToWrite.push({ name, now, state, expected: JSON.parse(lastWrittenFile()) });
+  }
 
   const edits = EDITS.map(({ name, entry, now, set, clear }) => {
     useDiaryStore.setState({ entries: [entry as DiaryEntry] });
@@ -329,9 +319,16 @@ export function buildSharedContract(
     };
   });
 
-  const goalValues = [1500, 0, -5, null, "1500", 250.5, undefined].map((fluidTarget) => ({
-    stored: { fluidTarget: fluidTarget ?? null, voidTarget: 7 },
-    expected: sanitizeGoals({ fluidTarget, voidTarget: 7 }),
+  const goalValues = [
+    ...[1500, 0, -5, null, "1500", 250.5].map((fluidTarget) => ({ fluidTarget, voidTarget: 7 })),
+    { voidTarget: 7 },
+    {},
+    null,
+  ].map((stored) => ({ stored, expected: sanitizeGoals(stored) }));
+
+  // 0 = Sunday, 1 = Monday, 6 = Saturday
+  const weekStarts = WEEK_STARTS.map(({ firstWeekday, regionCode }) => ({
+    firstWeekday, regionCode, expected: resolveWeekStartsOn(firstWeekday, regionCode),
   }));
 
   const currentTerms = "2026-11-11";
@@ -359,7 +356,9 @@ export function buildSharedContract(
     })
   );
 
-  return { entries, backups, edits, reminders, goalValues, launch, formats };
+  return {
+    entries, backups, backupsToWrite, edits, reminders, goalValues, weekStarts, launch, formats,
+  };
 }
 
 /** The app's texts, for the native apps' own string files. */

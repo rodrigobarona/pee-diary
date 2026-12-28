@@ -11,10 +11,20 @@ jest.mock("expo-localization", () => ({
   getCalendars: () => [mockDevice ?? {}],
 }));
 
-test("answers as recorded where the time zone does not matter", () => {
+let mockWritten = "";
+jest.mock("expo-file-system/legacy", () => ({
+  cacheDirectory: "file:///cache/",
+  EncodingType: { UTF8: "utf8" },
+  readDirectoryAsync: async () => [],
+  deleteAsync: async () => undefined,
+  writeAsStringAsync: async (_file: string, text: string) => { mockWritten = text; },
+}));
+jest.mock("expo-sharing", () => ({ isAvailableAsync: async () => true, shareAsync: async () => undefined }));
+
+test("answers as recorded where the time zone does not matter", async () => {
   expectContractFile(
     "cases/shared.json",
-    buildSharedContract((settings) => { mockDevice = settings; })
+    await buildSharedContract((settings) => { mockDevice = settings; }, () => mockWritten)
   );
 });
 
