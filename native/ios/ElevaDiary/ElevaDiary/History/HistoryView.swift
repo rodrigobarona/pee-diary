@@ -6,6 +6,7 @@ import SwiftUI
 struct HistoryView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.window) private var window
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .body) private var textScale = 1.0
     /// The chosen entry already opened as a form, by a tap or by folding.
     @State private var openedForm = false
@@ -55,8 +56,9 @@ struct HistoryView: View {
     }
 
     @ViewBuilder private var list: some View {
-        if window.isShort {
-            // On its side a phone has no room to keep the calendar in place
+        if window.isShort || typeSize.isAccessibilitySize {
+            // On its side, or with very large text, there is no room to keep
+            // the calendar in place
             DayList(hasTwoPanes: hasTwoPanes, chosen: chosen?.id, choose: choose) { header }
         } else {
             VStack(spacing: 0) {
@@ -94,6 +96,7 @@ struct RowSeparatorVertical: View {
 /// "Today", "Yesterday" or the date, with the day's totals: one heading.
 private struct DayHeader: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let t = app.texts
@@ -108,7 +111,9 @@ private struct DayHeader: View {
             Spacer(minLength: 0)
             if !entries.isEmpty {
                 // Wraps when very large text needs the width
-                FlowLayout(spacing: Space.md) {
+                let isStacked = typeSize > .xxLarge
+                let layout = isStacked ? AnyLayout(FlowLayout(spacing: Space.md)) : AnyLayout(HStackLayout(spacing: Space.md))
+                layout {
                     stat(.urination, app.formats.number(totals.visits))
                     stat(.fluid, "\(app.formats.number(totals.fluids)) ml")
                     if totals.leaks > 0 { stat(.leak, app.formats.number(totals.leaks)) }
@@ -153,7 +158,9 @@ private struct DayList<Header: View>: View {
     let hasTwoPanes: Bool
     let chosen: DiaryEntry.ID?
     let choose: (DiaryEntry) -> Void
+    /// Only when it scrolls with the list.
     @ViewBuilder let header: Header
+    private var hasHeader: Bool { Header.self != EmptyView.self }
 
     var body: some View {
         let history = app.history
@@ -178,13 +185,13 @@ private struct DayList<Header: View>: View {
                     }
                 }
             }
-            .defaultScrollAnchor(entries.isEmpty && !window.isShort ? .center : .top, for: .alignment)
+            .defaultScrollAnchor(entries.isEmpty && !hasHeader ? .center : .top, for: .alignment)
             .scrollBounceBehavior(.basedOnSize)
             .accessibilityIdentifier("history-scroll")
             .safeAreaInset(edge: .bottom, spacing: 0) { if entries.isEmpty { addHint } }
             .onChange(of: app.router.scrollsToTop) {
                 guard app.router.tab == .history else { return }
-                withMotion { proxy.scrollTo(window.isShort ? AnyHashable("top") : AnyHashable(history.day), anchor: .top) }
+                withMotion { proxy.scrollTo(hasHeader ? AnyHashable("top") : AnyHashable(history.day), anchor: .top) }
             }
         }
     }
@@ -200,7 +207,7 @@ private struct DayList<Header: View>: View {
                     Text(app.formats.number(entries.count))
                         .font(.caption.weight(.semibold)).foregroundStyle(Color.inkSecondary)
                         .padding(.horizontal, Space.sm).padding(.vertical, Space.xxs)
-                        .background(Color.line, in: .capsule)
+                        .background(Color.surface, in: .capsule)
                         .fixedSize()
                     if typeSize.isAccessibilitySize {
                         Spacer(minLength: 0)
@@ -238,7 +245,7 @@ private struct DayList<Header: View>: View {
     /// Points at the "+" in the bottom bar. In the rail it is at the top, and
     /// very large text needs the room.
     @ViewBuilder private var addHint: some View {
-        if window.isCompact, !window.isShort, !typeSize.isAccessibilitySize {
+        if window.isCompact, !hasHeader {
             VStack(spacing: Space.xs) {
                 Text(app.texts("history.tapToAdd")).font(.subheadline)
                 Image(systemName: "chevron.compact.down").font(.title)

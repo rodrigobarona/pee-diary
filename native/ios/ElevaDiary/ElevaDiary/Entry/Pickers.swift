@@ -148,7 +148,7 @@ struct AmountPicker: View {
                     let isSelected = draft.amount == String(common)
                     Button {
                         if !isSelected { Haptics.selection() }
-                        withAnimation(.snappy) { draft.amount = String(common) }
+                        withMotion { draft.amount = String(common) }
                     } label: {
                         Text("\(app.formats.number(common)) ml")
                             .font(.subheadline.weight(.medium))
@@ -171,7 +171,7 @@ struct AmountPicker: View {
 
     private func change(_ step: Int) {
         let before = draft.amount
-        withAnimation(.snappy) { draft.changeAmount(by: step) }
+        withMotion { draft.changeAmount(by: step) }
         if draft.amount != before { Haptics.selection() }
     }
 }

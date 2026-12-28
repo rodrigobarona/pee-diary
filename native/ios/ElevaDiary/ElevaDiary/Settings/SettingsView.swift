@@ -13,7 +13,9 @@ struct SettingsView: View {
     @State private var choosesFile = false
     @State private var confirmsClear = false
     @State private var typedWord = ""
-    @State private var isWorking = false
+    @State private var work: Work?
+    private enum Work { case exporting, importing }
+    private var isWorking: Bool { work != nil }
     @State private var file: SharedFile?
 
     /// An alert that only tells something.
@@ -68,12 +70,12 @@ struct SettingsView: View {
                 section(t("settings.localBackup")) {
                     row(
                         "export-backup", "arrow.up.doc.fill", t("settings.exportBackup"),
-                        detail: t("settings.exportBackupDescription"), accessory: isWorking ? .progress : .none, action: exportBackup
+                        detail: t("settings.exportBackupDescription"), accessory: work == .exporting ? .progress : .none, action: exportBackup
                     )
                     separator
                     row(
                         "import-backup", "arrow.down.doc.fill", t("settings.importBackup"),
-                        detail: t("settings.importBackupDescription"), accessory: .none
+                        detail: t("settings.importBackupDescription"), accessory: work == .importing ? .progress : .none
                     ) { confirmsImport = true }
                 }
                 .disabled(isWorking)
@@ -236,7 +238,7 @@ struct SettingsView: View {
     }
 
     private func exportBackup() {
-        isWorking = true
+        work = .exporting
         let data = app.store.data
         let calendar = app.formats.calendar
         let folder = app.exports
@@ -246,7 +248,7 @@ struct SettingsView: View {
             } catch {
                 message = Message(title: app.texts("common.error"), text: app.texts("settings.exportBackupError"))
             }
-            isWorking = false
+            work = nil
         }
     }
 
@@ -257,10 +259,10 @@ struct SettingsView: View {
     }
 
     private func importBackup(_ result: Result<URL, any Error>) {
-        isWorking = true
+        work = .importing
         Task {
             await importBackup(from: result)
-            isWorking = false
+            work = nil
         }
     }
 

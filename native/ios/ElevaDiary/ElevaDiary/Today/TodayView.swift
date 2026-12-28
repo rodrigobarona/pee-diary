@@ -216,7 +216,7 @@ private struct TodayTotals: View {
 private struct TargetBar: View {
     let progress: Double
     var body: some View {
-        Capsule().fill(Color.line)
+        Capsule().fill(Color.muted)
             .frame(height: 8)
             .overlay {
                 GeometryReader { proxy in

@@ -198,6 +198,7 @@ private struct ReminderIntervalSheet: View {
 
 /// A row to choose, with a check mark when it is the one.
 struct OptionRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric private var iconWidth = 26.0
     var symbol: String?
     var accent = Accent.teal
@@ -212,7 +213,7 @@ struct OptionRow: View {
             select()
         } label: {
             HStack(spacing: Space.md) {
-                if let symbol {
+                if let symbol, !typeSize.isAccessibilitySize {
                     Image(systemName: symbol).font(.body).foregroundStyle(accent.color).frame(width: iconWidth)
                 }
                 VStack(alignment: .leading, spacing: Space.xxs) {
@@ -220,11 +221,14 @@ struct OptionRow: View {
                     if let detail { Text(detail).font(.footnote).foregroundStyle(Color.inkSecondary) }
                 }
                 .multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
-                Image(systemName: "checkmark")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Color.teal)
-                    .opacity(isSelected ? 1 : 0)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                // Keeps its place, except when large text needs the width
+                if isSelected || !typeSize.isAccessibilitySize {
+                    Image(systemName: "checkmark")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Color.teal)
+                        .opacity(isSelected ? 1 : 0)
+                }
             }
             .padding(.horizontal, Space.lg)
             .padding(.vertical, Space.sm)

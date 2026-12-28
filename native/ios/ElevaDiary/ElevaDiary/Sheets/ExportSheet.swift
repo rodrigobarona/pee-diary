@@ -126,7 +126,7 @@ struct ExportSheet: View {
         .frame(maxWidth: .infinity)
         .background(Color.tealSubtle, in: .rect(cornerRadius: Radius.card))
         .accessibilityElement(children: .combine)
-        .onChange(of: entries) { AccessibilityNotification.Announcement(entries).post() }
+        .onChange(of: spoken(days, entries)) { _, new in AccessibilityNotification.Announcement(new).post() }
         .accessibilityIdentifier("export-summary")
     }
 
