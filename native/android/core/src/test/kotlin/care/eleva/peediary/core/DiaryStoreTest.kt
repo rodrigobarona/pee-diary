@@ -107,6 +107,7 @@ class DiaryStoreTest {
     @Test fun changesShowAtOnceAndAreSavedInOrder() = runTest {
         val store = store()
         assertTrue(store.add(water, now))
+        assertEquals(Timestamp(now), store.entries.single().createdAt)
         val id = store.entries.single().id
         assertTrue(store.update(id) { it.copy(details = water.copy(amount = 300.0)) })
         assertTrue(store.add(water, now.minusSeconds(60), "second"))
@@ -258,17 +259,44 @@ class DiaryStoreTest {
             val store = DiaryStore(storage, exports, environment, this, disk)
             finish()
             val importing = launch { store.importBackup(file) }
-            advanceUntilIdle()
-            // Nothing else may change the diary meanwhile
-            assertFalse(store.add(water, now))
-            repeat(stepsBefore) { disk.step(); advanceUntilIdle() }
-            importing.cancel()
-            finish()
+            // Whatever fails, the test must end: it waits for the disk's work
+            try {
+                advanceUntilIdle()
+                // Nothing else may change the diary meanwhile
+                assertFalse(store.add(water, now))
+                repeat(stepsBefore) { disk.step(); advanceUntilIdle() }
+                importing.cancel()
+            } finally {
+                finish()
+            }
             assertEquals(listOf("new"), store.entries.map { it.id }, "left after $stepsBefore steps")
             assertEquals(store.diary.value.data, storage.saved)
             assertTrue(store.add(water, now))
             finish()
             assertEquals(store.diary.value.data, storage.saved)
+        }
+    }
+
+    @Test fun aNewDiaryIsStartedEvenWhenTheScreenIsLeft() = runTest {
+        for (stepsBefore in 0..3) {
+            storage.saved = DiaryData(listOf(DiaryEntry("old", Timestamp(now), null, water)))
+            storage.unreadable = true
+            val disk = StepByStep()
+            fun finish() { do advanceUntilIdle() while (disk.step()) }
+            val store = DiaryStore(storage, exports, environment, this, disk)
+            finish()
+            assertEquals(Diary.Phase.Failed, store.diary.value.phase)
+            val starting = launch { store.startNewDiary() }
+            try {
+                advanceUntilIdle()
+                repeat(stepsBefore) { disk.step(); advanceUntilIdle() }
+                starting.cancel()
+            } finally {
+                finish()
+            }
+            assertEquals(Diary.Phase.Ready, store.diary.value.phase, "left after $stepsBefore steps")
+            assertEquals(store.diary.value.data, storage.saved)
+            assertTrue(storage.hasRecovery)
         }
     }
 

@@ -133,13 +133,14 @@ class SqliteStorageTest {
 
     @Test fun aNewRecoveryCopyStaysWhenTheClockWasAhead() {
         val recovery = File(folder, "recovery").apply { mkdirs() }
-        repeat(3) { File(recovery, "2031-01-0${it + 1}T00-00-00.000Z-diary-$it").mkdir() }
+        repeat(3) { File(recovery, "${it + 8}-diary-2031-01-0${it + 1}T00-00-00.000Z").mkdir() }
         val before = recoveryCopies().toSet()
         open {
             save(listOf(DiaryChange.Replace(sample)))
             moveToRecovery()
         }
         val new = (recoveryCopies() - before).single()
+        assertTrue(new.name.startsWith("11-diary-"), new.name)
         assertTrue(File(new, "diary.db").exists())
         assertEquals(SqliteStorage.RECOVERY_COPIES, recoveryCopies().size)
     }
@@ -187,7 +188,6 @@ class SqliteStorageTest {
                 save(listOf(DiaryChange.Replace(sample)))
                 val before = recoveryCopies().toSet()
                 moveToRecovery()
-                Thread.sleep(2)
                 (recoveryCopies() - before).single()
             }
         }
