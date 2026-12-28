@@ -57,3 +57,9 @@ public struct Texts: Sendable {
         return table
     }
 }
+
+public extension Double {
+    /// As a count, for the plural of its text. A backup file can have a number
+    /// that is too large for an Int.
+    var count: Int { Int(min(max(rounded(), 0), 1_000_000_000)) }
+}

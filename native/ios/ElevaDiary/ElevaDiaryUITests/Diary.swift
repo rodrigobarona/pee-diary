@@ -14,6 +14,19 @@ extension XCUIApplication {
     /// Any element: a SwiftUI view changes its type more often than its name.
     func item(_ id: String) -> XCUIElement { descendants(matching: .any)[id].firstMatch }
 
+    /// Opens the form for a new entry. A tap while it still slides up is lost.
+    func openForm(_ type: String) {
+        item("add-entry-button").tap()
+        item("add-menu-\(type)").tap()
+        let save = item("form-save")
+        XCTAssertTrue(save.waitForExistence(timeout: 10))
+        var last = CGRect.null
+        while save.frame != last {
+            last = save.frame
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+    }
+
     /// Scrolls until the element can be tapped.
     @discardableResult
     func find(_ id: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {

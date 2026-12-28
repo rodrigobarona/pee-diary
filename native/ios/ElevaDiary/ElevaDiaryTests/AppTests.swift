@@ -5,7 +5,9 @@ import UIKit
 import UserNotifications
 @testable import ElevaDiary
 
-@MainActor private func makeApp(_ change: (inout DiaryData) -> Void = { _ in }) -> AppModel {
+@MainActor private final class Clock { var now = Date.now }
+
+@MainActor private func makeApp(clock: Clock = Clock(), _ change: (inout DiaryData) -> Void = { _ in }) -> AppModel {
     var data = DiaryData()
     data.settings.hasCompletedOnboarding = true
     data.settings.termsAcceptedVersion = Legal.termsVersion
@@ -14,7 +16,7 @@ import UserNotifications
     storage.saved = SavedDiary(data)
     let exports = ExportFolder(.temporaryDirectory.appending(path: "Tests-\(UUID().uuidString)"))
     return AppModel(
-        store: DiaryStore(storage: storage, exports: exports), exports: exports, reminders: ReminderScheduler(center: nil)
+        store: DiaryStore(storage: storage, exports: exports, environment: .init(now: { clock.now })), exports: exports, reminders: ReminderScheduler(center: nil)
     )
 }
 
@@ -74,28 +76,60 @@ import UserNotifications
         let router = Router()
         router.present(.addMenu)
         #expect(router.sheet == .addMenu)
+        router.sheetAppeared()
         router.present(.add(.fluid))
         #expect(router.sheet == nil)
         #expect(router.isSheetVisible)
         router.sheetWasDismissed()
         #expect(router.sheet == .add(.fluid))
+        router.sheetAppeared()
         // A tap on "+" while the form still slides away
         router.sheet = nil
         router.present(.addMenu)
         #expect(router.sheet == nil)
         router.sheetWasDismissed()
         #expect(router.sheet == .addMenu)
+        router.sheetAppeared()
         router.sheet = nil
         router.sheetWasDismissed()
         #expect(!router.isSheetVisible)
+    }
+
+    /// Two rows tapped with two fingers: SwiftUI has not shown the first yet,
+    /// so it will never say that it was dismissed.
+    @Test func twoSheetsAtOnceDoNotLockTheApp() {
+        let router = Router()
+        router.present(.goals)
+        router.present(.export)
+        #expect(router.sheet == .export)
+        router.sheet = nil
+        #expect(!router.isSheetVisible)
+        router.present(.addMenu)
+        #expect(router.sheet == .addMenu)
+    }
+
+    @Test func historyFollowsTheNewDayOnlyFromTheOldOne() {
+        let clock = Clock()
+        let app = makeApp(clock: clock)
+        let today = app.store.today
+        clock.now.addTimeInterval(86_400)
+        app.refresh()
+        #expect(app.history.day == today.adding(days: 1))
+        app.history.day = today.adding(days: -5)
+        clock.now.addTimeInterval(86_400)
+        app.refresh()
+        #expect(app.history.day == today.adding(days: -5))
     }
 
     @Test func todayOpensHistoryWhereItWasTapped() {
         let app = makeApp()
         let day = app.store.today.adding(days: -3)
         app.history.entry = "old"
+        // Beside a wide window the other tab can still have Settings open
+        app.router.history = [.settings]
         app.showHistory(day, period: .evening)
         #expect(app.router.tab == .history)
+        #expect(app.router.history.isEmpty)
         #expect(app.history.day == day)
         #expect(app.history.expanded == [.evening])
         #expect(app.history.entry == nil)
@@ -119,6 +153,18 @@ import UserNotifications
         #expect(app.language == .pt)
         #expect(app.history.day == app.store.today)
         #expect(app.history.filter == nil)
+    }
+
+    /// A backup file can have any number. The screens must survive it.
+    @Test func hugeAmountsDoNotStopTheApp() {
+        #expect(1e19.count == 1_000_000_000)
+        #expect(1.4.count == 1)
+        #expect((-3.0).count == 0)
+        let entry = DiaryEntry(id: "a", timestamp: Timestamp(.now), createdAt: nil, notes: nil, details: .fluid(Fluid(drinkType: .tea, amount: 1e19)))
+        var draft = EntryDraft(entry)
+        draft.changeAmount(by: 50)
+        let app = makeApp { $0.entries = [entry] }
+        #expect(!app.spokenTotals(DayTotals(app.store.today, entries: [entry], calendar: app.store.calendar)).isEmpty)
     }
 
     @Test func aTargetStartsFromWhatTheUserDrinks() {

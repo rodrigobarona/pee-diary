@@ -5,7 +5,7 @@ func spoken(_ parts: String?...) -> String {
     parts.compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
 }
 
-/// An icon on its tint. The icon grows with the text, up to its box.
+/// An icon on its tint. It keeps its size: the text beside it says the same.
 struct IconBadge: View {
     enum Shape { case circle, tile }
     let symbol: String

@@ -17,13 +17,21 @@ final class Router {
     var tab = AppTab.today
     var today: [Page] = []
     var history: [Page] = []
-    var sheet: Sheet? { didSet { if sheet != nil { isSheetVisible = true } } }
+    var sheet: Sheet? {
+        didSet {
+            // One that closes before it was ever shown is not dismissed
+            if sheet != nil { isSheetVisible = true } else if !hasAppeared { isSheetVisible = false }
+        }
+    }
     /// Also true while a sheet slides away: an alert would then be lost.
     private(set) var isSheetVisible = false
     /// Counts taps on the tab that is already open: its screen goes to the top.
     private(set) var scrollsToTop = 0
 
     @ObservationIgnored private var next: Sheet?
+    /// SwiftUI shows a new sheet a moment after `sheet` changes. Until then
+    /// there is nothing to dismiss, and to wait for.
+    @ObservationIgnored private var hasAppeared = false
 
     func openSettings() {
         switch tab {
@@ -45,12 +53,15 @@ final class Router {
     /// Opens a sheet. One that is open, or still slides away, closes first:
     /// iOS would lose the new one.
     func present(_ sheet: Sheet) {
-        guard isSheetVisible else { return self.sheet = sheet }
+        guard hasAppeared else { return self.sheet = sheet }
         next = sheet
         self.sheet = nil
     }
 
+    func sheetAppeared() { hasAppeared = true }
+
     func sheetWasDismissed() {
+        hasAppeared = false
         if let next {
             self.next = nil
             sheet = next

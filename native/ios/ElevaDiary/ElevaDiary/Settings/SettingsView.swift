@@ -13,7 +13,9 @@ struct SettingsView: View {
     @State private var choosesFile = false
     @State private var confirmsClear = false
     @State private var typedWord = ""
-    @State private var isWorking = false
+    @State private var work: Work?
+    private enum Work { case exporting, importing }
+    private var isWorking: Bool { work != nil }
     @State private var file: SharedFile?
 
     /// An alert that only tells something.
@@ -67,13 +69,13 @@ struct SettingsView: View {
                 }
                 section(t("settings.localBackup")) {
                     row(
-                        "export-backup", "externaldrive.badge.plus", t("settings.exportBackup"),
-                        detail: t("settings.exportBackupDescription"), accessory: isWorking ? .progress : .none, action: exportBackup
+                        "export-backup", "arrow.up.doc.fill", t("settings.exportBackup"),
+                        detail: t("settings.exportBackupDescription"), accessory: work == .exporting ? .progress : .none, action: exportBackup
                     )
                     separator
                     row(
-                        "import-backup", "externaldrive.badge.timemachine", t("settings.importBackup"),
-                        detail: t("settings.importBackupDescription"), accessory: .none
+                        "import-backup", "arrow.down.doc.fill", t("settings.importBackup"),
+                        detail: t("settings.importBackupDescription"), accessory: work == .importing ? .progress : .none
                     ) { confirmsImport = true }
                 }
                 .disabled(isWorking)
@@ -236,7 +238,7 @@ struct SettingsView: View {
     }
 
     private func exportBackup() {
-        isWorking = true
+        work = .exporting
         let data = app.store.data
         let calendar = app.formats.calendar
         let folder = app.exports
@@ -246,7 +248,7 @@ struct SettingsView: View {
             } catch {
                 message = Message(title: app.texts("common.error"), text: app.texts("settings.exportBackupError"))
             }
-            isWorking = false
+            work = nil
         }
     }
 
@@ -257,12 +259,24 @@ struct SettingsView: View {
     }
 
     private func importBackup(_ result: Result<URL, any Error>) {
-        // The user closed the file picker, or it could not give the file
-        guard case .success(let url) = result else { return }
+        work = .importing
+        Task {
+            await importBackup(from: result)
+            work = nil
+        }
+    }
+
+    /// Away from the main thread: the file can be large, or still in iCloud.
+    @concurrent nonisolated private static func read(_ url: URL) async throws -> Backup {
         let hasAccess = url.startAccessingSecurityScopedResource()
         defer { if hasAccess { url.stopAccessingSecurityScopedResource() } }
+        return try Backup(reading: Data(contentsOf: url))
+    }
+
+    private func importBackup(from result: Result<URL, any Error>) async {
         do {
-            let backup = try app.store.importBackup(Data(contentsOf: url))
+            let backup = try await Self.read(result.get())
+            try app.store.importBackup(backup)
             app.backupWasImported()
             Haptics.success()
             // In the language of the backup

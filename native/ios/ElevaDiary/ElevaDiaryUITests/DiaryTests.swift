@@ -18,9 +18,7 @@ final class DiaryTests: XCTestCase {
 
     func testLogsADrinkEditsItAndDeletesIt() {
         let app = launchDiary("empty")
-        app.item("add-entry-button").tap()
-        app.item("add-menu-fluid").tap()
-        XCTAssertTrue(app.item("drink-coffee").waitForExistence(timeout: 5))
+        app.openForm("fluid")
         app.item("drink-coffee").tap()
         app.item("form-save").tap()
         app.item("tab-history").tap()
@@ -41,9 +39,7 @@ final class DiaryTests: XCTestCase {
 
     func testAsksBeforeDiscardingChanges() {
         let app = launchDiary("empty")
-        app.item("add-entry-button").tap()
-        app.item("add-menu-urination").tap()
-        XCTAssertTrue(app.item("form-had-pain").waitForExistence(timeout: 5))
+        app.openForm("urination")
         app.switches["form-had-pain"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
         app.item("form-cancel").tap()
         app.alerts.buttons["Keep Editing"].tap()
@@ -57,8 +53,7 @@ final class DiaryTests: XCTestCase {
 
     func testARefusedAmountStaysInTheForm() {
         let app = launchDiary("empty")
-        app.item("add-entry-button").tap()
-        app.item("add-menu-fluid").tap()
+        app.openForm("fluid")
         app.find("form-amount")
         app.item("form-exact-amount-toggle").tap()
         let field = app.textFields["form-exact-amount"]
@@ -80,6 +75,21 @@ final class DiaryTests: XCTestCase {
         XCTAssertTrue(app.item("filter-fluid").isSelected)
         app.item("history-month-picker").tap()
         XCTAssertTrue(app.item("history-month-picker-card").waitForExistence(timeout: 5))
+    }
+
+    /// With very large text the calendar scrolls away with the list.
+    func testTheOpenTabGoesBackToTheTop() {
+        for size in ["UICTContentSizeCategoryL", "UICTContentSizeCategoryAccessibilityXL"] {
+            let app = launchDiary("demo", textSize: size)
+            app.item("tab-history").tap()
+            let title = app.item("history-day-title")
+            XCTAssertTrue(title.waitForExistence(timeout: 5))
+            let top = title.frame.minY
+            app.item("history-scroll").swipeUp()
+            app.item("tab-history").tap()
+            Thread.sleep(forTimeInterval: 1.5)
+            XCTAssertEqual(title.frame.minY, top, accuracy: 2, size)
+        }
     }
 
     func testChangesTheLanguageAtOnce() {
@@ -117,8 +127,7 @@ final class DiaryTests: XCTestCase {
 
     func testTellsThatSavingFailed() {
         let app = launchDiary("empty", ["DIARY_SAVE_FAILS": "1"])
-        app.item("add-entry-button").tap()
-        app.item("add-menu-leak").tap()
+        app.openForm("leak")
         app.item("form-save").tap()
         XCTAssertTrue(app.alerts["Couldn't save your diary"].waitForExistence(timeout: 10))
     }
@@ -138,8 +147,9 @@ final class DiaryTests: XCTestCase {
         XCTAssertEqual(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'fluid target changed'")).count, 1)
     }
 
-    /// The system's own checks: contrast, clipped text, small targets and
-    /// missing labels.
+    /// The system's own checks: clipped text, small targets, and missing labels
+    /// and traits. Its checks of contrast and text size report the system's own
+    /// bars; Theme.swift says the contrast of the colours.
     func testAccessibilityAudit() throws {
         let app = launchDiary("demo")
         try audit(app)
@@ -148,9 +158,7 @@ final class DiaryTests: XCTestCase {
         app.item("settings-button").tap()
         try audit(app)
         app.navigationBars.buttons.firstMatch.tap()
-        app.item("add-entry-button").tap()
-        app.item("add-menu-urination").tap()
-        XCTAssertTrue(app.item("form-save").waitForExistence(timeout: 5))
+        app.openForm("urination")
         try audit(app)
     }
 

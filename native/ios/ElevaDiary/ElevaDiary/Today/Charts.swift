@@ -81,10 +81,13 @@ private struct PairChart: View {
     }
 
     private func bar(_ value: Double, _ color: Color) -> some View {
-        UnevenRoundedRectangle(topLeadingRadius: 3, topTrailingRadius: 3)
+        let shape = UnevenRoundedRectangle(topLeadingRadius: 3, topTrailingRadius: 3)
+        return shape
             .fill(fades ? AnyShapeStyle(.linearGradient(
                 colors: [color, color.opacity(0.5)], startPoint: .top, endPoint: .bottom
             )) : AnyShapeStyle(color))
+            // Coral alone is too light to tell from the white of the card
+            .overlay { shape.strokeBorder(color == .coral ? Color.coralOutline : color, lineWidth: value > 0 ? 1 : 0) }
             .frame(height: value > 0 ? max(value * (height - 8), 4) : 0)
             .frame(maxWidth: widestBar)
     }
@@ -235,6 +238,7 @@ struct BalanceChart: View {
                     let date = app.date(day.day)
                     return .init(
                         day: day.day, left: day.fluids / most, right: day.output / most, label: formats.chartWeekday(date),
+                        isCurrent: day.day == days.last?.day,
                         spoken: t("a11y.today.chartDay", [
                             "date": formats.weekdayAndDay(date),
                             "details": t("a11y.today.intakeOutput", [

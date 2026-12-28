@@ -133,7 +133,7 @@ struct TimelineRow: View {
         case .fluid(let drink):
             return spoken(
                 t("fluid.\(drink.drinkType.rawValue)"),
-                t("a11y.history.millilitres", count: Int(drink.amount.rounded()), shown: app.formats.number(drink.amount))
+                t("a11y.history.millilitres", count: drink.amount.count, shown: app.formats.number(drink.amount))
             )
         case .leak(let leak):
             return spoken(t("leak.\(leak.severity.rawValue)"), urgency(leak.urgency))

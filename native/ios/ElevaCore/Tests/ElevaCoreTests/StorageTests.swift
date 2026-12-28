@@ -106,7 +106,7 @@ struct DiaryStoreTests {
         #expect(!store.add(drink, at: noon))
         store.updateSettings { $0.language = .pt }
         store.clearAll()
-        #expect(throws: (any Error).self) { try store.importBackup(Data(#"{"version":1,"entries":[]}"#.utf8)) }
+        #expect(throws: (any Error).self) { try store.importBackup(Backup(reading: Data(#"{"version":1,"entries":[]}"#.utf8))) }
         #expect(storage.writes == 0 && storage.saved?.entries.count == 9)
         // Try Again
         storage.failsToLoad = false
@@ -174,14 +174,14 @@ struct DiaryStoreTests {
         store.add(drink, at: noon)
         let before = store.data
         #expect(throws: Backup.ReadError.incompatibleVersion) {
-            try store.importBackup(Data(#"{"version":2,"entries":[]}"#.utf8))
+            try store.importBackup(Backup(reading: Data(#"{"version":2,"entries":[]}"#.utf8)))
         }
         let file = try Backup.file(of: DiaryData(), now: noon, calendar: store.calendar)
         storage.failsToSave = true
-        #expect(throws: (any Error).self) { try store.importBackup(file) }
+        #expect(throws: (any Error).self) { try store.importBackup(Backup(reading: file)) }
         #expect(store.data == before && storage.saved == before)
         storage.failsToSave = false
-        #expect(try store.importBackup(file).entries.isEmpty)
+        try store.importBackup(Backup(reading: file))
         #expect(store.entries.isEmpty)
         // What Today shows must follow
         #expect(store.entriesByDay.isEmpty && store.streak.currentStreak == 0)

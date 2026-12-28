@@ -11,6 +11,13 @@ extension Color {
         )
     }
 
+    /// With a stronger colour for Increase Contrast.
+    init(hex: UInt32, highContrast: UInt32) {
+        let normal = UIColor(Color(hex: hex))
+        let strong = UIColor(Color(hex: highContrast))
+        self.init(uiColor: UIColor { $0.accessibilityContrast == .high ? strong : normal })
+    }
+
     static let teal = Color(hex: 0x006D77)
     static let tealDark = Color(hex: 0x004D54)
     /// Behind a selected option.
@@ -21,6 +28,8 @@ extension Color {
     static let aqua = Color(hex: 0xE0FBFC)
     /// A fill only: too light for text.
     static let coral = Color(hex: 0xE29578)
+    /// Around a coral bar, 3.6:1 on white.
+    static let coralOutline = Color(hex: 0xC06F4E)
 
     static let screen = Color(hex: 0xF2F2F7)
     static let surface = Color.white
@@ -28,14 +37,19 @@ extension Color {
     static let pressed = Color(hex: 0xE5E5EA)
 
     static let ink = Color(hex: 0x111827)
-    static let inkSecondary = Color(hex: 0x4B5563)
-    static let inkTertiary = Color(hex: 0x5C6370)
-    static let placeholder = Color(hex: 0x6B7280)
+    static let inkSecondary = Color(hex: 0x4B5563, highContrast: 0x374151)
+    static let inkTertiary = Color(hex: 0x5C6370, highContrast: 0x374151)
+    static let placeholder = Color(hex: 0x6B7280, highContrast: 0x4B5563)
 
-    static let line = Color(hex: 0xE5E7EB)
-    static let outline = Color(hex: 0xE2E8F0)
-    static let chevron = Color(hex: 0x8E8E93)
+    static let line = Color(hex: 0xE5E7EB, highContrast: 0x6F7979)
+    static let outline = Color(hex: 0xE2E8F0, highContrast: 0x6F7979)
+    static let chevron = Color(hex: 0x8E8E93, highContrast: 0x4B5563)
     static let destructive = Color(hex: 0xD70015)
+}
+
+/// An animation that moves things a long way. None with Reduce Motion.
+@MainActor func withMotion(_ change: () -> Void) {
+    withAnimation(UIAccessibility.isReduceMotionEnabled ? nil : .default, change)
 }
 
 /// An icon's colour and the tint behind it.

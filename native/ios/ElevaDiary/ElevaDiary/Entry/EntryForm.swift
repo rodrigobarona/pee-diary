@@ -13,6 +13,8 @@ struct EntryForm: View {
     @State private var alert: Alert?
     @State private var showsExactAmount: Bool
     @State private var showsHistory = false
+    /// A second tap on Save, while the form slides away, must not save twice.
+    @State private var isSaved = false
     @FocusState private var focus: Field?
 
     private enum Field { case amount, notes }
@@ -120,6 +122,7 @@ struct EntryForm: View {
 
     private func save() {
         focus = nil
+        guard !isSaved else { return }
         guard let details = draft.details else { return alert = .amountMissing }
         if let original {
             // Nothing to save is not an edit
@@ -128,6 +131,7 @@ struct EntryForm: View {
         } else {
             guard app.store.add(details, at: draft.date, notes: draft.savedNotes) else { return alert = .refused }
         }
+        isSaved = true
         Haptics.success()
         close()
     }
@@ -174,14 +178,25 @@ struct EntryForm: View {
                     symbolSize: size.symbolSize
                 )
             }
-            DisclosureLink(text: t("urination.volumePrecise"), isOpen: Binding { showsExactAmount } set: { isOpen in
-                withAnimation(.easeInOut(duration: 0.2)) { showsExactAmount = isOpen }
-                // What is not seen is not saved
-                if isOpen { focus = .amount } else { draft.exactVolume = "" }
-            })
-            .accessibilityIdentifier("form-exact-amount-toggle")
-            .padding(.top, Space.xs)
-            if showsExactAmount { amountField($draft.exactVolume, label: t("urination.volumePrecise")) }
+            if original == nil {
+                DisclosureLink(text: t("urination.volumePrecise"), isOpen: Binding { showsExactAmount } set: { isOpen in
+                    withAnimation(.easeInOut(duration: 0.2)) { showsExactAmount = isOpen }
+                    // What is not seen is not saved
+                    if isOpen { focus = .amount } else { draft.exactVolume = "" }
+                })
+                .accessibilityIdentifier("form-exact-amount-toggle")
+                .padding(.top, Space.xs)
+                if showsExactAmount { amountField($draft.exactVolume, label: t("urination.volumePrecise")) }
+            } else {
+                // Always in sight, so a saved amount cannot be lost unseen
+                Text(t("urination.exactAmount"))
+                    .font(.footnote).foregroundStyle(Color.inkSecondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, Space.lg)
+                    .padding(.top, Space.sm)
+                    .accessibilityHidden(true)
+                amountField($draft.exactVolume, label: t("urination.exactAmount"))
+            }
         }
         urgency(label: t("urination.urgency"))
         FormSection(t("common.options")) {
@@ -217,7 +232,8 @@ struct EntryForm: View {
             ChoiceTiles(label: t("leak.severity"), options: LeakSeverity.allCases, selection: $draft.severity) { severity in
                 let detail = t("leak.\(severity.rawValue)Desc")
                 return ChoiceTiles.Option(
-                    title: t("leak.\(severity.rawValue)"), detail: detail, spokenDetail: detail, symbol: severity.symbol
+                    title: t("leak.\(severity.rawValue)"), detail: detail, spokenDetail: detail, symbol: severity.symbol,
+                    color: EntryType.leak.accent.color
                 )
             }
         }

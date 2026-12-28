@@ -78,6 +78,8 @@ final class AppModel {
 
     func showHistory(_ day: Day, filter: EntryType? = nil, period: TimePeriod? = nil) {
         history.show(day, filter: filter, period: period)
+        // Settings may still be open there
+        router.history = []
         router.tab = .history
     }
 

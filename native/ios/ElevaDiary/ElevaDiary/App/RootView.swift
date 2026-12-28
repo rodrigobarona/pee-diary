@@ -29,7 +29,7 @@ struct RootView: View {
             )
         } action: { window = $0 }
         .sheet(item: $router.sheet, onDismiss: router.sheetWasDismissed) { sheet in
-            SheetContent(sheet: sheet).modifier(AppEnvironment(window: window))
+            SheetContent(sheet: sheet).modifier(AppEnvironment(window: window)).onAppear(perform: router.sheetAppeared)
         }
         .storageAlerts()
         .modifier(AppEnvironment(window: window))
@@ -62,6 +62,11 @@ private struct AppEnvironment: ViewModifier {
             // The system's date pickers follow these, not the phone's language
             .environment(\.locale, app.formats.locale)
             .environment(\.calendar, app.formats.calendar)
+            // Words break, and VoiceOver speaks, in the app's language
+            .typesettingLanguage(app.formats.locale.language)
+            .onChange(of: app.formats.locale, initial: true) { _, locale in
+                UIApplication.shared.accessibilityLanguage = locale.identifier(.bcp47)
+            }
     }
 }
 

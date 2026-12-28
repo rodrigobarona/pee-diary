@@ -22,7 +22,7 @@ struct TodayView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 0) {
-                    header { withAnimation { proxy.scrollTo("summary", anchor: .top) } }
+                    header { withMotion { proxy.scrollTo("summary", anchor: .top) } }
                     if entries.isEmpty { emptyHint }
                     if hasTwoPanes {
                         HStack(alignment: .top, spacing: Space.xl) {
@@ -50,7 +50,7 @@ struct TodayView: View {
             }
             .accessibilityIdentifier("today-scroll")
             .onChange(of: app.router.scrollsToTop) {
-                if app.router.tab == .today { withAnimation { proxy.scrollTo("top", anchor: .top) } }
+                if app.router.tab == .today { withMotion { proxy.scrollTo("top", anchor: .top) } }
             }
         }
     }
@@ -74,7 +74,8 @@ struct TodayView: View {
     private var emptyHint: some View {
         VStack(spacing: Space.xs) {
             Text(app.texts("home.noEntries")).font(.headline)
-            Text(app.texts("home.addFirst")).font(.subheadline).foregroundStyle(Color.inkSecondary)
+            // "The + button below": in the rail it is at the top
+            if window.isCompact { Text(app.texts("home.addFirst")).font(.subheadline).foregroundStyle(Color.inkSecondary) }
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
@@ -215,7 +216,7 @@ private struct TodayTotals: View {
 private struct TargetBar: View {
     let progress: Double
     var body: some View {
-        Capsule().fill(Color.line)
+        Capsule().fill(Color.muted)
             .frame(height: 8)
             .overlay {
                 GeometryReader { proxy in

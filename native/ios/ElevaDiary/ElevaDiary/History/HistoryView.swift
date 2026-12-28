@@ -6,6 +6,7 @@ import SwiftUI
 struct HistoryView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.window) private var window
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .body) private var textScale = 1.0
     /// The chosen entry already opened as a form, by a tap or by folding.
     @State private var openedForm = false
@@ -38,7 +39,7 @@ struct HistoryView: View {
         .onChange(of: hasTwoPanes) { _, isWide in
             if isWide {
                 openedForm = false
-            } else if let chosen, !openedForm, app.router.tab == .history, app.router.sheet == nil {
+            } else if let chosen, !openedForm, app.router.tab == .history, app.router.history.isEmpty, app.router.sheet == nil {
                 // Folding keeps the open entry in view: as its form, once
                 openedForm = true
                 app.router.present(.edit(chosen.id))
@@ -55,8 +56,9 @@ struct HistoryView: View {
     }
 
     @ViewBuilder private var list: some View {
-        if window.isShort {
-            // On its side a phone has no room to keep the calendar in place
+        if window.isShort || typeSize.isAccessibilitySize {
+            // On its side, or with very large text, there is no room to keep
+            // the calendar in place
             DayList(hasTwoPanes: hasTwoPanes, chosen: chosen?.id, choose: choose) { header }
         } else {
             VStack(spacing: 0) {
@@ -86,7 +88,7 @@ struct HistoryView: View {
 
 struct RowSeparatorVertical: View {
     @Environment(\.pixelLength) private var pixel
-    var body: some View { Color(uiColor: .separator).frame(width: pixel).ignoresSafeArea().accessibilityHidden(true) }
+    var body: some View { Color(uiColor: .separator).frame(width: pixel).ignoresSafeArea(edges: .bottom).accessibilityHidden(true) }
 }
 
 // MARK: - The day
@@ -94,6 +96,7 @@ struct RowSeparatorVertical: View {
 /// "Today", "Yesterday" or the date, with the day's totals: one heading.
 private struct DayHeader: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let t = app.texts
@@ -107,7 +110,10 @@ private struct DayHeader: View {
             Text(title).font(.headline)
             Spacer(minLength: 0)
             if !entries.isEmpty {
-                HStack(spacing: Space.md) {
+                // Wraps when very large text needs the width
+                let isStacked = typeSize > .xxLarge
+                let layout = isStacked ? AnyLayout(FlowLayout(spacing: Space.md)) : AnyLayout(HStackLayout(spacing: Space.md))
+                layout {
                     stat(.urination, app.formats.number(totals.visits))
                     stat(.fluid, "\(app.formats.number(totals.fluids)) ml")
                     if totals.leaks > 0 { stat(.leak, app.formats.number(totals.leaks)) }
@@ -116,6 +122,7 @@ private struct DayHeader: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Space.lg)
+        .padding(.top, Space.xs)
         .padding(.bottom, Space.sm)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(spoken(
@@ -138,7 +145,7 @@ extension AppModel {
     func spokenTotals(_ totals: DayTotals) -> String {
         spoken(
             texts("a11y.history.voidCount", count: totals.visits),
-            texts("a11y.history.millilitres", count: Int(totals.fluids.rounded()), shown: formats.number(totals.fluids)),
+            texts("a11y.history.millilitres", count: totals.fluids.count, shown: formats.number(totals.fluids)),
             totals.leaks > 0 ? texts("a11y.history.leakCount", count: totals.leaks) : nil
         )
     }
@@ -151,7 +158,9 @@ private struct DayList<Header: View>: View {
     let hasTwoPanes: Bool
     let chosen: DiaryEntry.ID?
     let choose: (DiaryEntry) -> Void
+    /// Only when it scrolls with the list.
     @ViewBuilder let header: Header
+    private var hasHeader: Bool { Header.self != EmptyView.self }
 
     var body: some View {
         let history = app.history
@@ -176,12 +185,13 @@ private struct DayList<Header: View>: View {
                     }
                 }
             }
-            .defaultScrollAnchor(entries.isEmpty && !window.isShort ? .center : .top, for: .alignment)
+            .defaultScrollAnchor(entries.isEmpty && !hasHeader ? .center : .top, for: .alignment)
             .scrollBounceBehavior(.basedOnSize)
             .accessibilityIdentifier("history-scroll")
+            .safeAreaInset(edge: .bottom, spacing: 0) { if entries.isEmpty { addHint } }
             .onChange(of: app.router.scrollsToTop) {
                 guard app.router.tab == .history else { return }
-                withAnimation { proxy.scrollTo(window.isShort ? AnyHashable("top") : AnyHashable(history.day), anchor: .top) }
+                withMotion { proxy.scrollTo(hasHeader ? AnyHashable("top") : AnyHashable(history.day), anchor: .top) }
             }
         }
     }
@@ -197,7 +207,7 @@ private struct DayList<Header: View>: View {
                     Text(app.formats.number(entries.count))
                         .font(.caption.weight(.semibold)).foregroundStyle(Color.inkSecondary)
                         .padding(.horizontal, Space.sm).padding(.vertical, Space.xxs)
-                        .background(Color.line, in: .capsule)
+                        .background(Color.surface, in: .capsule)
                         .fixedSize()
                     if typeSize.isAccessibilitySize {
                         Spacer(minLength: 0)
@@ -216,6 +226,7 @@ private struct DayList<Header: View>: View {
                 spoken(name, app.texts("a11y.history.entryCount", count: entries.count)),
                 isOpen: Binding { isOpen } set: { if $0 != isOpen { app.history.toggle(period) } }
             )
+            .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("history-period-\(period.rawValue)")
             if isOpen {
                 VStack(spacing: 0) {
@@ -231,6 +242,21 @@ private struct DayList<Header: View>: View {
         }
     }
 
+    /// Points at the "+" in the bottom bar. In the rail it is at the top, and
+    /// very large text needs the room.
+    @ViewBuilder private var addHint: some View {
+        if window.isCompact, !hasHeader {
+            VStack(spacing: Space.xs) {
+                Text(app.texts("history.tapToAdd")).font(.subheadline)
+                Image(systemName: "chevron.compact.down").font(.title)
+            }
+            .foregroundStyle(Color.inkSecondary)
+            .padding(.bottom, Space.md)
+            .frame(maxWidth: .infinity)
+            .accessibilityHidden(true)
+        }
+    }
+
     private var emptyState: some View {
         let t = app.texts
         return VStack(spacing: Space.sm) {
@@ -240,15 +266,6 @@ private struct DayList<Header: View>: View {
             Text(t("history.noDataForDay")).font(.title3.weight(.semibold)).accessibilityAddTraits(.isHeader)
             Text(t(app.history.day == app.store.today ? "history.startTracking" : "history.noEntriesForDate"))
                 .font(.subheadline)
-            // Points at the "+" in the bottom bar. In the rail it is at the top
-            if window.isCompact, !window.isShort {
-                VStack(spacing: Space.sm) {
-                    Text(t("history.tapToAdd")).font(.subheadline)
-                    Image(systemName: "chevron.compact.down").font(.title)
-                }
-                .padding(.top, 48)
-                .accessibilityHidden(true)
-            }
         }
         .multilineTextAlignment(.center)
         .foregroundStyle(Color.inkSecondary)
@@ -290,7 +307,7 @@ private struct FilterChips: View {
                 }
             }
             .onChange(of: app.history.filter, initial: true) { _, filter in
-                withAnimation { proxy.scrollTo(filter?.rawValue ?? "all") }
+                withMotion { proxy.scrollTo(filter?.rawValue ?? "all") }
             }
         }
         .padding(.vertical, Space.xs)

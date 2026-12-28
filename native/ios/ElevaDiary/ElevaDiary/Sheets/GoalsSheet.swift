@@ -141,7 +141,7 @@ struct GoalsSheet: View {
         let new = min(max(target + step, Self.range.lowerBound), Self.range.upperBound)
         guard new != target else { return }
         Haptics.selection()
-        withAnimation(.snappy) { self.target = new }
+        withMotion { self.target = new }
     }
 
     private var history: some View {
