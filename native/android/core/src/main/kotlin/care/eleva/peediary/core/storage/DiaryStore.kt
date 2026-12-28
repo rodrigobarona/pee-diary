@@ -111,8 +111,9 @@ class DiaryStore(
             result.onFailure { show(DiaryData(), Diary.Phase.Failed) }
             result.onSuccess { saved ->
                 if (saved != null) {
-                    show(saved.data, Diary.Phase.Ready)
+                    // Before the diary: what the app opens first looks at both
                     _notice.update { it.copy(damagedEntries = saved.damagedEntries) }
+                    show(saved.data, Diary.Phase.Ready)
                 } else {
                     // The first launch: a new diary in the phone's language
                     val new = DiaryData(settings = DiarySettings(language = environment.language()))

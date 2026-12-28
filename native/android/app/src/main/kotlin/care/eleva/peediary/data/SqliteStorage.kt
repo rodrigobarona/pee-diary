@@ -18,7 +18,6 @@ import java.io.File
 import java.io.IOException
 import java.time.Instant
 import java.util.Locale
-import java.util.UUID
 
 /**
  * The diary in a SQLite database on the phone.
@@ -89,9 +88,8 @@ class SqliteStorage(
         if (!storeFolder.exists()) return
         createFolder(recoveryFolder)
         // One move, so there is never a moment without either copy
-        val copy = File(recoveryFolder, copyName("diary"))
-        if (!storeFolder.renameTo(copy)) throw IOException("The diary could not be moved")
-        deleteOldRecoveryCopies(copy)
+        if (!storeFolder.renameTo(newRecoveryCopy("diary"))) throw IOException("The diary could not be moved")
+        deleteOldRecoveryCopies()
     }
 
     fun close() {
@@ -168,7 +166,7 @@ class SqliteStorage(
      * diary. If the copy cannot be made now, the rows stay where they are.
      */
     private fun setAside(kind: String, text: String, isRequired: Boolean, remove: () -> Unit) {
-        val copy = File(recoveryFolder, copyName(kind))
+        val copy = newRecoveryCopy(kind)
         try {
             createFolder(recoveryFolder)
             copy.outputStream().use {
@@ -176,7 +174,7 @@ class SqliteStorage(
                 it.fd.sync()
             }
             database().transaction(remove)
-            deleteOldRecoveryCopies(copy)
+            deleteOldRecoveryCopies()
         } catch (error: Exception) {
             // Or each launch would add a copy, and push out the older ones
             copy.delete()
@@ -224,15 +222,21 @@ class SqliteStorage(
         if (!folder.mkdirs() && !folder.isDirectory) throw IOException("No folder $folder")
     }
 
-    // Sorts by age; the id keeps two copies of the same moment apart
-    private fun copyName(kind: String) =
-        "${Timestamp(Instant.now()).text.replace(':', '-')}-$kind-${UUID.randomUUID().toString().take(8)}"
-
-    // Never the new one, which can seem the oldest after a change of the clock
-    private fun deleteOldRecoveryCopies(new: File) {
-        (recoveryFolder.listFiles().orEmpty().toList() - new).sortedBy { it.name }.dropLast(RECOVERY_COPIES - 1)
-            .forEach { it.deleteRecursively() }
+    /**
+     * A name with the number after the last one: the phone's clock may have
+     * been wrong, so the date in the name is only for people.
+     */
+    private fun newRecoveryCopy(kind: String): File {
+        val number = (recoveryCopies().lastOrNull()?.let(::number) ?: 0) + 1
+        return File(recoveryFolder, "$number-$kind-${Timestamp(Instant.now()).text.replace(':', '-')}")
     }
+
+    /** Oldest first. */
+    private fun recoveryCopies() = recoveryFolder.listFiles().orEmpty().sortedBy(::number)
+    private fun number(copy: File) = copy.name.substringBefore('-').toIntOrNull() ?: 0
+
+    // One that stays does no harm, and the next copy tries again
+    private fun deleteOldRecoveryCopies() = recoveryCopies().dropLast(RECOVERY_COPIES).forEach { it.deleteRecursively() }
 
     companion object {
         private const val VERSION = 1

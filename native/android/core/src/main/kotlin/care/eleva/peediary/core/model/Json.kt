@@ -66,4 +66,9 @@ val PrettyJson = Json { prettyPrint = true; prettyPrintIndent = "  " }
 private val Double.isWhole get() = this == Math.rint(this) && Math.abs(this) < 1e15
 
 /** The shortest way to write the number, as the diary files do: "250", "330.5". */
-val Double.plainText: String get() = if (isWhole) toLong().toString() else toBigDecimal().toPlainString()
+val Double.plainText: String
+    get() = when {
+        !isFinite() -> toString()
+        isWhole -> toLong().toString()
+        else -> toBigDecimal().stripTrailingZeros().toPlainString()
+    }

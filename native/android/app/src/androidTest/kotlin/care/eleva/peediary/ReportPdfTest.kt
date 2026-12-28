@@ -1,8 +1,10 @@
 package care.eleva.peediary
 
 import android.graphics.pdf.PdfRenderer
+import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.text.format.DateFormat
+import androidx.annotation.RequiresApi
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import care.eleva.peediary.core.model.*
@@ -30,10 +32,11 @@ class ReportPdfTest {
 
     /**
      * Writes the samples where they can be fetched to look at:
-     * adb pull /sdcard/Android/data/care.eleva.peediary.debug/files/reports
+     * app/build/outputs/connected_android_test_additional_output
      */
     @Test fun samplesAreA4Pages() {
-        val folder = File(InstrumentationRegistry.getInstrumentation().targetContext.getExternalFilesDir(null), "reports").apply { mkdirs() }
+        // Gradle brings the files of this folder to the computer
+        val folder = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")?.let(::File) ?: newFolder().apply { mkdirs() }
         contract.reports.values.forEachIndexed { index, report ->
             val file = File(folder, "$index-${report.texts.language.code}.pdf")
             file.outputStream().use { ReportPdf.write(report, it) }
@@ -58,7 +61,7 @@ class ReportPdfTest {
             PdfRenderer(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)).use { pdf ->
                 for (index in 0 until pdf.pageCount) {
                     val drawn = layout.marks(index).filterIsInstance<Mark.Text>().joinToString("") { it.text }
-                    val found = pdf.openPage(index).use { page -> page.textContents.joinToString("") { it.text } }
+                    val found = pdf.openPage(index).use(PageText::of)
                     // Letters, digits and signs. Not emoji, which are pictures in the file
                     fun plain(text: String) = characters(text).filterKeys { it.code < 0x2000 }
                     assertEquals(plain(drawn), plain(found), "page ${index + 1}")
@@ -121,4 +124,10 @@ class ReportPdfTest {
         println("Report of 1,080 entries in $time")
         assertTrue(time.inWholeSeconds < 30, "$time")
     }
+}
+
+/** On its own: an older Android cannot load a test class that names the types of a newer one. */
+@RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+private object PageText {
+    fun of(page: PdfRenderer.Page) = page.textContents.joinToString("") { it.text }
 }

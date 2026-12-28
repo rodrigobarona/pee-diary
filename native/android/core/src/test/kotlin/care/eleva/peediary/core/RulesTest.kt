@@ -4,13 +4,16 @@ import care.eleva.peediary.core.files.Backup
 import care.eleva.peediary.core.files.CsvFile
 import care.eleva.peediary.core.model.*
 import care.eleva.peediary.core.rules.Formats
+import care.eleva.peediary.core.rules.Legal
 import care.eleva.peediary.core.rules.Texts
+import care.eleva.peediary.core.rules.TimePeriod
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -39,6 +42,30 @@ class RulesTest {
     @Test fun aTextThatLooksLikeANumberIsNotOne() {
         val file = """{"version":1,"entries":[{"id":"1","timestamp":"2026-12-28T07:10:00Z","type":"fluid","drinkType":"tea","amount":"250"}]}"""
         assertNull(runCatching { Backup.read(file) }.getOrNull())
+    }
+
+    /** Words that the JSON library takes as values and the other apps refuse. */
+    @Test fun onlyRealJsonIsRead() {
+        for (text in listOf("250", "-1.5e3", "true", "null", "\"yes\"", "[]", "{\"a\":[1,{}]}")) assertNotNull(parseJson(text), text)
+        for (text in listOf("", "250f", ".5", "01", "+1", "NaN", "yes", "TRUE", "{\"a\":yes}", "[1,2", "{a:1}")) assertNull(parseJson(text), text)
+    }
+
+    @Test fun plainNumbers() {
+        val numbers = mapOf(250.0 to "250", 330.5 to "330.5", 0.0005 to "0.0005", 1e7 to "10000000", -2.0 to "-2", 1.0 / 0 to "Infinity")
+        numbers.forEach { (number, text) -> assertEquals(text, number.plainText) }
+    }
+
+    @Test fun periodsCoverTheDay() {
+        assertEquals((0..23).toList(), TimePeriod.entries.flatMap { it.hours })
+        assertEquals(TimePeriod.entries.map { it.end }.dropLast(1), TimePeriod.entries.drop(1).map { it.hours.first })
+        assertEquals(24, TimePeriod.Night.end)
+        (0..23).forEach { assertTrue(it in TimePeriod.of(it).hours) }
+    }
+
+    @Test fun legalPages() {
+        assertEquals("https://diary.eleva.care/pt/privacy", Legal.url(Legal.Page.Privacy, AppLanguage.Portuguese))
+        assertEquals("https://diary.eleva.care/es/privacy-choices", Legal.url(Legal.Page.PrivacyChoices, AppLanguage.Spanish))
+        assertEquals("https://diary.eleva.care/en/terms", Legal.url(Legal.Page.Terms, AppLanguage.English))
     }
 
     @Test fun csvQuotesAndLineBreaks() {
