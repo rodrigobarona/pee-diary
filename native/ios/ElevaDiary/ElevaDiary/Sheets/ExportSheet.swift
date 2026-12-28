@@ -104,7 +104,7 @@ struct ExportSheet: View {
         .alert(t("common.error"), isPresented: $failed) {
             Button(t("common.ok")) {}
         } message: {
-            Text(t("export.fileUnavailable"))
+            Text(t("export.error"))
         }
         .shareSheet($file)
         .presentationDetents([.large])
@@ -126,7 +126,7 @@ struct ExportSheet: View {
         .frame(maxWidth: .infinity)
         .background(Color.tealSubtle, in: .rect(cornerRadius: Radius.card))
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.updatesFrequently)
+        .onChange(of: entries) { AccessibilityNotification.Announcement(entries).post() }
         .accessibilityIdentifier("export-summary")
     }
 
@@ -179,8 +179,8 @@ private extension DayRange.Preset {
     }
     var symbol: String {
         switch self {
-        case .last7days: "7.calendar"
-        case .last30days: "30.calendar"
+        case .last7days: "7.square"
+        case .last30days: "30.square"
         case .thisMonth: "calendar"
         case .allTime: "calendar.badge.clock"
         }

@@ -92,7 +92,7 @@ struct CalendarHeader: View {
         .overlay(alignment: .bottom) { if !isPlain { RowSeparator(inset: 0) } }
         .onChange(of: app.history.day) { _, day in
             let start = weeks.start(of: day)
-            if week != start { withAnimation { week = start } }
+            if week != start { withMotion { week = start } }
         }
     }
 
@@ -101,12 +101,16 @@ struct CalendarHeader: View {
         app.history.day = day
         // The day may be the same and its week swiped away
         let start = Weeks(app).start(of: day)
-        if week != start { withAnimation { week = start } }
+        if week != start { withMotion { week = start } }
     }
 
     private func move(by offset: Int, in weeks: Weeks) {
         let next = (week ?? weeks.start(of: app.history.day)).adding(days: offset * 7)
-        if weeks.starts.contains(next) { withAnimation { week = next } }
+        guard weeks.starts.contains(next) else { return }
+        withMotion { week = next }
+        let formats = app.formats
+        let days = "\(formats.shortDay(app.date(next))) – \(formats.shortDay(app.date(next.adding(days: 6))))"
+        AccessibilityNotification.Announcement(days).post()
     }
 }
 
@@ -152,6 +156,7 @@ extension String {
 
 private struct DayCell: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityDifferentiateWithoutColor) private var needsShapes
     let day: Day
     let isFirstOfWeek: Bool
     let isOtherMonth: Bool
@@ -177,7 +182,7 @@ private struct DayCell: View {
                     .overlay { if isToday, !isSelected { Circle().strokeBorder(Color.teal, lineWidth: 1.5) } }
                 HStack(spacing: 3) {
                     ForEach(EntryType.allCases.filter { type in entries.contains { $0.type == type } }, id: \.self) { type in
-                        Circle().fill(type.fill).frame(width: 6, height: 6)
+                        dot(type).fill(type.fill).frame(width: 6, height: 6)
                     }
                 }
                 .frame(height: 8)
@@ -194,6 +199,28 @@ private struct DayCell: View {
         .accessibilityAction(named: t("a11y.history.previousWeek")) { move(-1) }
         .accessibilityAction(named: t("a11y.history.nextWeek")) { move(1) }
         .accessibilityIdentifier("history-day-\(day.key)")
+    }
+
+    /// Also a shape for each kind of entry, for who asked the phone for more
+    /// than colours.
+    private func dot(_ type: EntryType) -> AnyShape {
+        guard needsShapes else { return AnyShape(.circle) }
+        return switch type {
+        case .urination: AnyShape(.circle)
+        case .fluid: AnyShape(.rect)
+        case .leak: AnyShape(Triangle())
+        }
+    }
+}
+
+private nonisolated struct Triangle: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { path in
+            path.addLines([
+                CGPoint(x: rect.midX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.maxY), CGPoint(x: rect.minX, y: rect.maxY),
+            ])
+            path.closeSubpath()
+        }
     }
 }
 

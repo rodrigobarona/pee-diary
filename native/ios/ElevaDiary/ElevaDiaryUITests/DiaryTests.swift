@@ -138,8 +138,9 @@ final class DiaryTests: XCTestCase {
         XCTAssertEqual(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'fluid target changed'")).count, 1)
     }
 
-    /// The system's own checks: contrast, clipped text, small targets and
-    /// missing labels.
+    /// The system's own checks: clipped text, small targets, and missing labels
+    /// and traits. Its checks of contrast and text size report the system's own
+    /// bars; Theme.swift says the contrast of the colours.
     func testAccessibilityAudit() throws {
         let app = launchDiary("demo")
         try audit(app)

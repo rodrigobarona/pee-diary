@@ -26,7 +26,7 @@ import Testing
         #expect(visit.volumeMl == nil)
     }
 
-    @Test(arguments: [("250", "250"), ("250 ml", "250"), (" 330", "330"), ("abc", ""), ("250.5", "250"), ("1234567", "12345"), ("٢٥٠", "250")])
+    @Test(arguments: [("250", "250"), ("250 ml", "250"), (" 330", "330"), ("abc", ""), ("250.5", "250"), ("1,200", "1200"), ("1.200 ml", "1200"), ("1\u{00A0}200", "1200"), ("1,20", "1"), ("1234567", "12345"), ("٢٥٠", "250")])
     func keepsTheDigits(typed: String, kept: String) {
         #expect(EntryDraft.digits(typed) == kept)
     }
@@ -36,6 +36,14 @@ import Testing
         draft.amount = "80"
         draft.changeAmount(by: -50)
         #expect(draft.amount == "50")
+        // Less than one step never goes up
+        draft.amount = "30"
+        draft.changeAmount(by: -50)
+        #expect(draft.amount == "30")
+        draft.amount = "1e19"
+        draft.changeAmount(by: 50)
+        #expect(draft.amount == "1000000050")
+        draft.amount = "50"
         draft.changeAmount(by: 50)
         #expect(draft.amount == "100")
         draft.amount = ""

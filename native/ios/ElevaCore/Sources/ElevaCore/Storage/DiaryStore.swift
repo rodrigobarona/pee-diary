@@ -13,7 +13,9 @@ public final class DiaryStore {
     }
 
     public private(set) var state = State.failed
-    public private(set) var data = DiaryData()
+    /// Until the diary is read, the first launch's: a message that it cannot
+    /// be read is then in the phone's language.
+    public private(set) var data = DiaryData(settings: .atFirstLaunch)
     public private(set) var streak = Streak()
     public private(set) var today: Day
     /// The entries of each local day, in the order they were added.
@@ -202,9 +204,8 @@ public final class DiaryStore {
         refresh()
     }
 
-    /// Replaces the diary with a backup file's. All or nothing.
-    public func importBackup(_ file: Data) throws -> Backup {
-        let backup = try Backup(reading: file)
+    /// Replaces the diary with a backup's. All or nothing.
+    public func importBackup(_ backup: Backup) throws {
         guard state == .ready else { throw CocoaError(.fileReadUnknown) }
         let imported = backup.replacing(data)
         try finishErasing()
@@ -212,7 +213,6 @@ public final class DiaryStore {
         mustSaveAll = false
         data = imported
         refresh()
-        return backup
     }
 
     private func finishErasing() throws {

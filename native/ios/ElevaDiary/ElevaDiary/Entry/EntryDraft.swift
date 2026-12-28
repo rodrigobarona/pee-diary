@@ -89,12 +89,17 @@ struct EntryDraft: Equatable {
     }
 
     mutating func changeAmount(by step: Int) {
-        amount = String(max(Self.amountStep, (Int(Double(amount) ?? 0)) + step))
+        let current = (Double(amount) ?? 0).count
+        // Less than one step does not go up
+        if step < 0, current <= Self.amountStep { return }
+        amount = String(max(Self.amountStep, current + step))
     }
 
     /// The whole number at the start of what was typed or pasted: "250 ml" is
-    /// 250. Up to 99 999, which no diary needs.
+    /// 250, and "1,200", "1.200" and "1 200" are 1200. Up to 99 999, which no
+    /// diary needs.
     static func digits(_ text: String) -> String {
+        let text = text.replacing(/(\d)[.,'’\s](?=\d{3}(?!\d))/) { $0.output.1 }
         let number = text.drop { $0.wholeNumberValue == nil }.prefix { $0.wholeNumberValue != nil }
         return String(number.compactMap { $0.wholeNumberValue.map(String.init) }.joined().prefix(5))
     }

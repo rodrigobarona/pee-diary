@@ -49,7 +49,7 @@ struct EditHistory: View {
         case .bool(let value): return t(value ? "common.yes" : "common.no")
         case .number(let value):
             guard field == "urgency" else { return "\(app.formats.number(value)) ml" }
-            return Urgency(Int(value)).map { "\($0.level) · \(t("urgency.\($0.level)"))" } ?? app.formats.number(value)
+            return Int(exactly: value).flatMap(Urgency.init).map { "\($0.level) · \(t("urgency.\($0.level)"))" } ?? app.formats.number(value)
         case .string(let value):
             switch field {
             case "timestamp":

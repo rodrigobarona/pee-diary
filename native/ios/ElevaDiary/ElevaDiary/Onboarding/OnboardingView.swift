@@ -9,6 +9,12 @@ struct OnboardingView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var page: Page? = .welcome
+    /// Get Started is on the screen. With very large text it is under the
+    /// notice, and the button of the footer goes there.
+    @State private var showsStart = false
+    @State private var scrollsToStart = 0
+    /// VoiceOver moves to the title of the new page.
+    @AccessibilityFocusState private var focusedTitle: Page?
 
     enum Page: String, CaseIterable, Identifiable {
         case welcome, track, share
@@ -50,6 +56,12 @@ struct OnboardingView: View {
             footer
         }
         .background(Color.screen)
+        .onChange(of: current) { _, page in
+            Task {
+                try? await Task.sleep(for: .milliseconds(400))
+                focusedTitle = page
+            }
+        }
     }
 
     private func go(to page: Page) { withAnimation(reduceMotion ? nil : .snappy) { self.page = page } }
@@ -88,12 +100,13 @@ struct OnboardingView: View {
 
     private func content(_ page: Page) -> some View {
         let t = app.texts
-        return ScrollView {
+        return ScrollViewReader { proxy in ScrollView {
             VStack(spacing: Space.md) {
                 if !window.isShort { Illustration(page: page, isSmall: window.height < 740 || typeSize.isAccessibilitySize) }
                 Text(t("onboarding.\(page.rawValue).title"))
                     .font(.title.bold())
                     .accessibilityAddTraits(.isHeader)
+                    .accessibilityFocused($focusedTitle, equals: page)
                     .accessibilityIdentifier("onboarding-title-\(page.index)")
                 Text(t("onboarding.\(page.rawValue).subtitle")).font(.headline).foregroundStyle(page.accent.color)
                 Text(t("onboarding.\(page.rawValue).description")).foregroundStyle(Color.inkSecondary)
@@ -108,7 +121,10 @@ struct OnboardingView: View {
                     .card()
                     .padding(.top, Space.sm)
                     // With large text the button comes after the notice, not over it
-                    if typeSize.isAccessibilitySize { start.padding(.top, Space.sm) }
+                    if typeSize.isAccessibilitySize {
+                        start.padding(.top, Space.sm).id("start")
+                            .onScrollVisibilityChange(threshold: 0.1) { showsStart = $0 }
+                    }
                 }
             }
             .multilineTextAlignment(.center)
@@ -118,6 +134,8 @@ struct OnboardingView: View {
         }
         .defaultScrollAnchor(.center, for: .alignment)
         .scrollBounceBehavior(.basedOnSize)
+        .onChange(of: scrollsToStart) { withMotion { proxy.scrollTo("start", anchor: .bottom) } }
+        }
     }
 
     private var footer: some View {
@@ -134,7 +152,19 @@ struct OnboardingView: View {
             .accessibilityElement()
             .accessibilityLabel(t("a11y.settings.pageOf", ["page": "\(current.index + 1)", "total": "\(Page.allCases.count)"]))
             if current == .share {
-                if !typeSize.isAccessibilitySize { start }
+                if !typeSize.isAccessibilitySize {
+                    start
+                } else if !showsStart {
+                    // Says that there is more
+                    Button { scrollsToStart += 1 } label: {
+                        HStack(spacing: Space.sm) {
+                            Text(t("onboarding.next"))
+                            Image(systemName: "arrow.down").accessibilityHidden(true)
+                        }
+                    }
+                    .buttonStyle(.filled)
+                    .accessibilityIdentifier("onboarding-more")
+                }
             } else {
                 Button { go(to: Page.allCases[current.index + 1]) } label: {
                     HStack(spacing: Space.sm) {

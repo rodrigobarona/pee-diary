@@ -67,12 +67,12 @@ struct SettingsView: View {
                 }
                 section(t("settings.localBackup")) {
                     row(
-                        "export-backup", "externaldrive.badge.plus", t("settings.exportBackup"),
+                        "export-backup", "arrow.up.doc.fill", t("settings.exportBackup"),
                         detail: t("settings.exportBackupDescription"), accessory: isWorking ? .progress : .none, action: exportBackup
                     )
                     separator
                     row(
-                        "import-backup", "externaldrive.badge.timemachine", t("settings.importBackup"),
+                        "import-backup", "arrow.down.doc.fill", t("settings.importBackup"),
                         detail: t("settings.importBackupDescription"), accessory: .none
                     ) { confirmsImport = true }
                 }
@@ -257,12 +257,24 @@ struct SettingsView: View {
     }
 
     private func importBackup(_ result: Result<URL, any Error>) {
-        // The user closed the file picker, or it could not give the file
-        guard case .success(let url) = result else { return }
+        isWorking = true
+        Task {
+            await importBackup(from: result)
+            isWorking = false
+        }
+    }
+
+    /// Away from the main thread: the file can be large, or still in iCloud.
+    @concurrent nonisolated private static func read(_ url: URL) async throws -> Backup {
         let hasAccess = url.startAccessingSecurityScopedResource()
         defer { if hasAccess { url.stopAccessingSecurityScopedResource() } }
+        return try Backup(reading: Data(contentsOf: url))
+    }
+
+    private func importBackup(from result: Result<URL, any Error>) async {
         do {
-            let backup = try app.store.importBackup(Data(contentsOf: url))
+            let backup = try await Self.read(result.get())
+            try app.store.importBackup(backup)
             app.backupWasImported()
             Haptics.success()
             // In the language of the backup

@@ -33,6 +33,10 @@ final class Tour: XCTestCase {
             app.item("onboarding-next").tap()
         }
         picture("share")
+        if app.item("onboarding-more").exists {
+            app.item("onboarding-more").tap()
+            picture("share-2")
+        }
 
         app = open("empty")
         picture("today-empty")

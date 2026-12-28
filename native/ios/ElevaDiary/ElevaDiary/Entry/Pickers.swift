@@ -9,6 +9,7 @@ struct ChoiceTiles<Value: Hashable>: View {
         let spokenDetail: String
         let symbol: String
         var symbolSize: CGFloat = 24
+        var color = Color.teal
     }
     @Environment(\.dynamicTypeSize) private var typeSize
     let label: String
@@ -37,7 +38,7 @@ struct ChoiceTiles<Value: Hashable>: View {
             layout {
                 Image(systemName: option.symbol)
                     .font(.system(size: option.symbolSize))
-                    .foregroundStyle(Color.teal)
+                    .foregroundStyle(option.color)
                     .frame(width: 36, height: 36)
                 VStack(alignment: isRow ? .leading : .center, spacing: Space.xxs) {
                     Text(option.title).font(.subheadline.weight(.semibold))
@@ -196,8 +197,7 @@ struct StepButton: View {
     }
 }
 
-/// From 1 to 5, all in one colour: a higher number is not worse. VoiceOver has
-/// one control that goes up and down.
+/// From 1 to 5, all in one colour: a higher number is not worse.
 struct UrgencyScale: View {
     @Environment(AppModel.self) private var app
     let label: String
@@ -218,27 +218,21 @@ struct UrgencyScale: View {
                             .contentShape(.rect)
                     }
                     .buttonStyle(.dim)
+                    .accessibilityLabel(spoken("\(urgency.level)", t("urgency.\(urgency.level)")))
+                    .accessibilityInputLabels(["\(urgency.level)", t("urgency.\(urgency.level)")])
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
                     .accessibilityIdentifier("urgency-\(urgency.level)")
                 }
             }
             .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             Text(t("urgency.\(selection.level)")).font(.subheadline.weight(.medium)).foregroundStyle(Color.inkSecondary)
+                .accessibilityHidden(true)
         }
         .frame(maxWidth: .infinity)
         .padding(Space.md)
         .card()
-        .accessibilityElement(children: .ignore)
+        .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
-        .accessibilityValue(spoken(
-            t("a11y.forms.urgencyValue", ["value": "\(selection.level)"]), t("urgency.\(selection.level)")
-        ))
-        .accessibilityAdjustableAction { direction in
-            switch direction {
-            case .increment: Urgency(selection.level + 1).map(select)
-            case .decrement: Urgency(selection.level - 1).map(select)
-            @unknown default: break
-            }
-        }
         .accessibilityIdentifier("form-urgency")
     }
 
@@ -262,7 +256,7 @@ struct ActivityPicker: View {
                     selection = isSelected ? nil : activity
                 } label: {
                     HStack(spacing: Space.sm) {
-                        Image(systemName: activity.symbol).font(.subheadline).foregroundStyle(Color.teal)
+                        Image(systemName: isSelected ? "checkmark" : activity.symbol).font(.subheadline).foregroundStyle(Color.teal)
                         Text(app.texts("leak.activities.\(activity.rawValue)")).font(.subheadline.weight(.medium))
                     }
                     .foregroundStyle(isSelected ? Color.tealDark : .ink)
