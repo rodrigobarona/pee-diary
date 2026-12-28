@@ -4,7 +4,6 @@ import care.eleva.peediary.core.model.*
 import care.eleva.peediary.core.rules.Streak
 import java.time.Instant
 import java.time.ZoneId
-import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.*
 
 /**
@@ -40,7 +39,7 @@ class Backup private constructor(
          */
         @Throws(ReadException::class)
         fun read(text: String): Backup {
-            val file = try { Json.parseToJsonElement(text).fields } catch (_: SerializationException) { null } ?: refuse()
+            val file = parseJson(text).fields ?: refuse()
             val version = file["version"].whole ?: refuse()
             if (version < 1) refuse()
             if (version > VERSION) throw ReadException(Error.IncompatibleVersion)

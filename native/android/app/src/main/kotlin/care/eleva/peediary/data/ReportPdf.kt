@@ -57,8 +57,11 @@ object AndroidText : TextMeasurer {
             textSize = font.size
             typeface = Typeface.create(Typeface.SANS_SERIF, font.weight, false)
             letterSpacing = font.letterSpacing / font.size
-            // Digits of equal width, so amounts line up
-            fontFeatureSettings = "tnum"
+            // No joined letters: the file keeps them as one character, and a
+            // search for "profissional" would not find it. Nothing for the
+            // digits: Roboto's have equal widths, and with "tnum" the text of
+            // the file lost every 6 and 8.
+            fontFeatureSettings = "'liga' 0"
         }
     }
 

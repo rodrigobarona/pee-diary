@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.animalsniffer)
 }
 
 // Everything that is not a screen and does not need Android: the diary's
@@ -11,7 +12,12 @@ kotlin {
     sourceSets.test { kotlin.srcDir("src/contract/kotlin") }
 }
 
+// Fails when :core calls Java that Android 9 does not have. Lint checks that
+// only in :app.
+animalsniffer { sourceSets = listOf(project.sourceSets.main.get()) }
+
 dependencies {
+    signature(variantOf(libs.android9.api) { artifactType("signature") })
     api(libs.serialization.json)
     api(libs.coroutines.core)
     testImplementation(kotlin("test"))

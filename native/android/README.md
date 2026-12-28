@@ -9,7 +9,7 @@ Android 9 (API 28) or later. Needs a JDK 17 and the Android SDK.
 
 ```sh
 cd native/android
-./gradlew :core:test                  # on the computer, a few seconds
+./gradlew :core:check                 # on the computer, a few seconds; also that Android 9 has every Java call
 ./gradlew :app:connectedDebugAndroidTest   # on an emulator or a phone
 ./gradlew :app:lintDebug
 ```
@@ -40,8 +40,8 @@ The texts are not copied: the build puts `native/contract/strings` in the app.
 - **SQLite without Room.** The plan said Room. Room deletes a damaged database and starts an empty one, and a health diary must not disappear like that. With Android's own SQLite the file stays, the user can try again, and Start a New Diary keeps it as a recovery copy. There are two small tables, so Room would save little.
 - **Deleted text is overwritten** (`secure_delete`), and Clear All Data deletes the files.
 - **Cloud backup only when it is end-to-end encrypted**, as in the Expo app. Moving to a new phone copies the diary.
-- **No permissions**, not even the internet.
+- **No permissions**, not even the internet; a test checks it. The merged manifest has one entry of AndroidX itself, which only lets the app send messages to itself.
 
 ## Different from the iPhone report
 
-The words and the layout are the same. Android's PDF writer cannot add the title, the language or the table structure that screen readers use, and the letters are the phone's own font.
+The words and the layout are the same. The letters are the phone's own font. Android's PDF writer cannot add the title, the language or the table structure that screen readers use: the text of the page can be read, searched and copied, but not cell by cell. The CSV file has the same entries as a table that a screen reader can follow.

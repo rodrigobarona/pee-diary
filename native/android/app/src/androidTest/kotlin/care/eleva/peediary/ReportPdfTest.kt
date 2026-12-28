@@ -3,8 +3,10 @@ package care.eleva.peediary
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
 import android.text.format.DateFormat
+import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import care.eleva.peediary.core.model.*
+import care.eleva.peediary.core.report.Mark
 import care.eleva.peediary.core.report.Report
 import care.eleva.peediary.core.report.ReportFont
 import care.eleva.peediary.core.report.ReportLayout
@@ -39,6 +41,30 @@ class ReportPdfTest {
                 assertEquals(ReportLayout(report, AndroidText).pages.size, pdf.pageCount)
                 pdf.openPage(0).use { assertEquals(842 to 595, it.width to it.height) }
             }
+        }
+    }
+
+    /** What a search, a copy or a screen reader finds in the file is what is on the page. */
+    @SdkSuppress(minSdkVersion = 35)
+    @Test fun theFileHasTheTextOfThePage() {
+        fun characters(text: String) = text.filterNot { it.isWhitespace() || it == '\u200B' }.toList().groupingBy { it }.eachCount()
+        val digits = DiaryEntry("1", Timestamp(start), null, Details.Fluid(DrinkType.Water, 1234567890.0), "0123456789 profissional, fluido, ffi")
+        val formats = contract.formats("pt", "PT", true, zone)
+        val reports = contract.reports.values + Report(listOf(digits), Texts.of(AppLanguage.Portuguese), formats)
+        for (report in reports) {
+            val file = File.createTempFile("report", ".pdf", InstrumentationRegistry.getInstrumentation().targetContext.cacheDir)
+            file.outputStream().use { ReportPdf.write(report, it) }
+            val layout = ReportLayout(report, AndroidText)
+            PdfRenderer(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)).use { pdf ->
+                for (index in 0 until pdf.pageCount) {
+                    val drawn = layout.marks(index).filterIsInstance<Mark.Text>().joinToString("") { it.text }
+                    val found = pdf.openPage(index).use { page -> page.textContents.joinToString("") { it.text } }
+                    // Letters, digits and signs. Not emoji, which are pictures in the file
+                    fun plain(text: String) = characters(text).filterKeys { it.code < 0x2000 }
+                    assertEquals(plain(drawn), plain(found), "page ${index + 1}")
+                }
+            }
+            file.delete()
         }
     }
 

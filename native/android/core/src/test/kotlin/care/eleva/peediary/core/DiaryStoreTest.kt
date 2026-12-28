@@ -11,8 +11,15 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.test.*
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Runnable
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -26,6 +33,7 @@ private class MemoryStorage(var saved: DiaryData? = null) : DiaryStorage {
     var damaged = 0
     var hasRecovery = false
     var erased = 0
+    var beforeSave = {}
     val log = mutableListOf<DiaryChange>()
 
     override fun load(): SavedDiary? {
@@ -34,6 +42,7 @@ private class MemoryStorage(var saved: DiaryData? = null) : DiaryStorage {
     }
 
     override fun save(changes: List<DiaryChange>) {
+        beforeSave()
         if (fails) throw IOException("disk full")
         for (change in changes) {
             log += change
@@ -65,6 +74,13 @@ private class MemoryStorage(var saved: DiaryData? = null) : DiaryStorage {
     }
 }
 
+/** A disk that does one thing each time it is told to. */
+private class StepByStep : CoroutineDispatcher() {
+    private val work = ArrayDeque<Runnable>()
+    override fun dispatch(context: CoroutineContext, block: Runnable) { work += block }
+    fun step(): Boolean = work.removeFirstOrNull()?.run() != null
+}
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class DiaryStoreTest {
     @TempDir lateinit var folder: File
@@ -73,10 +89,11 @@ class DiaryStoreTest {
     private var zone = ZoneId.of("Europe/Lisbon")
     private val water = Details.Fluid(DrinkType.Water, 250.0)
 
-    private fun TestScope.store() = DiaryStore(
-        storage, ExportFolder(File(folder, "exports")),
-        DiaryStore.Environment({ now }, { zone }, { AppLanguage.Portuguese }), this, StandardTestDispatcher(testScheduler),
-    ).also { advanceUntilIdle() }
+    private val exports get() = ExportFolder(File(folder, "exports"))
+    private val environment = DiaryStore.Environment({ now }, { zone }, { AppLanguage.Portuguese })
+
+    private fun TestScope.store() =
+        DiaryStore(storage, exports, environment, this, StandardTestDispatcher(testScheduler)).also { advanceUntilIdle() }
 
     private val DiaryStore.entries get() = diary.value.entries
 
@@ -231,16 +248,79 @@ class DiaryStoreTest {
         assertEquals(store.diary.value.data, storage.saved)
     }
 
-    @Test fun nothingChangesWhileAnImportIsSaved() = runTest {
+    /** The user leaves the screen at every possible moment of an import. */
+    @Test fun anImportFinishesWhenTheScreenIsLeft() = runTest {
+        val file = Backup.write(DiaryData(listOf(DiaryEntry("new", Timestamp(now), null, water))), now, zone)
+        for (stepsBefore in 0..5) {
+            storage.saved = DiaryData(listOf(DiaryEntry("old", Timestamp(now), null, water)))
+            val disk = StepByStep()
+            fun finish() { do advanceUntilIdle() while (disk.step()) }
+            val store = DiaryStore(storage, exports, environment, this, disk)
+            finish()
+            val importing = launch { store.importBackup(file) }
+            advanceUntilIdle()
+            // Nothing else may change the diary meanwhile
+            assertFalse(store.add(water, now))
+            repeat(stepsBefore) { disk.step(); advanceUntilIdle() }
+            importing.cancel()
+            finish()
+            assertEquals(listOf("new"), store.entries.map { it.id }, "left after $stepsBefore steps")
+            assertEquals(store.diary.value.data, storage.saved)
+            assertTrue(store.add(water, now))
+            finish()
+            assertEquals(store.diary.value.data, storage.saved)
+        }
+    }
+
+    @Test fun anImportAfterAFailedClearErasesFirst() = runTest {
         val store = store()
-        val importing = launch { store.importBackup(Backup.write(DiaryData(), now, zone)) }
-        testScheduler.runCurrent()
-        // Whether refused or saved after it, memory and disk must agree
-        store.add(water, now)
-        importing.join()
+        store.add(water, now, "secret")
         advanceUntilIdle()
+        storage.fails = true
+        store.clearAll()
+        advanceUntilIdle()
+        storage.fails = false
+        store.importBackup(Backup.write(DiaryData(), now, zone))
+        assertEquals(1, storage.erased)
         assertEquals(store.diary.value.data, storage.saved)
-        assertTrue(store.add(water, now))
+    }
+
+    /** With a disk of many threads, as on a phone. */
+    @Test fun savesNeverOvertakeEachOther() = runBlocking {
+        storage.beforeSave = { Thread.sleep((storage.log.size * 7 % 5).toLong()) }
+        // Ends when everything is saved
+        coroutineScope {
+            val store = DiaryStore(storage, exports, environment, this, Dispatchers.IO)
+            store.diary.first { it.phase == Diary.Phase.Ready }
+            repeat(40) { store.add(water, now, "$it") }
+        }
+        assertEquals(List(40) { "$it" }, storage.log.filterIsInstance<DiaryChange.Save>().map { it.entry.notes })
+    }
+
+    @Test fun aNewExportDeletesTheOneBefore() {
+        val first = exports.write("eleva-diary-1.csv") { it.writeText("1") }
+        val second = exports.write("eleva-diary-2.csv") { it.writeText("2") }
+        assertFalse(first.exists())
+        assertTrue(second.exists())
+    }
+
+    @Test fun aFailedDeletionOfExportsIsReported() = runTest {
+        val store = store()
+        val export = exports.write("eleva-diary-x.csv") { it.writeText("x") }
+        assertTrue(export.parentFile!!.setWritable(false))
+        store.clearAll()
+        advanceUntilIdle()
+        assertTrue(store.notice.value.saveFailed)
+        assertEquals(1, storage.erased)
+        export.parentFile!!.setWritable(true)
+    }
+
+    @Test fun tryAgainDoesNothingToAReadableDiary() = runTest {
+        val store = store()
+        store.add(water, now)
+        store.load()
+        assertEquals(Diary.Phase.Ready, store.diary.value.phase)
+        assertEquals(1, store.entries.size)
     }
 
     @Test fun refreshFollowsTheDateAndTheTimeZone() = runTest {

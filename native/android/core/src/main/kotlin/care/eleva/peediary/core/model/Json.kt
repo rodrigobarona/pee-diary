@@ -1,5 +1,6 @@
 package care.eleva.peediary.core.model
 
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -41,9 +42,28 @@ fun json(value: Double?): JsonElement = when {
 fun jsonObject(vararg fields: Pair<String, JsonElement?>): JsonObject =
     JsonObject(fields.mapNotNull { (key, value) -> value?.let { key to it } }.toMap())
 
+/**
+ * Reads JSON text; null when it is not JSON. The library also takes words
+ * such as `250f`, `.5` or `yes` as values, which the other apps refuse.
+ */
+fun parseJson(text: String): JsonElement? {
+    val root = try { Json.parseToJsonElement(text) } catch (_: SerializationException) { return null }
+    val rest = ArrayDeque(listOf<JsonElement>(root))
+    while (rest.isNotEmpty()) {
+        when (val value = rest.removeLast()) {
+            is JsonObject -> rest.addAll(value.values)
+            is JsonArray -> rest.addAll(value)
+            JsonNull -> Unit
+            is JsonPrimitive -> if (!value.isString && !WORD.matches(value.content)) return null
+        }
+    }
+    return root
+}
+private val WORD = Regex("""true|false|-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?""")
+
 val PrettyJson = Json { prettyPrint = true; prettyPrintIndent = "  " }
 
 private val Double.isWhole get() = this == Math.rint(this) && Math.abs(this) < 1e15
 
 /** The shortest way to write the number, as the diary files do: "250", "330.5". */
-val Double.plainText: String get() = if (isWhole) toLong().toString() else toString()
+val Double.plainText: String get() = if (isWhole) toLong().toString() else toBigDecimal().toPlainString()

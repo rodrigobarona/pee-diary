@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** The diary at one moment, as the screens show it. */
 data class Diary(
@@ -95,13 +96,15 @@ class DiaryStore(
         scope.launch(this.disk) {
             try { exports.deleteAll() } catch (_: Exception) { /* tried again before the next export */ }
         }
-        load()
+        read()
     }
 
     // Reading
 
-    /** Reads the saved diary, at launch and from Try Again. */
-    fun load(): Job {
+    /** Try Again, after a failure. */
+    fun load() { if (diary.value.phase == Diary.Phase.Failed) read() }
+
+    private fun read(): Job {
         _diary.value = diary(Diary.Phase.Loading, DiaryData())
         return scope.launch {
             val result = onDisk { storage.load() }
@@ -125,9 +128,7 @@ class DiaryStore(
      */
     suspend fun startNewDiary(): Boolean {
         if (diary.value.phase != Diary.Phase.Failed) return false
-        onDisk { storage.moveToRecovery() }.onFailure { return false }
-        load().join()
-        return true
+        return finish { onDisk { storage.moveToRecovery() }.onSuccess { read().join() }.isSuccess }
     }
 
     /**
@@ -223,21 +224,22 @@ class DiaryStore(
     suspend fun importBackup(text: String): Backup {
         check(canChange) { "The diary is not ready" }
         isImporting = true
-        try {
+        return finish {
             // Off the main thread too: a file can have thousands of entries
-            val backup = onDisk { Backup.read(text) }.getOrThrow()
-            val imported = backup.replacing(diary.value.data)
-            onDisk {
-                if (mustErase) storage.erase(diary.value.settings)
-                mustErase = false
-                storage.save(listOf(DiaryChange.Replace(imported)))
-                mustSaveAll = false
-            }.getOrThrow()
-            show(imported, Diary.Phase.Ready)
-            return backup
-        } finally {
+            val result = onDisk { Backup.read(text) }.mapCatching { backup ->
+                val imported = backup.replacing(diary.value.data)
+                onDisk {
+                    if (mustErase) storage.erase(diary.value.settings)
+                    mustErase = false
+                    storage.save(listOf(DiaryChange.Replace(imported)))
+                    mustSaveAll = false
+                }.getOrThrow()
+                show(imported, Diary.Phase.Ready)
+                backup
+            }
             isImporting = false
-        }
+            result
+        }.getOrThrow()
     }
 
     private fun change(data: DiaryData, change: DiaryChange) {
@@ -260,8 +262,14 @@ class DiaryStore(
 
     private fun reportFailure() = _notice.update { it.copy(saveFailed = true) }
 
-    // Runs in the app's own scope: leaving the screen does not stop it
-    private suspend fun <T> onDisk(work: () -> T): Result<T> = scope.async(disk) { runCatching(work) }.await()
+    /**
+     * Runs all of the work in the app's own scope. When the user leaves the
+     * screen the caller stops, but what is on the phone and what is shown
+     * must still change together.
+     */
+    private suspend fun <T> finish(work: suspend () -> T): T = scope.async { work() }.await()
+
+    private suspend fun <T> onDisk(work: () -> T): Result<T> = withContext(disk) { runCatching(work) }
 
     private fun show(data: DiaryData, phase: Diary.Phase) { _diary.value = diary(phase, data) }
 

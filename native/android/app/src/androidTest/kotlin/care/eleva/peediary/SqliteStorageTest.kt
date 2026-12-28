@@ -102,6 +102,46 @@ class SqliteStorageTest {
         assertEquals(1, recoveryCopies().size)
         tamper("DELETE FROM settings")
         assertEquals(sample.entries, saved()!!.entries)
+        // In the phone's language, not in English
+        tamper("INSERT INTO settings VALUES (1, 'damaged')")
+        val storage = SqliteStorage(folder) { DiarySettings(AppLanguage.Spanish) }
+        assertEquals(AppLanguage.Spanish, storage.load()!!.data.settings.language)
+        storage.close()
+    }
+
+    /** The copy is written but the rows cannot be taken out. */
+    @Test fun failedCopiesDoNotPileUp() {
+        open { save(listOf(DiaryChange.Replace(sample))) }
+        tamper("INSERT INTO entries VALUES (100, 'broken', '{')")
+        tamper("CREATE TRIGGER stuck BEFORE DELETE ON entries BEGIN SELECT RAISE(ABORT, 'stuck'); END")
+        repeat(3) { assertEquals(1, open { load() }!!.damagedEntries) }
+        assertTrue(recoveryCopies().isEmpty())
+        tamper("DROP TRIGGER stuck")
+        open { load() }
+        assertEquals("{", recoveryCopies().single().readText())
+    }
+
+    @Test fun halfAnEmojiDoesNotDamageAnEntry() {
+        val entries = listOf(entry("1", "dor \uD83D"), entry("half \uDE00 id", "\uDE00\uD83D whole \uD83D\uDE00"), entry("3"))
+        open { save(entries.map(DiaryChange::Save)) }
+        assertEquals(entries, saved()!!.entries)
+        open { save(listOf(DiaryChange.Replace(DiaryData(entries.reversed())))) }
+        assertEquals(entries.reversed(), saved()!!.entries)
+        open { save(listOf(DiaryChange.Delete(entries[1].id))) }
+        assertEquals(listOf(entries[2], entries[0]), saved()!!.entries)
+    }
+
+    @Test fun aNewRecoveryCopyStaysWhenTheClockWasAhead() {
+        val recovery = File(folder, "recovery").apply { mkdirs() }
+        repeat(3) { File(recovery, "2031-01-0${it + 1}T00-00-00.000Z-diary-$it").mkdir() }
+        val before = recoveryCopies().toSet()
+        open {
+            save(listOf(DiaryChange.Replace(sample)))
+            moveToRecovery()
+        }
+        val new = (recoveryCopies() - before).single()
+        assertTrue(File(new, "diary.db").exists())
+        assertEquals(SqliteStorage.RECOVERY_COPIES, recoveryCopies().size)
     }
 
     @Test fun aDatabaseThatCannotBeOpenedIsKept() {
