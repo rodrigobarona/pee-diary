@@ -25,6 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.core.content.FileProvider
 import care.eleva.peediary.core.storage.Diary
 import care.eleva.peediary.core.storage.StorageNotice
@@ -75,26 +77,28 @@ private fun Pages(app: AppModel, window: WindowSize) {
     // Only folding while History shows opens the chosen entry as a form
     val showsHistory = page.kind == Page.Kind.Main && router.tab == Tab.History
     if (!showsHistory && !historyFitsTwoPanes()) SideEffect { app.history.showedDetails = false }
-    // A page that is covered is not kept, only where it was scrolled to
+    // The tabs come back as they were left. Every other page opens from its start.
     val saved = rememberSaveableStateHolder()
     AnimatedContent(page, contentKey = { it.kind }, transitionSpec = { motion(initialState.kind, targetState.kind) }) { shown ->
-        saved.SaveableStateProvider(shown.kind.name) {
-            Box(Modifier.fillMaxSize()) {
-                when (shown.kind) {
-                    Page.Kind.Loading -> Unit
-                    Page.Kind.Failed -> LoadFailedScreen()
-                    Page.Kind.Onboarding -> OnboardingScreen()
-                    Page.Kind.Main -> MainScreen()
-                    Page.Kind.Settings -> {
-                        BackHandler { router.showsSettings = false }
-                        SettingsScreen()
-                    }
-                    Page.Kind.Form -> EntryForm(checkNotNull(shown.form))
+        Box(Modifier.fillMaxSize()) {
+            when (shown.kind) {
+                Page.Kind.Loading -> Unit
+                Page.Kind.Failed -> LoadFailedScreen()
+                Page.Kind.Onboarding -> OnboardingScreen()
+                Page.Kind.Main -> saved.SaveableStateProvider("tabs") { MainScreen() }
+                Page.Kind.Settings -> {
+                    BackHandler { router.showsSettings = false }
+                    Titled(app.texts["tabs.settings"]) { SettingsScreen() }
                 }
+                Page.Kind.Form -> checkNotNull(shown.form).let { Titled(app.texts[it.titleKey]) { EntryForm(it) } }
             }
         }
     }
 }
+
+/** A part of the window with a name of its own: TalkBack says it when it opens. */
+@Composable
+fun Titled(title: String, content: @Composable () -> Unit) = Box(Modifier.semantics { paneTitle = title }) { content() }
 
 /** A form rises over what was there; Settings comes from the side; the rest fades. */
 private fun motion(from: Page.Kind, to: Page.Kind): ContentTransform {

@@ -29,7 +29,6 @@ import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.jupiter.api.io.TempDir
@@ -42,7 +41,8 @@ private object Now : CoroutineDispatcher() {
 @OptIn(ExperimentalCoroutinesApi::class)
 class AppModelTest {
     private var now: Instant = Instant.parse("2026-12-28T12:00:00Z")
-    private val main = UnconfinedTestDispatcher()
+    // As on the phone: what waits for a change sees it before the next line runs
+    private val main: CoroutineDispatcher = Now
     private val scope = CoroutineScope(main)
     @TempDir lateinit var folder: File
 
@@ -88,7 +88,10 @@ class AppModelTest {
     }
 
     @Test fun aMessageAboutDamagedEntriesComesFirst() {
-        val app = app(damaged = 1) { it.copy(opensAddMenuOnLaunch = true) }
+        val disk = StandardTestDispatcher()
+        val app = app(damaged = 1, disk = disk) { it.copy(opensAddMenuOnLaunch = true) }
+        disk.scheduler.advanceUntilIdle()
+        assertEquals(1, app.notice.damagedEntries)
         assertNull(app.router.sheet)
         app.store.noticeShown()
         assertEquals(Sheet.AddMenu, app.router.sheet)
@@ -127,11 +130,37 @@ class AppModelTest {
         assertTrue(restored.hasChanges)
 
         // An entry that is gone has no form
-        assertNull(FormState.restore(before.place().drop(2)) { null })
+        assertNull(FormState.restore(before.place().drop(5)) { null })
         // Only turned or folded: nothing to bring back
         app.router.close()
         app.restore(before.place())
         assertNull(app.router.sheet)
+    }
+
+    @Test fun closedAgainBeforeTheDiaryIsReadKeepsThePlace() {
+        val entry = demoEntries(now, ZoneOffset.UTC, days = 2).first()
+        val before = app(listOf(entry))
+        before.router.add(EntryType.Leak)
+        val app = app(listOf(entry), disk = StandardTestDispatcher())
+        app.restore(before.place())
+        assertEquals(before.place(), app.place())
+    }
+
+    @Test fun historyComesBackToTheChosenEntry() {
+        val entry = demoEntries(now, ZoneOffset.UTC, days = 2).first()
+        val day = LocalDate.ofInstant(entry.instant, ZoneOffset.UTC)
+        val before = app(listOf(entry))
+        before.showHistory(day, entry.type)
+        before.history.entry = entry.id
+        val disk = StandardTestDispatcher()
+        val app = app(listOf(entry), disk = disk)
+        app.restore(before.place())
+        disk.scheduler.advanceUntilIdle()
+        assertEquals(listOf(day, entry.type, entry.id), listOf(app.history.day, app.history.filter, app.history.entry))
+
+        // Today is the new today
+        before.showHistory(before.diary.today)
+        assertEquals("", before.place()[2])
     }
 
     @Test fun aNewEntryComesBackWithWhatWasTyped() {

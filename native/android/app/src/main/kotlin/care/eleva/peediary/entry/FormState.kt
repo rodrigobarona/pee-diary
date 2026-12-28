@@ -6,6 +6,8 @@ import androidx.compose.runtime.setValue
 import care.eleva.peediary.core.model.DiaryEntry
 import care.eleva.peediary.core.model.EntryType
 import care.eleva.peediary.core.storage.DiaryStore
+import care.eleva.peediary.design.addTitleKey
+import care.eleva.peediary.design.editTitleKey
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 
@@ -23,6 +25,7 @@ class FormState private constructor(
     var showsExactAmount by mutableStateOf(draft.exactVolume.isNotEmpty())
     var showsHistory by mutableStateOf(false)
 
+    val titleKey: String get() = if (original == null) initial.type.addTitleKey else initial.type.editTitleKey
     val hasChanges: Boolean get() = draft.hasChanges(initial)
 
     /** A second tap on Save, while the form slides away, must not save twice. */

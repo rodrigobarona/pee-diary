@@ -54,6 +54,13 @@ class DiaryRule(val compose: ComposeTestRule = createEmptyComposeRule()) : TestR
         waitForIdle()
     }
 
+    fun tapFirstEntry() {
+        val anEntry = SemanticsMatcher("an entry") { it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("entry-") == true }
+        appears(anEntry)
+        onAllNodes(anEntry).onFirst().performScrollTo().performClick()
+        waitForIdle()
+    }
+
     fun shows(tag: String) = onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
 
     private val SemanticsNode.isInAList: Boolean

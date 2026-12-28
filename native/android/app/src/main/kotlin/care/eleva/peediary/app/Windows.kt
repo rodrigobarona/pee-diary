@@ -4,8 +4,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.Configuration
 import android.content.res.Resources
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -22,11 +21,11 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
@@ -109,7 +108,7 @@ fun CardDialog(title: String, onClose: () -> Unit, maxHeight: Dp = 760.dp, conte
     Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Box(Modifier.fillMaxSize(), Alignment.Center) {
             // Taps beside the card. Its content has a button for the same.
-            Box(Modifier.fillMaxSize().clearAndSetSemantics {}.clickable(remember { MutableInteractionSource() }, null, onClick = onClose))
+            Box(Modifier.fillMaxSize().pointerInput(onClose) { detectTapGestures { onClose() } })
             Surface(
                 Modifier.safeDrawingPadding().padding(Space.xl).widthIn(max = 560.dp).heightIn(max = maxHeight)
                     .semantics { paneTitle = title },

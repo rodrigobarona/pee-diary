@@ -157,6 +157,29 @@ class DiaryTest {
         app.item("form-notes").assert(hasText("On the stairs"))
     }
 
+    /** The form before was scrolled down. A new one starts at the top, where the time is. */
+    @Test fun everyFormOpensAtTheTop() {
+        app.open("empty")
+        repeat(2) {
+            app.tap("add-entry-button")
+            app.tap("add-menu-leak")
+            app.item("form-date").assertIsDisplayed()
+            app.item("form-notes").performScrollTo()
+            app.tap("form-cancel")
+            app.goes("form-save")
+        }
+    }
+
+    @Test fun theTutorialStartsAtItsFirstPage() {
+        app.open("new")
+        app.tap("onboarding-skip")
+        app.tap("onboarding-get-started")
+        app.tap("settings-button")
+        app.tap("settings-row-tutorial")
+        app.appears("onboarding-next")
+        app.item("onboarding-title-0").assertIsDisplayed()
+    }
+
     @Test fun backGoesFromHistoryToToday() {
         app.open("demo")
         app.tap("tab-history")

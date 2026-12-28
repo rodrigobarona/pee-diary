@@ -53,9 +53,11 @@ private fun Tabs(modifier: Modifier) {
         LocalApp.current.router.tab, modifier, transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(100)) },
     ) { tab ->
         saved.SaveableStateProvider(tab.name) {
-            when (tab) {
-                Tab.Today -> TodayScreen()
-                Tab.History -> HistoryScreen()
+            Titled(LocalApp.current.texts[tab.titleKey]) {
+                when (tab) {
+                    Tab.Today -> TodayScreen()
+                    Tab.History -> HistoryScreen()
+                }
             }
         }
     }

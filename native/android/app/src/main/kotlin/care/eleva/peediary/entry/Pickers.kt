@@ -156,6 +156,8 @@ fun AmountPicker(draft: EntryDraft, onChange: (EntryDraft) -> Unit) {
             BigAmount(formats.number(amount))
         }
     }
+    // On one line, except when the text is large
+    val isWrapped = TextScale.current > 1.05f
     val tiles = @Composable { modifier: Modifier ->
         for (common in EntryDraft.COMMON_AMOUNTS) {
             val isSelected = draft.amount == "$common"
@@ -167,15 +169,14 @@ fun AmountPicker(draft: EntryDraft, onChange: (EntryDraft) -> Unit) {
                 Alignment.Center,
             ) {
                 Text(
-                    "$number ml", Modifier.padding(horizontal = Space.xs), if (isSelected) Palette.tealDark else Palette.ink,
+                    "$number ml", Modifier.padding(horizontal = if (isWrapped) Space.md else Space.xs), if (isSelected) Palette.tealDark else Palette.ink,
                     softWrap = false, maxLines = 1, style = MaterialTheme.typography.labelLarge,
                 )
             }
         }
     }
     val group = Modifier.fillMaxWidth().padding(top = Space.xs).options(t["a11y.forms.quickAmounts"])
-    // On one line, except when the text is large
-    if (TextScale.current > 1.05f) {
+    if (isWrapped) {
         FlowRow(group, Arrangement.spacedBy(Space.sm, Alignment.CenterHorizontally), Arrangement.spacedBy(Space.sm)) { tiles(Modifier.widthIn(min = 88.dp)) }
     } else {
         Row(group, Arrangement.spacedBy(6.dp)) { tiles(Modifier.weight(1f)) }

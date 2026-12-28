@@ -1,10 +1,10 @@
 package care.eleva.peediary
 
+import android.Manifest
 import android.graphics.Bitmap
+import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
@@ -84,6 +84,8 @@ class Tour {
             picture("today-$part")
             swipeUp("today-scroll")
         }
+        app.tap("summary-month")
+        picture("today-month")
         app.tap("tab-today")
         SystemClock.sleep(800)
         app.tap("today-total-fluid")
@@ -100,13 +102,13 @@ class Tour {
         app.tap("history-month-picker")
         picture("history-month")
         app.back()
-        app.onAllNodes(SemanticsMatcher("an entry") { node ->
-            node.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("entry-") == true
-        }).onFirst().performScrollTo().performClick()
+        app.tapFirstEntry()
         picture("edit-1")
         if (app.shows("form-save")) {
             app.item("form-notes").performScrollTo()
             picture("edit-2")
+            app.item("form-delete").performScrollTo()
+            picture("edit-3")
             app.tap("form-cancel")
         }
 
@@ -142,9 +144,17 @@ class Tour {
             if (row == "export") {
                 app.item("export-button").performScrollTo()
                 picture("export-2")
+                app.tap("export-range-custom")
+                picture("export-custom")
             }
             app.back()
         }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            instrumentation.uiAutomation.grantRuntimePermission(instrumentation.targetContext.packageName, Manifest.permission.POST_NOTIFICATIONS)
+        }
+        app.tap("settings-row-reminders")
+        picture("reminders")
 
         open("empty", "DIARY_TERMS" to "2020-01-01")
         app.appears("terms-accept")

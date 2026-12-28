@@ -13,9 +13,16 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -31,6 +38,7 @@ import care.eleva.peediary.R
 import care.eleva.peediary.app.Alert
 import care.eleva.peediary.app.AppModel
 import care.eleva.peediary.app.LocalApp
+import care.eleva.peediary.app.TextScale
 import care.eleva.peediary.core.files.DayRange
 import care.eleva.peediary.core.model.EntryType
 import care.eleva.peediary.core.model.LeakSeverity
@@ -58,15 +66,15 @@ fun EntryForm(form: FormState) {
     Column(Modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-                .heightIn(min = 64.dp).padding(start = Space.xs, top = Space.xs, end = Space.lg),
+                .heightIn(min = 64.dp).padding(start = Space.xs, top = Space.xs, end = Space.lg, bottom = Space.xs),
             Arrangement.spacedBy(Space.sm), Alignment.CenterVertically,
         ) {
             IconButton({ focus.clearFocus(); app.cancel(form) }, Modifier.testTag("form-cancel")) {
                 Icon(painterResource(R.drawable.ic_close), t["common.cancel"])
             }
             Text(
-                t[if (original == null) form.draft.type.addTitleKey else form.draft.type.editTitleKey],
-                Modifier.weight(1f).semantics { heading() }, overflow = TextOverflow.Ellipsis, maxLines = 2, style = MaterialTheme.typography.titleLarge,
+                t[form.titleKey], Modifier.weight(1f).semantics { heading() }, overflow = TextOverflow.Ellipsis, maxLines = 2,
+                style = if (TextScale.isHuge) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
             )
             Button(
                 {
@@ -94,8 +102,8 @@ fun EntryForm(form: FormState) {
             FormSection(t["urination.notes"]) {
                 OutlinedTextField(
                     form.draft.notes, { form.draft = form.draft.copy(notes = it) },
-                    Modifier.fillMaxWidth().testTag("form-notes").semantics { contentDescription = t["urination.notes"] },
-                    placeholder = { Text(t["common.notesPlaceholder"]) },
+                    Modifier.fillMaxWidth().testTag("form-notes").tabMovesOn(),
+                    label = { Text(t["common.notesPlaceholder"]) },
                     keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences), minLines = 3, maxLines = 8,
                     shape = CardShape, colors = fieldColors(),
                 )
@@ -127,6 +135,17 @@ private fun Question(form: FormState, delete: () -> Unit) {
         )
         FormState.Question.AmountMissing -> Alert(t["fluid.amount"], t["fluid.amountRequired"], close)
         FormState.Question.Refused -> Alert(t["common.error"], t["error.saveRefused"], close)
+    }
+}
+
+/** With a keyboard, Tab goes to the next control and is not typed in the text. */
+@Composable
+private fun Modifier.tabMovesOn(): Modifier {
+    val focus = LocalFocusManager.current
+    return onPreviewKeyEvent {
+        if (it.key != Key.Tab) return@onPreviewKeyEvent false
+        if (it.type == KeyEventType.KeyDown) focus.moveFocus(if (it.isShiftPressed) FocusDirection.Previous else FocusDirection.Next)
+        true
     }
 }
 

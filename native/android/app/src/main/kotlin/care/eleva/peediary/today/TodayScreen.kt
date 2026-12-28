@@ -22,6 +22,7 @@ import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
@@ -76,12 +77,15 @@ fun TodayScreen() {
             val summary = Modifier.onPlaced { summaryTop = it.positionInParent().y }
             if (hasTwoPanes) {
                 Row(Modifier.onPlaced { panesTop = it.positionInParent().y }, Arrangement.spacedBy(Space.xl)) {
-                    Column(Modifier.weight(1f), Arrangement.spacedBy(Space.xl)) {
+                    // Each side is read to its end before the other
+                    Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, Arrangement.spacedBy(Space.xl)) {
                         TodayTotals(entries)
                         Box(summary) { SummarySection(period) { period = it } }
                     }
                     val share = (window.width - WindowSize.RAIL_WIDTH) * 0.38f
-                    Box(Modifier.width(share.coerceIn(SIDE_PANE * maxOf(1f, scale), maxOf(400f, SIDE_PANE * scale)).dp)) { TodayActivity(entries) }
+                    Box(Modifier.width(share.coerceIn(SIDE_PANE * maxOf(1f, scale), maxOf(400f, SIDE_PANE * scale)).dp).semantics { isTraversalGroup = true }) {
+                        TodayActivity(entries)
+                    }
                 }
             } else {
                 Column(Modifier.onPlaced { panesTop = it.positionInParent().y }, Arrangement.spacedBy(Space.xl)) {

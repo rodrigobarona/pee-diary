@@ -53,7 +53,7 @@ fun Sheets() {
     val sheet = shown ?: return
     key(sheet) {
         if (sheet is Sheet.Form) {
-            CardDialog(app.texts[sheet.form.draft.type.addTitleKey], { app.cancel(sheet.form) }) { EntryForm(sheet.form) }
+            CardDialog(app.texts[sheet.form.titleKey], { app.cancel(sheet.form) }) { EntryForm(sheet.form) }
         } else {
             SheetWindow(sheet.title(app.texts), sheet == wanted, app.router::close, { shown = null }) { Content(sheet) }
         }
@@ -67,7 +67,7 @@ private fun Sheet.title(t: Texts) = when (this) {
     Sheet.Terms -> t["settings.terms"]
     Sheet.Language -> t["settings.language"]
     Sheet.ReminderInterval -> t["settings.reminderInterval"]
-    is Sheet.Form -> t[form.draft.type.addTitleKey]
+    is Sheet.Form -> t[form.titleKey]
 }
 
 @Composable

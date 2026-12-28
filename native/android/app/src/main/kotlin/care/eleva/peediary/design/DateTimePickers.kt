@@ -5,6 +5,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
@@ -33,6 +34,7 @@ fun DayPicker(day: LocalDate, range: DayRange, onPick: (LocalDate) -> Unit, onDi
             override fun isSelectableYear(year: Int) = year in range.first.year..range.last.year
         },
     )
+    val formatter = remember { DatePickerDefaults.dateFormatter() }
     DatePickerDialog(
         onDismiss,
         confirmButton = {
@@ -44,7 +46,24 @@ fun DayPicker(day: LocalDate, range: DayRange, onPick: (LocalDate) -> Unit, onDi
         dismissButton = { TextButton(onDismiss) { Text(t["common.cancel"]) } },
     ) {
         // Material's own calendar and clock have no room for larger numbers
-        WindowRoot { LimitedTextScale(1.4f) { DatePicker(state, Modifier.verticalScroll(rememberScrollState())) } }
+        WindowRoot {
+            LimitedTextScale(1.4f) {
+                DatePicker(
+                    state, Modifier.verticalScroll(rememberScrollState()), formatter,
+                    headline = {
+                        // One line for the whole date. Material's own size loses the year in Portuguese
+                        LimitedTextScale(1.1f) {
+                            ProvideTextStyle(MaterialTheme.typography.headlineSmall) {
+                                DatePickerDefaults.DatePickerHeadline(
+                                    state.selectedDateMillis, state.displayMode, formatter,
+                                    Modifier.padding(start = Space.xl, end = Space.md, bottom = Space.md),
+                                )
+                            }
+                        }
+                    },
+                )
+            }
+        }
     }
 }
 

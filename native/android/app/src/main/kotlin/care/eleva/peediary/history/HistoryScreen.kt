@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
@@ -22,18 +23,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import care.eleva.peediary.R
 import care.eleva.peediary.app.AppModel
@@ -92,10 +100,11 @@ fun HistoryScreen() {
                 .widthIn(max = if (hasTwoPanes) ContentWidth.twoPanes else ContentWidth.page),
         ) {
             val list = if (hasTwoPanes) Modifier.weight(1f).widthIn(max = 520.dp) else Modifier.weight(1f)
-            DayPane(list, chosen?.id.takeIf { hasTwoPanes }, ::choose)
+            // Each side is read to its end before the other
+            DayPane(list.semantics { isTraversalGroup = true }, chosen?.id.takeIf { hasTwoPanes }, ::choose)
             if (hasTwoPanes) {
                 VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                EntryDetail(chosen, Modifier.weight(1f).fillMaxHeight())
+                EntryDetail(chosen, Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true })
             }
         }
     }
@@ -129,7 +138,13 @@ private fun DayPane(modifier: Modifier, chosen: String?, choose: (DiaryEntry) ->
             Column(Modifier.fillMaxSize().testTag("history-scroll").verticalScroll(scroll)) {
                 if (headerScrolls) header()
                 if (entries.isEmpty()) {
-                    EmptyDay(Modifier.heightIn(min = if (headerScrolls) 0.dp else height))
+                    // The hint needs the room between the text in the middle and the "+"
+                    val hasHint = window.isCompact && !headerScrolls && height > 360.dp * maxOf(1f, TextScale.current)
+                    Column(Modifier.fillMaxWidth().heightIn(min = if (headerScrolls) 0.dp else height), Arrangement.SpaceBetween) {
+                        Spacer(Modifier)
+                        EmptyDay()
+                        if (hasHint) AddHint(Modifier.align(Alignment.End)) else Spacer(Modifier)
+                    }
                 } else {
                     val byPeriod = entries.groupBy { TimePeriod.of(it.instant.atZone(app.diary.zone).hour) }
                     Column(
@@ -140,7 +155,6 @@ private fun DayPane(modifier: Modifier, chosen: String?, choose: (DiaryEntry) ->
                     }
                 }
             }
-            if (entries.isEmpty() && window.isCompact && !headerScrolls) AddHint(Modifier.align(Alignment.BottomEnd))
         }
     }
 }
@@ -155,11 +169,11 @@ private fun AddHint(modifier: Modifier) {
 }
 
 @Composable
-private fun EmptyDay(modifier: Modifier) {
+private fun EmptyDay() {
     val app = LocalApp.current
     val t = app.texts
     Column(
-        modifier.fillMaxWidth().padding(Space.xl), Arrangement.spacedBy(Space.sm, Alignment.CenterVertically), Alignment.CenterHorizontally,
+        Modifier.fillMaxWidth().padding(Space.xl), Arrangement.spacedBy(Space.sm), Alignment.CenterHorizontally,
     ) {
         Glyph(R.drawable.ic_calendar_blank_outline, 56.dp, Palette.inkTertiary)
         Text(
@@ -228,11 +242,11 @@ private fun Period(period: TimePeriod, entries: List<DiaryEntry>, chosen: String
     val isOpen = period in history.expanded
     val turn by animateFloatAsState(if (isOpen) 180f else 0f)
     Column {
-        Box(Modifier.semantics { heading() }) {
+        Box {
             Row(
                 Modifier.fillMaxWidth().clickable { history.toggle(period) }.disclosure(isOpen) { history.toggle(period) }
                     .testTag("history-period-${period.key}").heightIn(min = Space.touch).padding(horizontal = Space.lg)
-                    .spokenAs(spoken(name, app.texts.count("a11y.history.entryCount", entries.size))),
+                    .spokenAs(spoken(name, app.texts.count("a11y.history.entryCount", entries.size)), isHeading = true),
                 Arrangement.spacedBy(Space.sm), Alignment.CenterVertically,
             ) {
                 Glyph(period.icon, 18.dp, period.color)
@@ -266,7 +280,8 @@ private fun Period(period: TimePeriod, entries: List<DiaryEntry>, chosen: String
 private fun FilterChips() {
     val scroll = rememberScrollState()
     Row(
-        Modifier.fillMaxWidth().fadedEdges(scroll).horizontalScroll(scroll).padding(horizontal = Space.lg), Arrangement.spacedBy(Space.sm),
+        Modifier.fillMaxWidth().fadedEdges(scroll).horizontalScroll(scroll).padding(horizontal = Space.lg).selectableGroup(),
+        Arrangement.spacedBy(Space.sm),
     ) {
         for (type in listOf(null) + EntryType.entries) Chip(type)
     }
@@ -280,7 +295,12 @@ private fun Chip(type: EntryType?) {
     val label = app.texts[if (type == null) "history.all" else "entry.${type.code}"]
     val count = remember(app.diary) { app.diary.entries.count { type == null || it.type == type } }
     val intoView = remember { BringIntoViewRequester() }
-    LaunchedEffect(isSelected) { if (isSelected) intoView.bringIntoView() }
+    var size by remember { mutableStateOf(IntSize.Zero) }
+    val fade = with(LocalDensity.current) { FADE.toPx() }
+    LaunchedEffect(isSelected, size) {
+        // Clear of the faded edges
+        if (isSelected) intoView.bringIntoView(Rect(-fade, 0f, size.width + fade, size.height.toFloat()))
+    }
     val icon = if (isSelected) R.drawable.ic_check else type?.icon ?: R.drawable.ic_format_list_bulleted
     FilterChip(
         isSelected,
@@ -289,17 +309,19 @@ private fun Chip(type: EntryType?) {
             app.history.filter = type
         },
         { Text(if (count > 0) "$label  ${app.formats.number(count)}" else label) },
-        Modifier.bringIntoViewRequester(intoView).testTag("filter-${type?.code ?: "all"}")
-            .semantics { contentDescription = spoken(label, app.texts.count("a11y.history.entryCount", count)) },
+        Modifier.bringIntoViewRequester(intoView).onSizeChanged { size = it }.testTag("filter-${type?.code ?: "all"}")
+            .semantics { role = Role.RadioButton; contentDescription = spoken(label, app.texts.count("a11y.history.entryCount", count)) },
         leadingIcon = { Glyph(icon, 18.dp, if (isSelected) Palette.tealDark else type?.accent?.color ?: Palette.inkSecondary) },
         colors = chipColors(),
     )
 }
 
+private val FADE = 28.dp
+
 /** Shows that there is more on that side. */
 private fun Modifier.fadedEdges(scroll: ScrollState) = graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
     drawContent()
-    val width = 28.dp.toPx()
+    val width = FADE.toPx()
     val clear = listOf(Color.Transparent, Color.Black)
     if (scroll.value > 5) drawRect(Brush.horizontalGradient(clear, 0f, width), size = Size(width, size.height), blendMode = BlendMode.DstIn)
     if (scroll.value < scroll.maxValue - 5) {

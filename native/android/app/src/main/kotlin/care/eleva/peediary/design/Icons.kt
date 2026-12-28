@@ -74,7 +74,8 @@ val LeakSeverity.icon: Int
 
 val LeakActivity.icon: Int
     get() = when (this) {
-        LeakActivity.Coughing, LeakActivity.Sneezing -> R.drawable.ic_emoticon_sick_outline
+        LeakActivity.Coughing -> R.drawable.ic_lungs
+        LeakActivity.Sneezing -> R.drawable.ic_emoticon_sick_outline
         LeakActivity.Laughing -> R.drawable.ic_emoticon_happy_outline
         LeakActivity.Exercise -> R.drawable.ic_run
         LeakActivity.Lifting -> R.drawable.ic_weight_lifter

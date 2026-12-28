@@ -61,11 +61,13 @@ class ReminderScheduler(private val context: Context) {
             context, number, Intent(context, ReminderReceiver::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         // One is on time while the phone is in use; the other also comes when
-        // it sleeps on a table. The first of them sets both again.
+        // it sleeps on a table. The first of them sets both again, and `deliver`
+        // ignores the second when it was already on its way.
         val awake = alarm(0)
         val asleep = alarm(1)
         val hours = saved.getString(HOURS, null).orEmpty().split(",").mapNotNull(String::toIntOrNull)
         val at = nextReminder(hours, now)?.toInstant()?.toEpochMilli()
+        saved.edit { if (at == null) remove(NEXT) else putLong(NEXT, at) }
         if (at == null) {
             alarms.cancel(awake)
             alarms.cancel(asleep)
@@ -75,7 +77,14 @@ class ReminderScheduler(private val context: Context) {
         }
     }
 
-    fun show() {
+    /** An alarm rang: shows the reminder and sets the next one, unless the other alarm did so already. */
+    fun deliver() {
+        if (System.currentTimeMillis() < saved.getLong(NEXT, Long.MAX_VALUE)) return
+        show()
+        scheduleNext()
+    }
+
+    private fun show() {
         val title = saved.getString(TITLE, null) ?: return
         if (!isAllowed()) return
         val open = Intent(context, MainActivity::class.java).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
@@ -95,6 +104,7 @@ class ReminderScheduler(private val context: Context) {
     private companion object {
         const val CHANNEL = "reminders"
         const val HOURS = "hours"
+        const val NEXT = "next"
         const val TITLE = "title"
         const val BODY = "body"
     }
@@ -108,11 +118,7 @@ fun nextReminder(hours: List<Int>, now: ZonedDateTime): ZonedDateTime? = hours
 
 /** It is time for a reminder. */
 class ReminderReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) {
-        val reminders = ReminderScheduler(context)
-        reminders.show()
-        reminders.scheduleNext()
-    }
+    override fun onReceive(context: Context, intent: Intent) = ReminderScheduler(context).deliver()
 }
 
 /** The phone started, or its clock changed. */

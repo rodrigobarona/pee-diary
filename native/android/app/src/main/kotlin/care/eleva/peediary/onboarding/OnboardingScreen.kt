@@ -71,9 +71,14 @@ fun OnboardingScreen() {
     fun back() = go(Step.entries[step.ordinal - 1])
     BackHandler(step != Step.Welcome, ::back)
 
-    // With very large text Get Started is under the notice, and the button of the footer goes there
-    val isHuge = TextScale.isHuge
     val lastScroll = rememberScrollState()
+    // When the last page does not fit, Get Started is under the notice, and the
+    // button of the footer goes there. Once moved it stays: without it the page
+    // may fit again.
+    val isHuge = TextScale.isHuge
+    var isTall by remember(LocalWindowSize.current, TextScale.current) { mutableStateOf(isHuge) }
+    // The largest number stands for not measured yet
+    LaunchedEffect(lastScroll, isTall) { snapshotFlow { lastScroll.maxValue }.collect { if (it in 1..<Int.MAX_VALUE) isTall = true } }
     val nearEnd = with(LocalDensity.current) { 48.dp.roundToPx() }
     val seesStart by remember { derivedStateOf { lastScroll.maxValue - lastScroll.value < nearEnd } }
 
@@ -99,7 +104,7 @@ fun OnboardingScreen() {
         }
         HorizontalPager(pager, Modifier.weight(1f)) { index ->
             val shown = Step.entries[index]
-            PageContent(shown, if (shown == Step.Share) lastScroll else rememberScrollState(), titles[index]) { if (isHuge) Start(app) }
+            PageContent(shown, if (shown == Step.Share) lastScroll else rememberScrollState(), titles[index]) { if (isTall) Start(app) }
         }
         Column(
             Modifier.widthIn(max = 440.dp).padding(horizontal = Space.xl).padding(top = Space.md, bottom = Space.lg),
@@ -112,7 +117,7 @@ fun OnboardingScreen() {
                     Spacer(Modifier.width(Space.sm))
                     Glyph(R.drawable.ic_arrow_right, 20.dp)
                 }
-                !isHuge -> Start(app)
+                !isTall -> Start(app)
                 // Says that there is more
                 !seesStart -> FilledButton({ scope.launch { lastScroll.animateScrollTo(lastScroll.maxValue) } }, Modifier.testTag("onboarding-more")) {
                     Text(t["onboarding.next"])

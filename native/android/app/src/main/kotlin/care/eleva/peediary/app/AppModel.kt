@@ -134,9 +134,13 @@ class AppModel(
      * Where the user is, in words the system can keep. Android may close an
      * app that is not on the screen, and what was typed must not be lost.
      */
-    fun place(): List<String> = buildList {
+    fun place(): List<String> = savedPlace ?: buildList {
         add(router.tab.name)
         add(router.showsSettings.toString())
+        // Today may be another day by then
+        add(history.day.takeIf { it != diary.today }?.toString().orEmpty())
+        add(history.filter?.code.orEmpty())
+        add(history.entry.orEmpty())
         when (val sheet = router.sheet) {
             null -> Unit
             is Sheet.Form -> addAll(sheet.form.save())
@@ -155,7 +159,11 @@ class AppModel(
         savedPlace = null
         router.tab = Tab.entries.firstOrNull { it.name == place[0] } ?: Tab.Today
         router.showsSettings = place[1].toBoolean()
-        val sheet = place.drop(2)
+        history.show(
+            runCatching { LocalDate.parse(place[2]) }.getOrDefault(diary.today), EntryType.entries.firstOrNull { it.code == place[3] },
+        )
+        history.entry = place[4].ifEmpty { null }
+        val sheet = place.drop(5)
         router.sheet = when (sheet.size) {
             0 -> null
             1 -> Sheet.simple.getOrNull(sheet[0].toInt())
@@ -248,14 +256,15 @@ class AppModel(
     }
 }
 
-/** Stops at a size no diary has: the user may have picked a film. */
+/** Stops at a size no diary has, some 80,000 entries: the user may have picked a film. */
 private fun readBackup(file: InputStream): String {
     val bytes = ByteArrayOutputStream()
     val part = ByteArray(64 * 1024)
     while (true) {
         val count = file.read(part)
         if (count < 0) return bytes.toString(Charsets.UTF_8.name())
+        // Before it takes the memory
+        if (bytes.size() + count > 20 * 1024 * 1024) throw IOException("Too large for a backup")
         bytes.write(part, 0, count)
-        if (bytes.size() > 64 * 1024 * 1024) throw IOException("Too large for a backup")
     }
 }

@@ -9,6 +9,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -32,7 +33,15 @@ class MainActivity : ComponentActivity() {
         followScreenSize()
         // The app has only a light look
         val clear = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-        enableEdgeToEdge(clear, clear)
+        // Back, Home and Recents must stand out from the text under them. New
+        // versions do that themselves, and only for buttons, not for gestures.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            enableEdgeToEdge(clear, clear)
+            window.isNavigationBarContrastEnforced = true
+        } else {
+            val veil = Color.argb(230, 248, 250, 252)
+            enableEdgeToEdge(clear, SystemBarStyle.light(veil, veil))
+        }
         setContent { RootScreen(app) }
     }
 

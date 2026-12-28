@@ -49,7 +49,7 @@ They and the sample reports are in `app/build/outputs/connected_android_test_add
 | `app/…/reminders` | The notifications the phone makes itself |
 | `app/…/data` | `SqliteStorage` saves the diary, `ReportPdf` draws the report, `deviceFormats` reads the phone's settings |
 
-- Layouts follow the size of the window (`WindowSize`), never the device: a phone that unfolds gets the side rail and two panes, and keeps the open entry and what was typed. That also survives when Android closes the app in the background (`AppModel.place`). Phones stay upright; tablets and foldables turn freely (`MainActivity.followScreenSize`).
+- Layouts follow the size of the window (`WindowSize`), never the device: a phone that unfolds gets the side rail and two panes, and keeps the open entry and what was typed. History keeps its day, filter and entry too. All of it also survives when Android closes the app in the background (`AppModel.place`). Phones stay upright; tablets and foldables turn freely (`MainActivity.followScreenSize`).
 - The app has its own few pages (`Pages` in `RootScreen`) and no navigation library.
 - `EntryDraft` is what the form edits. It becomes an entry only when it is saved.
 
@@ -63,6 +63,7 @@ The texts are not copied: the build puts `native/contract/strings` in the app.
 - **Two permissions, both for reminders**: to show notifications, which the app asks for when the user turns reminders on, and to set them again after the phone restarts. No internet. A test checks the list. The merged manifest has one more entry, of AndroidX itself, which only lets the app send messages to itself.
 - **Reminders may be some minutes late**, and up to an hour when the phone sleeps. Exact alarms need a permission that Google keeps for alarm clocks and calendars.
 - **The language is chosen in the app**, as in version 1, so Google Play must not leave languages out of the download (`bundle.language.enableSplit`).
+- **On Android 9 to 12 TalkBack may read with the phone's voice** when the app is set to another language: the app can tell the system its own language only from Android 13. The handle of a sheet follows the phone's language in every version.
 
 ## Different from the iPhone app
 
