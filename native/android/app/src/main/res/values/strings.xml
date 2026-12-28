@@ -1,0 +1,4 @@
+<resources>
+    <!-- The only text the system shows. The others are in native/contract/strings. -->
+    <string name="app_name" translatable="false">Eleva Diary</string>
+</resources>
