@@ -59,10 +59,13 @@ struct ChoiceTiles<Value: Hashable>: View {
 
 struct DrinkPicker: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric private var narrowest: CGFloat = 96
     @Binding var selection: DrinkType
 
     var body: some View {
+        let isRow = typeSize.isAccessibilitySize
+        let layout = isRow ? AnyLayout(HStackLayout(spacing: Space.md)) : AnyLayout(VStackLayout(spacing: Space.sm))
         LazyVGrid(columns: [GridItem(.adaptive(minimum: min(narrowest, 260)), spacing: Space.sm)], spacing: Space.sm) {
             ForEach(DrinkType.allCases, id: \.self) { drink in
                 let isSelected = drink == selection
@@ -70,15 +73,15 @@ struct DrinkPicker: View {
                     if !isSelected { Haptics.selection() }
                     selection = drink
                 } label: {
-                    VStack(spacing: Space.sm) {
+                    layout {
                         IconBadge(symbol: drink.symbol, accent: drink.accent, size: 40)
                         Text(app.texts("fluid.\(drink.rawValue)"))
                             .font(.subheadline.weight(isSelected ? .semibold : .medium))
                             .foregroundStyle(isSelected ? Color.tealDark : .ink)
                     }
                     .padding(.vertical, Space.md)
-                    .padding(.horizontal, Space.xs)
-                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, isRow ? Space.md : Space.xs)
+                    .frame(maxWidth: .infinity, alignment: isRow ? .leading : .center)
                     .optionTile(selected: isSelected)
                 }
                 .buttonStyle(.dim)

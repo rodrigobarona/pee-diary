@@ -135,10 +135,11 @@ struct AdaptiveRow<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
-        let layout = typeSize > .xxLarge
+        let isStacked = typeSize > .xxLarge
+        let layout = isStacked
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: spacing))
             : AnyLayout(HStackLayout(spacing: spacing))
-        layout { content }
+        layout { content }.frame(maxWidth: isStacked ? .infinity : nil, alignment: .leading)
     }
 }
 

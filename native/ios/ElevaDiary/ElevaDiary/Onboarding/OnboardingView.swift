@@ -6,6 +6,7 @@ import SwiftUI
 struct OnboardingView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.window) private var window
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var page: Page? = .welcome
 
@@ -89,7 +90,7 @@ struct OnboardingView: View {
         let t = app.texts
         return ScrollView {
             VStack(spacing: Space.md) {
-                if !window.isShort { Illustration(page: page, isSmall: window.height < 740) }
+                if !window.isShort { Illustration(page: page, isSmall: window.height < 740 || typeSize.isAccessibilitySize) }
                 Text(t("onboarding.\(page.rawValue).title"))
                     .font(.title.bold())
                     .accessibilityAddTraits(.isHeader)
@@ -106,6 +107,8 @@ struct OnboardingView: View {
                     .padding(Space.lg)
                     .card()
                     .padding(.top, Space.sm)
+                    // With large text the button comes after the notice, not over it
+                    if typeSize.isAccessibilitySize { start.padding(.top, Space.sm) }
                 }
             }
             .multilineTextAlignment(.center)
@@ -131,11 +134,7 @@ struct OnboardingView: View {
             .accessibilityElement()
             .accessibilityLabel(t("a11y.settings.pageOf", ["page": "\(current.index + 1)", "total": "\(Page.allCases.count)"]))
             if current == .share {
-                Button(t("onboarding.getStarted"), action: app.finishOnboarding)
-                    .buttonStyle(.filled)
-                    .accessibilityIdentifier("onboarding-get-started")
-                Text(terms).font(.subheadline).multilineTextAlignment(.center).tint(.teal)
-                    .accessibilityIdentifier("onboarding-terms")
+                if !typeSize.isAccessibilitySize { start }
             } else {
                 Button { go(to: Page.allCases[current.index + 1]) } label: {
                     HStack(spacing: Space.sm) {
@@ -151,6 +150,16 @@ struct OnboardingView: View {
         .padding(.top, Space.md)
         .padding(.bottom, Space.lg)
         .frame(maxWidth: 440)
+    }
+
+    private var start: some View {
+        VStack(spacing: Space.lg) {
+            Button(app.texts("onboarding.getStarted"), action: app.finishOnboarding)
+                .buttonStyle(.filled)
+                .accessibilityIdentifier("onboarding-get-started")
+            Text(terms).font(.subheadline).multilineTextAlignment(.center).tint(.teal)
+                .accessibilityIdentifier("onboarding-terms")
+        }
     }
 
     /// "By continuing, you accept the Terms of Use…", with the documents as

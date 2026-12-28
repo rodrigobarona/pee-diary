@@ -198,6 +198,7 @@ private struct ReminderIntervalSheet: View {
 
 /// A row to choose, with a check mark when it is the one.
 struct OptionRow: View {
+    @ScaledMetric private var iconWidth = 26.0
     var symbol: String?
     var accent = Accent.teal
     let title: String
@@ -212,7 +213,7 @@ struct OptionRow: View {
         } label: {
             HStack(spacing: Space.md) {
                 if let symbol {
-                    Image(systemName: symbol).font(.body).foregroundStyle(accent.color).frame(width: 26)
+                    Image(systemName: symbol).font(.body).foregroundStyle(accent.color).frame(width: iconWidth)
                 }
                 VStack(alignment: .leading, spacing: Space.xxs) {
                     Text(title).fontWeight(isSelected ? .semibold : .regular)

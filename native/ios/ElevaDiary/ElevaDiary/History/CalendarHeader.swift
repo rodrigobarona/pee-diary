@@ -25,7 +25,8 @@ struct CalendarHeader: View {
                     HStack(spacing: Space.sm) {
                         Image(systemName: "calendar").foregroundStyle(Color.teal)
                         // The middle of the week says which month it is
-                        Text(formats.monthAndYear(app.date(shown.adding(days: 3))).capitalizedFirst).font(.headline)
+                        Text(formats.monthAndYear(app.date(shown.adding(days: 3))).capitalizedFirst)
+                            .font(.headline).lineLimit(1).minimumScaleFactor(0.7)
                         Image(systemName: "chevron.down").font(.footnote.weight(.semibold)).foregroundStyle(Color.inkSecondary)
                     }
                     .frame(minHeight: Space.touch)
@@ -78,6 +79,7 @@ struct CalendarHeader: View {
             .scrollTargetBehavior(.paging)
             .scrollIndicators(.hidden)
             .scrollPosition(id: $week, anchor: .leading)
+            .accessibilityIdentifier("history-week-strip")
             .fixedSize(horizontal: false, vertical: true)
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)

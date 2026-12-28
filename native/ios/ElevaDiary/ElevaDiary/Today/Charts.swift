@@ -100,6 +100,7 @@ private nonisolated struct HorizontalLine: Shape {
 }
 
 private struct ChartCard<Content: View>: View {
+    @ScaledMetric(relativeTo: .footnote) private var dot = 8.0
     let legend: [(color: Color, text: String)]
     @ViewBuilder let content: Content
 
@@ -111,7 +112,7 @@ private struct ChartCard<Content: View>: View {
             FlowLayout(spacing: Space.lg, alignment: .center) {
                 ForEach(legend, id: \.text) { item in
                     HStack(spacing: Space.xs) {
-                        Circle().fill(item.color).frame(width: 8, height: 8)
+                        Circle().fill(item.color).frame(width: dot, height: dot)
                         Text(item.text).font(.footnote).foregroundStyle(Color.inkSecondary)
                     }
                 }

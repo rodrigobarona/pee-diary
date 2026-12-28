@@ -4,6 +4,7 @@ import SwiftUI
 /// One form to log an entry and to edit it.
 struct EntryForm: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
     /// Kept from when the form opened: deleting the entry must not change the
     /// form while it slides away.
     @State private var original: DiaryEntry?
@@ -55,7 +56,15 @@ struct EntryForm: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(t("common.cancel"), action: cancel).accessibilityIdentifier("form-cancel")
+                    Button(action: cancel) {
+                        // Large text needs the width for the title
+                        if typeSize.isAccessibilitySize {
+                            Label(t("common.cancel"), systemImage: "xmark").labelStyle(.iconOnly)
+                        } else {
+                            Text(t("common.cancel"))
+                        }
+                    }
+                    .accessibilityIdentifier("form-cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(t(original == nil ? "common.save" : "detail.update"), action: save)
@@ -276,6 +285,7 @@ struct EntryForm: View {
             Label(t("detail.deleteEntry"), systemImage: "trash")
                 .font(.body.weight(.medium))
                 .foregroundStyle(Color.destructive)
+                .padding(.vertical, Space.md)
                 .frame(maxWidth: .infinity, minHeight: 50)
                 .card()
         }

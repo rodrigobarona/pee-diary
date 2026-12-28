@@ -147,6 +147,7 @@ extension AppModel {
 private struct DayList<Header: View>: View {
     @Environment(AppModel.self) private var app
     @Environment(\.window) private var window
+    @Environment(\.dynamicTypeSize) private var typeSize
     let hasTwoPanes: Bool
     let chosen: DiaryEntry.ID?
     let choose: (DiaryEntry) -> Void
@@ -191,13 +192,18 @@ private struct DayList<Header: View>: View {
         return VStack(spacing: 0) {
             Button { withAnimation(.easeInOut(duration: 0.25)) { app.history.toggle(period) } } label: {
                 HStack(spacing: Space.sm) {
-                    Image(systemName: period.symbol).font(.footnote).foregroundStyle(period.color).frame(width: 22)
+                    Image(systemName: period.symbol).font(.footnote).foregroundStyle(period.color).frame(minWidth: 22)
                     Text(name).font(.subheadline.weight(.semibold)).foregroundStyle(Color.inkSecondary)
                     Text(app.formats.number(entries.count))
                         .font(.caption.weight(.semibold)).foregroundStyle(Color.inkSecondary)
                         .padding(.horizontal, Space.sm).padding(.vertical, Space.xxs)
                         .background(Color.line, in: .capsule)
-                    Rectangle().fill(Color.line).frame(height: 1)
+                        .fixedSize()
+                    if typeSize.isAccessibilitySize {
+                        Spacer(minLength: 0)
+                    } else {
+                        Rectangle().fill(Color.line).frame(height: 1)
+                    }
                     Image(systemName: "chevron.down")
                         .font(.footnote.weight(.semibold)).foregroundStyle(Color.inkSecondary)
                         .rotationEffect(.degrees(isOpen ? 180 : 0))

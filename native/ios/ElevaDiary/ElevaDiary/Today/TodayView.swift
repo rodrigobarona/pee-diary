@@ -234,6 +234,7 @@ private struct TargetBar: View {
 /// Today by its parts. Each opens in History.
 private struct TodayActivity: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
     let entries: [DiaryEntry]
 
     var body: some View {
@@ -251,6 +252,9 @@ private struct TodayActivity: View {
         .frame(maxWidth: .infinity)
     }
 
+    /// To where the name starts; nothing when large text needs the width.
+    private var indent: CGFloat { typeSize.isAccessibilitySize ? 0 : 32 }
+
     private func row(_ period: TimePeriod, _ entries: [DiaryEntry]) -> some View {
         let t = app.texts
         let formats = app.formats
@@ -264,17 +268,17 @@ private struct TodayActivity: View {
         } label: {
             VStack(alignment: .leading, spacing: Space.sm) {
                 AdaptiveRow {
-                    Label {
+                    HStack(spacing: Space.sm) {
+                        Image(systemName: period.symbol)
+                            .font(.subheadline).foregroundStyle(Color.teal).frame(minWidth: 24)
                         Text(name).font(.headline)
-                    } icon: {
-                        Image(systemName: period.symbol).font(.subheadline).foregroundStyle(Color.teal).frame(width: 24)
                     }
                     Spacer(minLength: 0)
                     Text(formats.hours(from: period.hours.lowerBound, to: period.hours.upperBound))
                         .font(.footnote).foregroundStyle(Color.inkSecondary)
                 }
                 if entries.isEmpty {
-                    Text(t("timePeriod.noEntries")).font(.subheadline).foregroundStyle(Color.inkSecondary).padding(.leading, 32)
+                    Text(t("timePeriod.noEntries")).font(.subheadline).foregroundStyle(Color.inkSecondary).padding(.leading, indent)
                 } else {
                     FlowLayout(spacing: Space.lg) {
                         if visits > 0 { item(.urination, visits) }
@@ -286,7 +290,7 @@ private struct TodayActivity: View {
                         }
                         if leaks > 0 { item(.leak, leaks) }
                     }
-                    .padding(.leading, 32)
+                    .padding(.leading, indent)
                 }
             }
             .multilineTextAlignment(.leading)

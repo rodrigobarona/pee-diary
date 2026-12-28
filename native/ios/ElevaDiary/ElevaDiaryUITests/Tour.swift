@@ -47,11 +47,15 @@ final class Tour: XCTestCase {
         app.item("tab-today").tap()
         app.item("today-total-fluid").tap()
         picture("today-choice")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.08)).tap()
         app.item("tab-history").tap()
         if app.item("tab-history").isHittable { app.item("tab-history").tap() }
         let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: .now)!
         let key = yesterday.formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
-        if app.item("history-day-\(key)").isHittable { app.item("history-day-\(key)").tap() }
+        let day = app.item("history-day-\(key)")
+        // Yesterday is in the week before when today is its first day
+        if !app.frame.contains(day.frame) { app.item("history-week-strip").swipeRight() }
+        day.tap()
         picture("history")
         app.item("history-month-picker").tap()
         picture("history-month")
@@ -71,12 +75,14 @@ final class Tour: XCTestCase {
         app.item("add-entry-button").tap()
         picture("add-menu")
         app.item("add-menu-fluid").tap()
+        _ = app.item("form-cancel").waitForExistence(timeout: 10)
         picture("add-drink")
         app.item("form-cancel").tap()
         for type in ["urination", "leak"] {
             app.item("add-entry-button").tap()
-            _ = app.item("add-menu-\(type)").waitForExistence(timeout: 5)
+            _ = app.item("add-menu-\(type)").waitForExistence(timeout: 10)
             app.item("add-menu-\(type)").tap()
+            _ = app.item("form-cancel").waitForExistence(timeout: 10)
             picture("add-\(type)-1")
             app.swipeUp()
             picture("add-\(type)-2")
