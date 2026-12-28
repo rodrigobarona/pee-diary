@@ -106,7 +106,7 @@ struct DiaryStoreTests {
         #expect(!store.add(drink, at: noon))
         store.updateSettings { $0.language = .pt }
         store.clearAll()
-        #expect(throws: (any Error).self) { try store.importBackup(Data(#"{"version":1,"entries":[]}"#.utf8)) }
+        #expect(throws: (any Error).self) { try store.importBackup(Backup(reading: Data(#"{"version":1,"entries":[]}"#.utf8))) }
         #expect(storage.writes == 0 && storage.saved?.entries.count == 9)
         // Try Again
         storage.failsToLoad = false
@@ -174,14 +174,14 @@ struct DiaryStoreTests {
         store.add(drink, at: noon)
         let before = store.data
         #expect(throws: Backup.ReadError.incompatibleVersion) {
-            try store.importBackup(Data(#"{"version":2,"entries":[]}"#.utf8))
+            try store.importBackup(Backup(reading: Data(#"{"version":2,"entries":[]}"#.utf8)))
         }
         let file = try Backup.file(of: DiaryData(), now: noon, calendar: store.calendar)
         storage.failsToSave = true
-        #expect(throws: (any Error).self) { try store.importBackup(file) }
+        #expect(throws: (any Error).self) { try store.importBackup(Backup(reading: file)) }
         #expect(store.data == before && storage.saved == before)
         storage.failsToSave = false
-        #expect(try store.importBackup(file).entries.isEmpty)
+        try store.importBackup(Backup(reading: file))
         #expect(store.entries.isEmpty)
         // What Today shows must follow
         #expect(store.entriesByDay.isEmpty && store.streak.currentStreak == 0)
@@ -324,10 +324,49 @@ struct DiskStorageTests {
             let new = recoveryCopies().map(\.lastPathComponent).filter { !before.contains($0) }
             #expect(new.count == 1)
             made += new
-            // The names sort by time, to the millisecond
-            Thread.sleep(forTimeInterval: 0.002)
         }
         #expect(Set(recoveryCopies().map(\.lastPathComponent)) == Set(made.suffix(DiskStorage.recoveryCopies)))
+    }
+
+    /// The dates in the names are not used: the clock may have been wrong.
+    @Test func theOldestCopyIsDeletedFirstWhateverTheClockSaid() throws {
+        let recovery = folder.appending(path: "Recovery")
+        try FileManager.default.createDirectory(at: recovery, withIntermediateDirectories: true)
+        for name in ["9-entries-2031-01-01T00-00-00.000Z", "10-entries-2031-01-02T00-00-00.000Z", "8-entries-2031-01-03T00-00-00.000Z"] {
+            try Data("old".utf8).write(to: recovery.appending(path: name))
+        }
+        let storage = DiskStorage(folder: folder)
+        for _ in 0..<2 {
+            try storage.save([.replace(sample)])
+            try storage.moveToRecovery()
+        }
+        let numbers = recoveryCopies().map { $0.lastPathComponent.split(separator: "-")[0] }
+        #expect(Set(numbers) == ["10", "11", "12"])
+    }
+
+    @Test func aCopyWhoseEntriesCouldNotBeRemovedIsNotKept() throws {
+        try DiskStorage(folder: folder).save([.replace(sample)])
+        try tamper { $0.insert(EntryRow(id: "broken", position: 99, json: Data("{".utf8))) }
+        try whileTheDatabaseRefuses("DELETE") {
+            for _ in 0..<5 {
+                try #expect(DiskStorage(folder: folder).load() == SavedDiary(sample, damagedEntries: 1))
+                #expect(recoveryCopies().isEmpty)
+            }
+        }
+        #expect(try DiskStorage(folder: folder).load() == SavedDiary(sample, damagedEntries: 1))
+        #expect(recoveryCopies().count == 1)
+    }
+
+    /// The database refuses to add or delete entries, as on a full disk.
+    private func whileTheDatabaseRefuses(_ action: String, _ body: () throws -> Void) throws {
+        var other: OpaquePointer?
+        sqlite3_open(folder.appending(path: "Store/diary.store").path, &other)
+        defer { sqlite3_close(other) }
+        #expect(sqlite3_exec(
+            other, "CREATE TRIGGER full BEFORE \(action) ON ZENTRYROW BEGIN INSERT INTO missing VALUES (1); END", nil, nil, nil
+        ) == SQLITE_OK)
+        defer { sqlite3_exec(other, "DROP TRIGGER full", nil, nil, nil) }
+        try body()
     }
 
     /// Changes the saved rows behind the app's back.
@@ -393,16 +432,10 @@ struct DiskStorageTests {
     @Test func aFailedSaveChangesNothing() throws {
         let storage = DiskStorage(folder: folder)
         try storage.save([.replace(sample)])
-        // The database refuses new entries, as it would on a full disk
-        var other: OpaquePointer?
-        sqlite3_open(folder.appending(path: "Store/diary.store").path, &other)
-        #expect(sqlite3_exec(
-            other, "CREATE TRIGGER full BEFORE INSERT ON ZENTRYROW BEGIN INSERT INTO missing VALUES (1); END", nil, nil, nil
-        ) == SQLITE_OK)
         let imported = DiaryEntry(id: "imported", timestamp: Timestamp(noon), createdAt: nil, details: drink)
-        #expect(throws: (any Error).self) { try storage.save([.replace(DiaryData(entries: [imported]))]) }
-        sqlite3_exec(other, "DROP TRIGGER full", nil, nil, nil)
-        sqlite3_close(other)
+        try whileTheDatabaseRefuses("INSERT") {
+            #expect(throws: (any Error).self) { try storage.save([.replace(DiaryData(entries: [imported]))]) }
+        }
         // The next entry comes last, and nothing of the import is saved with it
         let added = DiaryEntry(id: "added", timestamp: Timestamp(noon), createdAt: nil, details: drink)
         try storage.save([.save(added)])

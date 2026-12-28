@@ -308,7 +308,12 @@
     "saveFailedDescription": "Your latest changes may not be kept after the app closes. Free up some space on your phone, then make the change again.",
     "startNew": "Start a New Diary",
     "startNewConfirm": "The diary that can't be read stays on this phone as a recovery copy; it is not deleted. Start a new, empty diary?",
-    "startNewFailed": "Couldn't keep a copy of the diary, so nothing was changed. Try again later."
+    "startNewFailed": "Couldn't keep a copy of the diary, so nothing was changed. Try again later.",
+    "damagedEntriesTitle": "Some entries couldn't be read",
+    "damagedEntries": {
+      "one": "{{count}} damaged entry couldn't be read, so it isn't shown. It hasn't been deleted from this phone.",
+      "other": "{{count}} damaged entries couldn't be read, so they aren't shown. They haven't been deleted from this phone."
+    }
   },
   "onboarding": {
     "welcome": {

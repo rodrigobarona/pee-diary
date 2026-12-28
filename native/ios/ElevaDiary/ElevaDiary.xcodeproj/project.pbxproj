@@ -1,0 +1,502 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E1D1A0000000000000000002 /* ElevaCore in Frameworks */ = {isa = PBXBuildFile; productRef = E1D1A0000000000000000003 /* ElevaCore */; };
+		E1D1A0000000000000000004 /* ElevaCore in Frameworks */ = {isa = PBXBuildFile; productRef = E1D1A0000000000000000005 /* ElevaCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E1D1A0000000000000000006 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E1D1A0000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1D1A0000000000000000007;
+			remoteInfo = ElevaDiary;
+		};
+		E1D1A0000000000000000008 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E1D1A0000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1D1A0000000000000000007;
+			remoteInfo = ElevaDiary;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		E1D1A0000000000000000009 /* ElevaDiary.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ElevaDiary.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1D1A000000000000000000A /* ElevaDiaryTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ElevaDiaryTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1D1A000000000000000000B /* ElevaDiaryUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ElevaDiaryUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1D1A000000000000000000C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		E1D1A000000000000000000D /* ElevaDiary */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ElevaDiary;
+			sourceTree = "<group>";
+		};
+		E1D1A000000000000000000E /* ElevaDiaryTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ElevaDiaryTests;
+			sourceTree = "<group>";
+		};
+		E1D1A000000000000000000F /* ElevaDiaryUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ElevaDiaryUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E1D1A0000000000000000010 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1D1A0000000000000000002 /* ElevaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1D1A0000000000000000011 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1D1A0000000000000000004 /* ElevaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1D1A0000000000000000012 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E1D1A0000000000000000013 = {
+			isa = PBXGroup;
+			children = (
+				E1D1A000000000000000000D /* ElevaDiary */,
+				E1D1A000000000000000000E /* ElevaDiaryTests */,
+				E1D1A000000000000000000F /* ElevaDiaryUITests */,
+				E1D1A0000000000000000014 /* Config */,
+				E1D1A0000000000000000015 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E1D1A0000000000000000014 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				E1D1A000000000000000000C /* Info.plist */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		E1D1A0000000000000000015 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E1D1A0000000000000000009 /* ElevaDiary.app */,
+				E1D1A000000000000000000A /* ElevaDiaryTests.xctest */,
+				E1D1A000000000000000000B /* ElevaDiaryUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E1D1A0000000000000000007 /* ElevaDiary */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1D1A0000000000000000016 /* Build configuration list for PBXNativeTarget "ElevaDiary" */;
+			buildPhases = (
+				E1D1A0000000000000000017 /* Sources */,
+				E1D1A0000000000000000010 /* Frameworks */,
+				E1D1A0000000000000000018 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E1D1A000000000000000000D /* ElevaDiary */,
+			);
+			name = ElevaDiary;
+			packageProductDependencies = (
+				E1D1A0000000000000000003 /* ElevaCore */,
+			);
+			productName = ElevaDiary;
+			productReference = E1D1A0000000000000000009 /* ElevaDiary.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E1D1A000000000000000001A /* ElevaDiaryTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1D1A000000000000000001B /* Build configuration list for PBXNativeTarget "ElevaDiaryTests" */;
+			buildPhases = (
+				E1D1A000000000000000001C /* Sources */,
+				E1D1A0000000000000000011 /* Frameworks */,
+				E1D1A000000000000000001D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E1D1A0000000000000000019 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E1D1A000000000000000000E /* ElevaDiaryTests */,
+			);
+			name = ElevaDiaryTests;
+			packageProductDependencies = (
+				E1D1A0000000000000000005 /* ElevaCore */,
+			);
+			productName = ElevaDiaryTests;
+			productReference = E1D1A000000000000000000A /* ElevaDiaryTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E1D1A000000000000000001F /* ElevaDiaryUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1D1A0000000000000000020 /* Build configuration list for PBXNativeTarget "ElevaDiaryUITests" */;
+			buildPhases = (
+				E1D1A0000000000000000021 /* Sources */,
+				E1D1A0000000000000000012 /* Frameworks */,
+				E1D1A0000000000000000022 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E1D1A000000000000000001E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E1D1A000000000000000000F /* ElevaDiaryUITests */,
+			);
+			name = ElevaDiaryUITests;
+			packageProductDependencies = (
+			);
+			productName = ElevaDiaryUITests;
+			productReference = E1D1A000000000000000000B /* ElevaDiaryUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E1D1A0000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					E1D1A0000000000000000007 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					E1D1A000000000000000001A = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = E1D1A0000000000000000007;
+					};
+					E1D1A000000000000000001F = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = E1D1A0000000000000000007;
+					};
+				};
+			};
+			buildConfigurationList = E1D1A0000000000000000023 /* Build configuration list for PBXProject "ElevaDiary" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				es,
+				"pt-PT",
+			);
+			mainGroup = E1D1A0000000000000000013;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E1D1A0000000000000000024 /* XCLocalSwiftPackageReference "../ElevaCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E1D1A0000000000000000015 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E1D1A0000000000000000007 /* ElevaDiary */,
+				E1D1A000000000000000001A /* ElevaDiaryTests */,
+				E1D1A000000000000000001F /* ElevaDiaryUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E1D1A0000000000000000018 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1D1A000000000000000001D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1D1A0000000000000000022 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E1D1A0000000000000000017 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1D1A000000000000000001C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1D1A0000000000000000021 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E1D1A0000000000000000019 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1D1A0000000000000000007 /* ElevaDiary */;
+			targetProxy = E1D1A0000000000000000006 /* PBXContainerItemProxy */;
+		};
+		E1D1A000000000000000001E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1D1A0000000000000000007 /* ElevaDiary */;
+			targetProxy = E1D1A0000000000000000008 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		E1D1A0000000000000000025 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E1D1A0000000000000000026 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E1D1A0000000000000000027 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Eleva Diary";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = care.eleva.peediary;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		E1D1A0000000000000000028 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Eleva Diary";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = care.eleva.peediary;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		E1D1A0000000000000000029 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = care.eleva.peediary.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ElevaDiary.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ElevaDiary";
+			};
+			name = Debug;
+		};
+		E1D1A000000000000000002A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = care.eleva.peediary.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ElevaDiary.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ElevaDiary";
+			};
+			name = Release;
+		};
+		E1D1A000000000000000002B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = care.eleva.peediary.uitests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = ElevaDiary;
+			};
+			name = Debug;
+		};
+		E1D1A000000000000000002C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = care.eleva.peediary.uitests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = ElevaDiary;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E1D1A0000000000000000023 /* Build configuration list for PBXProject "ElevaDiary" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1D1A0000000000000000025 /* Debug */,
+				E1D1A0000000000000000026 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1D1A0000000000000000016 /* Build configuration list for PBXNativeTarget "ElevaDiary" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1D1A0000000000000000027 /* Debug */,
+				E1D1A0000000000000000028 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1D1A000000000000000001B /* Build configuration list for PBXNativeTarget "ElevaDiaryTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1D1A0000000000000000029 /* Debug */,
+				E1D1A000000000000000002A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1D1A0000000000000000020 /* Build configuration list for PBXNativeTarget "ElevaDiaryUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1D1A000000000000000002B /* Debug */,
+				E1D1A000000000000000002C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		E1D1A0000000000000000024 /* XCLocalSwiftPackageReference "../ElevaCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../ElevaCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E1D1A0000000000000000003 /* ElevaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ElevaCore;
+		};
+		E1D1A0000000000000000005 /* ElevaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ElevaCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = E1D1A0000000000000000001 /* Project object */;
+}

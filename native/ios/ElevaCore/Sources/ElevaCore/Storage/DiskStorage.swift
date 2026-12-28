@@ -62,8 +62,10 @@ public final class DiskStorage: DiaryStorage {
         guard FileManager.default.fileExists(atPath: storeFolder.path) else { return }
         try createFolders()
         // One move, so there is never a moment without either copy
-        try FileManager.default.moveItem(at: storeFolder, to: recoveryFolder.appending(path: copyName("diary")))
-        try deleteOldRecoveryCopies()
+        try FileManager.default.moveItem(at: storeFolder, to: newRecoveryCopy("diary"))
+        // The diary is safe: an old copy that cannot be deleted is no reason
+        // to say that this failed
+        try? deleteOldRecoveryCopies()
     }
 
     public func erase(keeping settings: DiarySettings) throws {
@@ -149,15 +151,20 @@ public final class DiskStorage: DiaryStorage {
     /// copy cannot be made now, the rows stay as they are.
     private func setAside(_ rows: [any StoredRow], kind: String, in context: ModelContext, change: () throws -> Void) {
         let lines = Data(rows.map(\.json).joined(separator: Data("\n".utf8)))
+        let copy = newRecoveryCopy(kind)
         do {
-            try lines.write(to: recoveryFolder.appending(path: copyName(kind)), options: .atomic)
+            try lines.write(to: copy, options: .atomic)
             try change()
             try context.save()
-            try deleteOldRecoveryCopies()
         } catch {
             context.rollback()
             hasDamagedRows = true
+            // The rows are still there and are copied again at the next try;
+            // without this the copies would push out older ones
+            try? FileManager.default.removeItem(at: copy)
+            return
         }
+        try? deleteOldRecoveryCopies()
     }
 
     // MARK: Files
@@ -191,15 +198,25 @@ public final class DiskStorage: DiaryStorage {
         try folder.setResourceValues(values)
     }
 
-    private func copyName(_ kind: String) -> String {
-        // Sorts by age; the id keeps two copies of the same moment apart
-        "\(Timestamp(.now).text.replacingOccurrences(of: ":", with: "-"))-\(kind)-\(UUID().uuidString.prefix(8))"
+    /// A name with the number after the last one: the phone's clock may have
+    /// been wrong, so the date in the name is only for people.
+    private func newRecoveryCopy(_ kind: String) -> URL {
+        let last = (try? recoveryCopies())?.last.map(Self.number) ?? 0
+        let date = Timestamp(.now).text.replacingOccurrences(of: ":", with: "-")
+        return recoveryFolder.appending(path: "\(last + 1)-\(kind)-\(date)")
+    }
+
+    /// Oldest first.
+    private func recoveryCopies() throws -> [URL] {
+        try FileManager.default.contentsOfDirectory(at: recoveryFolder, includingPropertiesForKeys: nil)
+            .sorted { Self.number($0) < Self.number($1) }
+    }
+    private static func number(_ copy: URL) -> Int {
+        Int(copy.lastPathComponent.prefix { $0 != "-" }) ?? 0
     }
 
     private func deleteOldRecoveryCopies() throws {
-        let copies = try FileManager.default.contentsOfDirectory(at: recoveryFolder, includingPropertiesForKeys: nil)
-            .sorted { $0.lastPathComponent < $1.lastPathComponent }
-        for copy in copies.dropLast(Self.recoveryCopies) { try FileManager.default.removeItem(at: copy) }
+        for copy in try recoveryCopies().dropLast(Self.recoveryCopies) { try FileManager.default.removeItem(at: copy) }
     }
 }
 
