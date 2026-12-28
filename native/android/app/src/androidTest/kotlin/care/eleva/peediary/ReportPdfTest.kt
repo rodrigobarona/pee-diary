@@ -30,10 +30,11 @@ class ReportPdfTest {
 
     /**
      * Writes the samples where they can be fetched to look at:
-     * adb pull /sdcard/Android/data/care.eleva.peediary.debug/files/reports
+     * app/build/outputs/connected_android_test_additional_output
      */
     @Test fun samplesAreA4Pages() {
-        val folder = File(InstrumentationRegistry.getInstrumentation().targetContext.getExternalFilesDir(null), "reports").apply { mkdirs() }
+        // Gradle brings the files of this folder to the computer
+        val folder = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")?.let(::File) ?: newFolder().apply { mkdirs() }
         contract.reports.values.forEachIndexed { index, report ->
             val file = File(folder, "$index-${report.texts.language.code}.pdf")
             file.outputStream().use { ReportPdf.write(report, it) }
