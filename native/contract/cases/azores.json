@@ -703,6 +703,3512 @@
       ]
     }
   ],
+  "insights": {
+    "entries": [
+      {
+        "id": "00000000-0000-4000-8000-000000001000",
+        "timestamp": "2026-10-15T00:30:00.000Z",
+        "createdAt": "2026-10-15T00:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001001",
+        "timestamp": "2026-10-15T00:00:00.000Z",
+        "createdAt": "2026-10-15T00:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001002",
+        "timestamp": "2026-10-15T04:59:00.000Z",
+        "createdAt": "2026-10-15T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001003",
+        "timestamp": "2026-10-15T09:00:00.000Z",
+        "createdAt": "2026-10-15T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 900
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001004",
+        "timestamp": "2026-10-15T15:00:00.000Z",
+        "createdAt": "2026-10-15T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 330.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001005",
+        "timestamp": "2026-10-15T20:00:00.000Z",
+        "createdAt": "2026-10-15T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001010",
+        "timestamp": "2026-10-16T01:30:00.000Z",
+        "createdAt": "2026-10-16T01:30:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001011",
+        "timestamp": "2026-10-16T07:00:00.000Z",
+        "createdAt": "2026-10-16T07:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001013",
+        "timestamp": "2026-10-16T09:00:00.000Z",
+        "createdAt": "2026-10-16T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 910
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001014",
+        "timestamp": "2026-10-16T15:00:00.000Z",
+        "createdAt": "2026-10-16T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001020",
+        "timestamp": "2026-10-17T02:30:00.000Z",
+        "createdAt": "2026-10-17T02:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001021",
+        "timestamp": "2026-10-17T14:00:00.000Z",
+        "createdAt": "2026-10-17T14:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001022",
+        "timestamp": "2026-10-17T04:59:00.000Z",
+        "createdAt": "2026-10-17T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001023",
+        "timestamp": "2026-10-17T09:00:00.000Z",
+        "createdAt": "2026-10-17T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 920
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001024",
+        "timestamp": "2026-10-17T15:00:00.000Z",
+        "createdAt": "2026-10-17T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001030",
+        "timestamp": "2026-10-18T03:30:00.000Z",
+        "createdAt": "2026-10-18T03:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001031",
+        "timestamp": "2026-10-18T21:00:00.000Z",
+        "createdAt": "2026-10-18T21:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001033",
+        "timestamp": "2026-10-18T09:00:00.000Z",
+        "createdAt": "2026-10-18T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 930
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001034",
+        "timestamp": "2026-10-18T15:00:00.000Z",
+        "createdAt": "2026-10-18T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001050",
+        "timestamp": "2026-10-20T05:30:00.000Z",
+        "createdAt": "2026-10-20T05:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001051",
+        "timestamp": "2026-10-20T11:00:00.000Z",
+        "createdAt": "2026-10-20T11:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001053",
+        "timestamp": "2026-10-20T09:00:00.000Z",
+        "createdAt": "2026-10-20T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 950
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001054",
+        "timestamp": "2026-10-20T15:00:00.000Z",
+        "createdAt": "2026-10-20T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 330.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001060",
+        "timestamp": "2026-10-21T06:30:00.000Z",
+        "createdAt": "2026-10-21T06:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001061",
+        "timestamp": "2026-10-21T18:00:00.000Z",
+        "createdAt": "2026-10-21T18:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001062",
+        "timestamp": "2026-10-21T04:59:00.000Z",
+        "createdAt": "2026-10-21T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001063",
+        "timestamp": "2026-10-21T09:00:00.000Z",
+        "createdAt": "2026-10-21T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 960
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001064",
+        "timestamp": "2026-10-21T15:00:00.000Z",
+        "createdAt": "2026-10-21T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001065",
+        "timestamp": "2026-10-21T20:00:00.000Z",
+        "createdAt": "2026-10-21T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001070",
+        "timestamp": "2026-10-22T10:00:00.000Z",
+        "createdAt": "2026-10-22T10:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001080",
+        "timestamp": "2026-10-23T08:30:00.000Z",
+        "createdAt": "2026-10-23T08:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001081",
+        "timestamp": "2026-10-23T08:00:00.000Z",
+        "createdAt": "2026-10-23T08:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001082",
+        "timestamp": "2026-10-23T04:59:00.000Z",
+        "createdAt": "2026-10-23T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001083",
+        "timestamp": "2026-10-23T09:00:00.000Z",
+        "createdAt": "2026-10-23T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 980
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001084",
+        "timestamp": "2026-10-23T15:00:00.000Z",
+        "createdAt": "2026-10-23T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001090",
+        "timestamp": "2026-10-24T09:30:00.000Z",
+        "createdAt": "2026-10-24T09:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001091",
+        "timestamp": "2026-10-24T15:00:00.000Z",
+        "createdAt": "2026-10-24T15:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001093",
+        "timestamp": "2026-10-24T09:00:00.000Z",
+        "createdAt": "2026-10-24T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 990
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001094",
+        "timestamp": "2026-10-24T15:00:00.000Z",
+        "createdAt": "2026-10-24T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001100",
+        "timestamp": "2026-10-25T10:30:00.000Z",
+        "createdAt": "2026-10-25T10:30:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001101",
+        "timestamp": "2026-10-25T22:00:00.000Z",
+        "createdAt": "2026-10-25T22:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001102",
+        "timestamp": "2026-10-25T04:59:00.000Z",
+        "createdAt": "2026-10-25T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001103",
+        "timestamp": "2026-10-25T09:00:00.000Z",
+        "createdAt": "2026-10-25T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1000
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001104",
+        "timestamp": "2026-10-25T15:00:00.000Z",
+        "createdAt": "2026-10-25T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 330.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001110",
+        "timestamp": "2026-10-26T11:30:00.000Z",
+        "createdAt": "2026-10-26T11:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001111",
+        "timestamp": "2026-10-26T05:00:00.000Z",
+        "createdAt": "2026-10-26T05:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001113",
+        "timestamp": "2026-10-26T09:00:00.000Z",
+        "createdAt": "2026-10-26T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1010
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001114",
+        "timestamp": "2026-10-26T15:00:00.000Z",
+        "createdAt": "2026-10-26T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001120",
+        "timestamp": "2026-10-27T12:30:00.000Z",
+        "createdAt": "2026-10-27T12:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001121",
+        "timestamp": "2026-10-27T12:00:00.000Z",
+        "createdAt": "2026-10-27T12:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001122",
+        "timestamp": "2026-10-27T04:59:00.000Z",
+        "createdAt": "2026-10-27T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001123",
+        "timestamp": "2026-10-27T09:00:00.000Z",
+        "createdAt": "2026-10-27T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1020
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001124",
+        "timestamp": "2026-10-27T15:00:00.000Z",
+        "createdAt": "2026-10-27T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001125",
+        "timestamp": "2026-10-27T20:00:00.000Z",
+        "createdAt": "2026-10-27T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001140",
+        "timestamp": "2026-10-29T14:30:00.000Z",
+        "createdAt": "2026-10-29T14:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001141",
+        "timestamp": "2026-10-29T02:00:00.000Z",
+        "createdAt": "2026-10-29T02:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001142",
+        "timestamp": "2026-10-29T04:59:00.000Z",
+        "createdAt": "2026-10-29T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001143",
+        "timestamp": "2026-10-29T09:00:00.000Z",
+        "createdAt": "2026-10-29T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1040
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001144",
+        "timestamp": "2026-10-29T15:00:00.000Z",
+        "createdAt": "2026-10-29T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001150",
+        "timestamp": "2026-10-30T15:30:00.000Z",
+        "createdAt": "2026-10-30T15:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001151",
+        "timestamp": "2026-10-30T09:00:00.000Z",
+        "createdAt": "2026-10-30T09:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001153",
+        "timestamp": "2026-10-30T09:00:00.000Z",
+        "createdAt": "2026-10-30T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1050
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001154",
+        "timestamp": "2026-10-30T15:00:00.000Z",
+        "createdAt": "2026-10-30T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 330.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001160",
+        "timestamp": "2026-10-31T10:00:00.000Z",
+        "createdAt": "2026-10-31T10:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001170",
+        "timestamp": "2026-11-01T17:30:00.000Z",
+        "createdAt": "2026-11-01T17:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001171",
+        "timestamp": "2026-11-01T23:00:00.000Z",
+        "createdAt": "2026-11-01T23:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001173",
+        "timestamp": "2026-11-01T09:00:00.000Z",
+        "createdAt": "2026-11-01T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1070
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001174",
+        "timestamp": "2026-11-01T15:00:00.000Z",
+        "createdAt": "2026-11-01T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001180",
+        "timestamp": "2026-11-02T18:30:00.000Z",
+        "createdAt": "2026-11-02T18:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001181",
+        "timestamp": "2026-11-02T06:00:00.000Z",
+        "createdAt": "2026-11-02T06:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001182",
+        "timestamp": "2026-11-02T04:59:00.000Z",
+        "createdAt": "2026-11-02T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001183",
+        "timestamp": "2026-11-02T09:00:00.000Z",
+        "createdAt": "2026-11-02T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1080
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001184",
+        "timestamp": "2026-11-02T15:00:00.000Z",
+        "createdAt": "2026-11-02T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001185",
+        "timestamp": "2026-11-02T20:00:00.000Z",
+        "createdAt": "2026-11-02T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001190",
+        "timestamp": "2026-11-03T19:30:00.000Z",
+        "createdAt": "2026-11-03T19:30:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001191",
+        "timestamp": "2026-11-03T13:00:00.000Z",
+        "createdAt": "2026-11-03T13:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001193",
+        "timestamp": "2026-11-03T09:00:00.000Z",
+        "createdAt": "2026-11-03T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1090
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001194",
+        "timestamp": "2026-11-03T15:00:00.000Z",
+        "createdAt": "2026-11-03T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001200",
+        "timestamp": "2026-11-04T20:30:00.000Z",
+        "createdAt": "2026-11-04T20:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001201",
+        "timestamp": "2026-11-04T20:00:00.000Z",
+        "createdAt": "2026-11-04T20:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001202",
+        "timestamp": "2026-11-04T04:59:00.000Z",
+        "createdAt": "2026-11-04T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001203",
+        "timestamp": "2026-11-04T09:00:00.000Z",
+        "createdAt": "2026-11-04T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1100
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001204",
+        "timestamp": "2026-11-04T15:00:00.000Z",
+        "createdAt": "2026-11-04T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 330.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001210",
+        "timestamp": "2026-11-05T21:30:00.000Z",
+        "createdAt": "2026-11-05T21:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001211",
+        "timestamp": "2026-11-05T03:00:00.000Z",
+        "createdAt": "2026-11-05T03:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001213",
+        "timestamp": "2026-11-05T09:00:00.000Z",
+        "createdAt": "2026-11-05T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1110
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001214",
+        "timestamp": "2026-11-05T15:00:00.000Z",
+        "createdAt": "2026-11-05T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001230",
+        "timestamp": "2026-11-07T23:30:00.000Z",
+        "createdAt": "2026-11-07T23:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001231",
+        "timestamp": "2026-11-07T17:00:00.000Z",
+        "createdAt": "2026-11-07T17:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001233",
+        "timestamp": "2026-11-07T09:00:00.000Z",
+        "createdAt": "2026-11-07T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1130
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001234",
+        "timestamp": "2026-11-07T15:00:00.000Z",
+        "createdAt": "2026-11-07T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001240",
+        "timestamp": "2026-11-08T00:30:00.000Z",
+        "createdAt": "2026-11-08T00:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001241",
+        "timestamp": "2026-11-08T00:00:00.000Z",
+        "createdAt": "2026-11-08T00:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001242",
+        "timestamp": "2026-11-08T04:59:00.000Z",
+        "createdAt": "2026-11-08T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001243",
+        "timestamp": "2026-11-08T09:00:00.000Z",
+        "createdAt": "2026-11-08T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1140
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001244",
+        "timestamp": "2026-11-08T15:00:00.000Z",
+        "createdAt": "2026-11-08T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001245",
+        "timestamp": "2026-11-08T20:00:00.000Z",
+        "createdAt": "2026-11-08T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001250",
+        "timestamp": "2026-11-09T10:00:00.000Z",
+        "createdAt": "2026-11-09T10:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001260",
+        "timestamp": "2026-11-10T02:30:00.000Z",
+        "createdAt": "2026-11-10T02:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001261",
+        "timestamp": "2026-11-10T14:00:00.000Z",
+        "createdAt": "2026-11-10T14:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001262",
+        "timestamp": "2026-11-10T04:59:00.000Z",
+        "createdAt": "2026-11-10T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001263",
+        "timestamp": "2026-11-10T09:00:00.000Z",
+        "createdAt": "2026-11-10T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1160
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001264",
+        "timestamp": "2026-11-10T15:00:00.000Z",
+        "createdAt": "2026-11-10T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001270",
+        "timestamp": "2026-11-11T03:30:00.000Z",
+        "createdAt": "2026-11-11T03:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001271",
+        "timestamp": "2026-11-11T21:00:00.000Z",
+        "createdAt": "2026-11-11T21:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001273",
+        "timestamp": "2026-11-11T09:00:00.000Z",
+        "createdAt": "2026-11-11T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1170
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001274",
+        "timestamp": "2026-11-11T15:00:00.000Z",
+        "createdAt": "2026-11-11T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001280",
+        "timestamp": "2026-11-12T04:30:00.000Z",
+        "createdAt": "2026-11-12T04:30:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001281",
+        "timestamp": "2026-11-12T04:00:00.000Z",
+        "createdAt": "2026-11-12T04:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001282",
+        "timestamp": "2026-11-12T04:59:00.000Z",
+        "createdAt": "2026-11-12T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001283",
+        "timestamp": "2026-11-12T09:00:00.000Z",
+        "createdAt": "2026-11-12T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1180
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001284",
+        "timestamp": "2026-11-12T15:00:00.000Z",
+        "createdAt": "2026-11-12T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001290",
+        "timestamp": "2026-11-13T05:30:00.000Z",
+        "createdAt": "2026-11-13T05:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001291",
+        "timestamp": "2026-11-13T11:00:00.000Z",
+        "createdAt": "2026-11-13T11:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001293",
+        "timestamp": "2026-11-13T09:00:00.000Z",
+        "createdAt": "2026-11-13T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1190
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001294",
+        "timestamp": "2026-11-13T15:00:00.000Z",
+        "createdAt": "2026-11-13T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001300",
+        "timestamp": "2026-11-14T06:30:00.000Z",
+        "createdAt": "2026-11-14T06:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001301",
+        "timestamp": "2026-11-14T18:00:00.000Z",
+        "createdAt": "2026-11-14T18:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001302",
+        "timestamp": "2026-11-14T04:59:00.000Z",
+        "createdAt": "2026-11-14T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001303",
+        "timestamp": "2026-11-14T09:00:00.000Z",
+        "createdAt": "2026-11-14T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1200
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001304",
+        "timestamp": "2026-11-14T15:00:00.000Z",
+        "createdAt": "2026-11-14T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 330.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001305",
+        "timestamp": "2026-11-14T20:00:00.000Z",
+        "createdAt": "2026-11-14T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001320",
+        "timestamp": "2026-11-16T08:30:00.000Z",
+        "createdAt": "2026-11-16T08:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001321",
+        "timestamp": "2026-11-16T08:00:00.000Z",
+        "createdAt": "2026-11-16T08:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001322",
+        "timestamp": "2026-11-16T04:59:00.000Z",
+        "createdAt": "2026-11-16T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001323",
+        "timestamp": "2026-11-16T09:00:00.000Z",
+        "createdAt": "2026-11-16T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1220
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001324",
+        "timestamp": "2026-11-16T15:00:00.000Z",
+        "createdAt": "2026-11-16T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001330",
+        "timestamp": "2026-11-17T09:30:00.000Z",
+        "createdAt": "2026-11-17T09:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001331",
+        "timestamp": "2026-11-17T15:00:00.000Z",
+        "createdAt": "2026-11-17T15:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001333",
+        "timestamp": "2026-11-17T09:00:00.000Z",
+        "createdAt": "2026-11-17T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1230
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001334",
+        "timestamp": "2026-11-17T15:00:00.000Z",
+        "createdAt": "2026-11-17T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001340",
+        "timestamp": "2026-11-18T10:00:00.000Z",
+        "createdAt": "2026-11-18T10:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001350",
+        "timestamp": "2026-11-19T11:30:00.000Z",
+        "createdAt": "2026-11-19T11:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001351",
+        "timestamp": "2026-11-19T05:00:00.000Z",
+        "createdAt": "2026-11-19T05:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001353",
+        "timestamp": "2026-11-19T09:00:00.000Z",
+        "createdAt": "2026-11-19T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1250
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001354",
+        "timestamp": "2026-11-19T15:00:00.000Z",
+        "createdAt": "2026-11-19T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 330.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001360",
+        "timestamp": "2026-11-20T12:30:00.000Z",
+        "createdAt": "2026-11-20T12:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001361",
+        "timestamp": "2026-11-20T12:00:00.000Z",
+        "createdAt": "2026-11-20T12:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001362",
+        "timestamp": "2026-11-20T04:59:00.000Z",
+        "createdAt": "2026-11-20T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001363",
+        "timestamp": "2026-11-20T09:00:00.000Z",
+        "createdAt": "2026-11-20T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1260
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001364",
+        "timestamp": "2026-11-20T15:00:00.000Z",
+        "createdAt": "2026-11-20T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001365",
+        "timestamp": "2026-11-20T20:00:00.000Z",
+        "createdAt": "2026-11-20T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001370",
+        "timestamp": "2026-11-21T13:30:00.000Z",
+        "createdAt": "2026-11-21T13:30:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001371",
+        "timestamp": "2026-11-21T19:00:00.000Z",
+        "createdAt": "2026-11-21T19:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001373",
+        "timestamp": "2026-11-21T09:00:00.000Z",
+        "createdAt": "2026-11-21T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1270
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001374",
+        "timestamp": "2026-11-21T15:00:00.000Z",
+        "createdAt": "2026-11-21T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001380",
+        "timestamp": "2026-11-22T14:30:00.000Z",
+        "createdAt": "2026-11-22T14:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001381",
+        "timestamp": "2026-11-22T02:00:00.000Z",
+        "createdAt": "2026-11-22T02:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001382",
+        "timestamp": "2026-11-22T04:59:00.000Z",
+        "createdAt": "2026-11-22T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001383",
+        "timestamp": "2026-11-22T09:00:00.000Z",
+        "createdAt": "2026-11-22T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1280
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001384",
+        "timestamp": "2026-11-22T15:00:00.000Z",
+        "createdAt": "2026-11-22T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001390",
+        "timestamp": "2026-11-23T15:30:00.000Z",
+        "createdAt": "2026-11-23T15:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001391",
+        "timestamp": "2026-11-23T09:00:00.000Z",
+        "createdAt": "2026-11-23T09:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001393",
+        "timestamp": "2026-11-23T09:00:00.000Z",
+        "createdAt": "2026-11-23T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1290
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001394",
+        "timestamp": "2026-11-23T15:00:00.000Z",
+        "createdAt": "2026-11-23T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001410",
+        "timestamp": "2026-11-25T17:30:00.000Z",
+        "createdAt": "2026-11-25T17:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001411",
+        "timestamp": "2026-11-25T23:00:00.000Z",
+        "createdAt": "2026-11-25T23:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001413",
+        "timestamp": "2026-11-25T09:00:00.000Z",
+        "createdAt": "2026-11-25T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1310
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001414",
+        "timestamp": "2026-11-25T15:00:00.000Z",
+        "createdAt": "2026-11-25T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001420",
+        "timestamp": "2026-11-26T18:30:00.000Z",
+        "createdAt": "2026-11-26T18:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001421",
+        "timestamp": "2026-11-26T06:00:00.000Z",
+        "createdAt": "2026-11-26T06:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001422",
+        "timestamp": "2026-11-26T04:59:00.000Z",
+        "createdAt": "2026-11-26T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001423",
+        "timestamp": "2026-11-26T09:00:00.000Z",
+        "createdAt": "2026-11-26T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1320
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001424",
+        "timestamp": "2026-11-26T15:00:00.000Z",
+        "createdAt": "2026-11-26T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001425",
+        "timestamp": "2026-11-26T20:00:00.000Z",
+        "createdAt": "2026-11-26T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001430",
+        "timestamp": "2026-11-27T10:00:00.000Z",
+        "createdAt": "2026-11-27T10:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001440",
+        "timestamp": "2026-11-28T20:30:00.000Z",
+        "createdAt": "2026-11-28T20:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001441",
+        "timestamp": "2026-11-28T20:00:00.000Z",
+        "createdAt": "2026-11-28T20:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001442",
+        "timestamp": "2026-11-28T04:59:00.000Z",
+        "createdAt": "2026-11-28T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001443",
+        "timestamp": "2026-11-28T09:00:00.000Z",
+        "createdAt": "2026-11-28T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1340
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001444",
+        "timestamp": "2026-11-28T15:00:00.000Z",
+        "createdAt": "2026-11-28T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001450",
+        "timestamp": "2026-11-29T21:30:00.000Z",
+        "createdAt": "2026-11-29T21:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001451",
+        "timestamp": "2026-11-29T03:00:00.000Z",
+        "createdAt": "2026-11-29T03:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001453",
+        "timestamp": "2026-11-29T09:00:00.000Z",
+        "createdAt": "2026-11-29T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1350
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001454",
+        "timestamp": "2026-11-29T15:00:00.000Z",
+        "createdAt": "2026-11-29T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 330.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001460",
+        "timestamp": "2026-11-30T22:30:00.000Z",
+        "createdAt": "2026-11-30T22:30:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001461",
+        "timestamp": "2026-11-30T10:00:00.000Z",
+        "createdAt": "2026-11-30T10:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001462",
+        "timestamp": "2026-11-30T04:59:00.000Z",
+        "createdAt": "2026-11-30T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001463",
+        "timestamp": "2026-11-30T09:00:00.000Z",
+        "createdAt": "2026-11-30T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1360
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001464",
+        "timestamp": "2026-11-30T15:00:00.000Z",
+        "createdAt": "2026-11-30T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001470",
+        "timestamp": "2026-12-01T23:30:00.000Z",
+        "createdAt": "2026-12-01T23:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001471",
+        "timestamp": "2026-12-01T17:00:00.000Z",
+        "createdAt": "2026-12-01T17:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001473",
+        "timestamp": "2026-12-01T09:00:00.000Z",
+        "createdAt": "2026-12-01T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1370
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001474",
+        "timestamp": "2026-12-01T15:00:00.000Z",
+        "createdAt": "2026-12-01T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001480",
+        "timestamp": "2026-12-02T00:30:00.000Z",
+        "createdAt": "2026-12-02T00:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001481",
+        "timestamp": "2026-12-02T00:00:00.000Z",
+        "createdAt": "2026-12-02T00:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001482",
+        "timestamp": "2026-12-02T04:59:00.000Z",
+        "createdAt": "2026-12-02T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001483",
+        "timestamp": "2026-12-02T09:00:00.000Z",
+        "createdAt": "2026-12-02T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1380
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001484",
+        "timestamp": "2026-12-02T15:00:00.000Z",
+        "createdAt": "2026-12-02T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001485",
+        "timestamp": "2026-12-02T20:00:00.000Z",
+        "createdAt": "2026-12-02T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001500",
+        "timestamp": "2026-12-04T02:30:00.000Z",
+        "createdAt": "2026-12-04T02:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001501",
+        "timestamp": "2026-12-04T14:00:00.000Z",
+        "createdAt": "2026-12-04T14:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001502",
+        "timestamp": "2026-12-04T04:59:00.000Z",
+        "createdAt": "2026-12-04T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001503",
+        "timestamp": "2026-12-04T09:00:00.000Z",
+        "createdAt": "2026-12-04T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001504",
+        "timestamp": "2026-12-04T15:00:00.000Z",
+        "createdAt": "2026-12-04T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 330.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001510",
+        "timestamp": "2026-12-05T03:30:00.000Z",
+        "createdAt": "2026-12-05T03:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001511",
+        "timestamp": "2026-12-05T21:00:00.000Z",
+        "createdAt": "2026-12-05T21:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001513",
+        "timestamp": "2026-12-05T09:00:00.000Z",
+        "createdAt": "2026-12-05T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1410
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001514",
+        "timestamp": "2026-12-05T15:00:00.000Z",
+        "createdAt": "2026-12-05T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001520",
+        "timestamp": "2026-12-06T10:00:00.000Z",
+        "createdAt": "2026-12-06T10:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001530",
+        "timestamp": "2026-12-07T05:30:00.000Z",
+        "createdAt": "2026-12-07T05:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001531",
+        "timestamp": "2026-12-07T11:00:00.000Z",
+        "createdAt": "2026-12-07T11:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001533",
+        "timestamp": "2026-12-07T09:00:00.000Z",
+        "createdAt": "2026-12-07T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1430
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001534",
+        "timestamp": "2026-12-07T15:00:00.000Z",
+        "createdAt": "2026-12-07T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001540",
+        "timestamp": "2026-12-08T06:30:00.000Z",
+        "createdAt": "2026-12-08T06:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001541",
+        "timestamp": "2026-12-08T18:00:00.000Z",
+        "createdAt": "2026-12-08T18:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001542",
+        "timestamp": "2026-12-08T04:59:00.000Z",
+        "createdAt": "2026-12-08T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001543",
+        "timestamp": "2026-12-08T09:00:00.000Z",
+        "createdAt": "2026-12-08T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1440
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001544",
+        "timestamp": "2026-12-08T15:00:00.000Z",
+        "createdAt": "2026-12-08T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001545",
+        "timestamp": "2026-12-08T20:00:00.000Z",
+        "createdAt": "2026-12-08T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001550",
+        "timestamp": "2026-12-09T07:30:00.000Z",
+        "createdAt": "2026-12-09T07:30:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001551",
+        "timestamp": "2026-12-09T01:00:00.000Z",
+        "createdAt": "2026-12-09T01:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001553",
+        "timestamp": "2026-12-09T09:00:00.000Z",
+        "createdAt": "2026-12-09T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1450
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001554",
+        "timestamp": "2026-12-09T15:00:00.000Z",
+        "createdAt": "2026-12-09T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 330.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001560",
+        "timestamp": "2026-12-10T08:30:00.000Z",
+        "createdAt": "2026-12-10T08:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001561",
+        "timestamp": "2026-12-10T08:00:00.000Z",
+        "createdAt": "2026-12-10T08:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001562",
+        "timestamp": "2026-12-10T04:59:00.000Z",
+        "createdAt": "2026-12-10T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001563",
+        "timestamp": "2026-12-10T09:00:00.000Z",
+        "createdAt": "2026-12-10T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1460
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001564",
+        "timestamp": "2026-12-10T15:00:00.000Z",
+        "createdAt": "2026-12-10T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001570",
+        "timestamp": "2026-12-11T09:30:00.000Z",
+        "createdAt": "2026-12-11T09:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001571",
+        "timestamp": "2026-12-11T15:00:00.000Z",
+        "createdAt": "2026-12-11T15:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001573",
+        "timestamp": "2026-12-11T09:00:00.000Z",
+        "createdAt": "2026-12-11T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1470
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001574",
+        "timestamp": "2026-12-11T15:00:00.000Z",
+        "createdAt": "2026-12-11T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001590",
+        "timestamp": "2026-12-13T11:30:00.000Z",
+        "createdAt": "2026-12-13T11:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001591",
+        "timestamp": "2026-12-13T05:00:00.000Z",
+        "createdAt": "2026-12-13T05:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001593",
+        "timestamp": "2026-12-13T09:00:00.000Z",
+        "createdAt": "2026-12-13T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1490
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001594",
+        "timestamp": "2026-12-13T15:00:00.000Z",
+        "createdAt": "2026-12-13T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001600",
+        "timestamp": "2026-12-14T12:30:00.000Z",
+        "createdAt": "2026-12-14T12:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001601",
+        "timestamp": "2026-12-14T12:00:00.000Z",
+        "createdAt": "2026-12-14T12:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001602",
+        "timestamp": "2026-12-14T04:59:00.000Z",
+        "createdAt": "2026-12-14T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001603",
+        "timestamp": "2026-12-14T09:00:00.000Z",
+        "createdAt": "2026-12-14T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1500
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001604",
+        "timestamp": "2026-12-14T15:00:00.000Z",
+        "createdAt": "2026-12-14T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 330.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001605",
+        "timestamp": "2026-12-14T20:00:00.000Z",
+        "createdAt": "2026-12-14T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001610",
+        "timestamp": "2026-12-15T10:00:00.000Z",
+        "createdAt": "2026-12-15T10:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001620",
+        "timestamp": "2026-12-16T14:30:00.000Z",
+        "createdAt": "2026-12-16T14:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001621",
+        "timestamp": "2026-12-16T02:00:00.000Z",
+        "createdAt": "2026-12-16T02:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001622",
+        "timestamp": "2026-12-16T04:59:00.000Z",
+        "createdAt": "2026-12-16T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001623",
+        "timestamp": "2026-12-16T09:00:00.000Z",
+        "createdAt": "2026-12-16T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1520
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001624",
+        "timestamp": "2026-12-16T15:00:00.000Z",
+        "createdAt": "2026-12-16T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001630",
+        "timestamp": "2026-12-17T15:30:00.000Z",
+        "createdAt": "2026-12-17T15:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001631",
+        "timestamp": "2026-12-17T09:00:00.000Z",
+        "createdAt": "2026-12-17T09:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001633",
+        "timestamp": "2026-12-17T09:00:00.000Z",
+        "createdAt": "2026-12-17T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1530
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001634",
+        "timestamp": "2026-12-17T15:00:00.000Z",
+        "createdAt": "2026-12-17T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001640",
+        "timestamp": "2026-12-18T16:30:00.000Z",
+        "createdAt": "2026-12-18T16:30:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001641",
+        "timestamp": "2026-12-18T16:00:00.000Z",
+        "createdAt": "2026-12-18T16:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001642",
+        "timestamp": "2026-12-18T04:59:00.000Z",
+        "createdAt": "2026-12-18T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001643",
+        "timestamp": "2026-12-18T09:00:00.000Z",
+        "createdAt": "2026-12-18T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1540
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001644",
+        "timestamp": "2026-12-18T15:00:00.000Z",
+        "createdAt": "2026-12-18T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001650",
+        "timestamp": "2026-12-19T17:30:00.000Z",
+        "createdAt": "2026-12-19T17:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001651",
+        "timestamp": "2026-12-19T23:00:00.000Z",
+        "createdAt": "2026-12-19T23:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001653",
+        "timestamp": "2026-12-19T09:00:00.000Z",
+        "createdAt": "2026-12-19T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1550
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001654",
+        "timestamp": "2026-12-19T15:00:00.000Z",
+        "createdAt": "2026-12-19T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 330.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001660",
+        "timestamp": "2026-12-20T18:30:00.000Z",
+        "createdAt": "2026-12-20T18:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001661",
+        "timestamp": "2026-12-20T06:00:00.000Z",
+        "createdAt": "2026-12-20T06:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001662",
+        "timestamp": "2026-12-20T04:59:00.000Z",
+        "createdAt": "2026-12-20T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001663",
+        "timestamp": "2026-12-20T09:00:00.000Z",
+        "createdAt": "2026-12-20T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1560
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001664",
+        "timestamp": "2026-12-20T15:00:00.000Z",
+        "createdAt": "2026-12-20T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001665",
+        "timestamp": "2026-12-20T20:00:00.000Z",
+        "createdAt": "2026-12-20T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001680",
+        "timestamp": "2026-12-22T20:30:00.000Z",
+        "createdAt": "2026-12-22T20:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001681",
+        "timestamp": "2026-12-22T20:00:00.000Z",
+        "createdAt": "2026-12-22T20:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001682",
+        "timestamp": "2026-12-22T04:59:00.000Z",
+        "createdAt": "2026-12-22T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001683",
+        "timestamp": "2026-12-22T09:00:00.000Z",
+        "createdAt": "2026-12-22T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1580
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001684",
+        "timestamp": "2026-12-22T15:00:00.000Z",
+        "createdAt": "2026-12-22T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001690",
+        "timestamp": "2026-12-23T21:30:00.000Z",
+        "createdAt": "2026-12-23T21:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001691",
+        "timestamp": "2026-12-23T03:00:00.000Z",
+        "createdAt": "2026-12-23T03:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001693",
+        "timestamp": "2026-12-23T09:00:00.000Z",
+        "createdAt": "2026-12-23T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1590
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001694",
+        "timestamp": "2026-12-23T15:00:00.000Z",
+        "createdAt": "2026-12-23T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001700",
+        "timestamp": "2026-12-24T10:00:00.000Z",
+        "createdAt": "2026-12-24T10:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001710",
+        "timestamp": "2026-12-25T23:30:00.000Z",
+        "createdAt": "2026-12-25T23:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001711",
+        "timestamp": "2026-12-25T17:00:00.000Z",
+        "createdAt": "2026-12-25T17:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001713",
+        "timestamp": "2026-12-25T09:00:00.000Z",
+        "createdAt": "2026-12-25T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1610
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001714",
+        "timestamp": "2026-12-25T15:00:00.000Z",
+        "createdAt": "2026-12-25T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001720",
+        "timestamp": "2026-12-26T00:30:00.000Z",
+        "createdAt": "2026-12-26T00:30:00.000Z",
+        "type": "urination",
+        "volume": "small",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001721",
+        "timestamp": "2026-12-26T00:00:00.000Z",
+        "createdAt": "2026-12-26T00:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false,
+        "volumeMl": 180.5
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001722",
+        "timestamp": "2026-12-26T04:59:00.000Z",
+        "createdAt": "2026-12-26T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001723",
+        "timestamp": "2026-12-26T09:00:00.000Z",
+        "createdAt": "2026-12-26T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1620
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001724",
+        "timestamp": "2026-12-26T15:00:00.000Z",
+        "createdAt": "2026-12-26T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001725",
+        "timestamp": "2026-12-26T20:00:00.000Z",
+        "createdAt": "2026-12-26T20:00:00.000Z",
+        "type": "leak",
+        "severity": "drops",
+        "urgency": 3
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001730",
+        "timestamp": "2026-12-27T01:30:00.000Z",
+        "createdAt": "2026-12-27T01:30:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001731",
+        "timestamp": "2026-12-27T07:00:00.000Z",
+        "createdAt": "2026-12-27T07:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001733",
+        "timestamp": "2026-12-27T09:00:00.000Z",
+        "createdAt": "2026-12-27T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1630
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001734",
+        "timestamp": "2026-12-27T15:00:00.000Z",
+        "createdAt": "2026-12-27T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001740",
+        "timestamp": "2026-12-28T02:30:00.000Z",
+        "createdAt": "2026-12-28T02:30:00.000Z",
+        "type": "urination",
+        "volume": "large",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001741",
+        "timestamp": "2026-12-28T14:00:00.000Z",
+        "createdAt": "2026-12-28T14:00:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001742",
+        "timestamp": "2026-12-28T04:59:00.000Z",
+        "createdAt": "2026-12-28T04:59:00.000Z",
+        "type": "urination",
+        "volume": "medium",
+        "urgency": 2,
+        "hadLeak": false,
+        "hadPain": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001743",
+        "timestamp": "2026-12-28T09:00:00.000Z",
+        "createdAt": "2026-12-28T09:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 1640
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000001744",
+        "timestamp": "2026-12-28T15:00:00.000Z",
+        "createdAt": "2026-12-28T15:00:00.000Z",
+        "type": "fluid",
+        "drinkType": "water",
+        "amount": 400
+      }
+    ],
+    "goals": {
+      "fluidTarget": 2000
+    },
+    "goalHistory": [
+      {
+        "changedAt": "2026-12-10T12:00:00.000Z",
+        "goals": {
+          "fluidTarget": 1800
+        },
+        "changes": {
+          "fluidTarget": {
+            "from": null,
+            "to": 1800
+          }
+        }
+      },
+      {
+        "changedAt": "2026-12-26T12:00:00.000Z",
+        "goals": {
+          "fluidTarget": 2000
+        },
+        "changes": {
+          "fluidTarget": {
+            "from": 1800,
+            "to": 2000
+          }
+        }
+      }
+    ],
+    "cases": [
+      {
+        "name": "a full diary",
+        "today": "2026-12-28",
+        "from": "2026-10-15",
+        "week": {
+          "days": [
+            {
+              "day": "2026-12-22",
+              "voids": 3,
+              "fluids": 1980,
+              "leaks": 0,
+              "output": 830.5,
+              "nightVoids": 1
+            },
+            {
+              "day": "2026-12-23",
+              "voids": 2,
+              "fluids": 1990,
+              "leaks": 0,
+              "output": 350,
+              "nightVoids": 1
+            },
+            {
+              "day": "2026-12-24",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 1,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2026-12-25",
+              "voids": 4,
+              "fluids": 2010,
+              "leaks": 0,
+              "output": 930.5,
+              "nightVoids": 3
+            },
+            {
+              "day": "2026-12-26",
+              "voids": 1,
+              "fluids": 2020,
+              "leaks": 1,
+              "output": 250,
+              "nightVoids": 1
+            },
+            {
+              "day": "2026-12-27",
+              "voids": 2,
+              "fluids": 2030,
+              "leaks": 0,
+              "output": 500,
+              "nightVoids": 1
+            },
+            {
+              "day": "2026-12-28",
+              "voids": 3,
+              "fluids": 2040,
+              "leaks": 0,
+              "output": 900,
+              "nightVoids": 2
+            }
+          ],
+          "stats": {
+            "avgVoids": 2.5,
+            "avgFluids": 2012,
+            "fluidGoalDays": 6,
+            "totalDays": 6,
+            "nightVoidsTotal": 9,
+            "avgNightVoids": 1.5,
+            "voidTrend": "down",
+            "fluidTrend": "up",
+            "voidDiff": 0.1,
+            "fluidDiff": 86
+          }
+        },
+        "month": {
+          "stats": {
+            "avgVoids": 2.5,
+            "avgFluids": 1881,
+            "fluidGoalDays": 15,
+            "totalDays": 24,
+            "nightVoidsTotal": 30,
+            "avgNightVoids": 1.3,
+            "voidTrend": "up",
+            "fluidTrend": "up",
+            "voidDiff": 0,
+            "fluidDiff": 300
+          },
+          "weeks": [
+            {
+              "weekStartsOn": 0,
+              "weeks": [
+                {
+                  "first": "2026-11-29",
+                  "last": "2026-12-05",
+                  "avgVoids": 2.5,
+                  "avgFluids": 1755.1666666666667,
+                  "totalLeaks": 1
+                },
+                {
+                  "first": "2026-12-06",
+                  "last": "2026-12-12",
+                  "avgVoids": 2.4,
+                  "avgFluids": 1836.1,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-13",
+                  "last": "2026-12-19",
+                  "avgVoids": 2.5,
+                  "avgFluids": 1898.5,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-20",
+                  "last": "2026-12-26",
+                  "avgVoids": 2.6,
+                  "avgFluids": 1992,
+                  "totalLeaks": 3
+                },
+                {
+                  "first": "2026-12-27",
+                  "last": "2027-01-02",
+                  "avgVoids": 2.5,
+                  "avgFluids": 2035,
+                  "totalLeaks": 0
+                }
+              ]
+            },
+            {
+              "weekStartsOn": 1,
+              "weeks": [
+                {
+                  "first": "2026-11-23",
+                  "last": "2026-11-29",
+                  "avgVoids": 2,
+                  "avgFluids": 1680.5,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-11-30",
+                  "last": "2026-12-06",
+                  "avgVoids": 2.6,
+                  "avgFluids": 1770.1,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-07",
+                  "last": "2026-12-13",
+                  "avgVoids": 2.3333333333333335,
+                  "avgFluids": 1845.0833333333333,
+                  "totalLeaks": 1
+                },
+                {
+                  "first": "2026-12-14",
+                  "last": "2026-12-20",
+                  "avgVoids": 2.6666666666666665,
+                  "avgFluids": 1910.1666666666667,
+                  "totalLeaks": 3
+                },
+                {
+                  "first": "2026-12-21",
+                  "last": "2026-12-27",
+                  "avgVoids": 2.4,
+                  "avgFluids": 2006,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-28",
+                  "last": "2027-01-03",
+                  "avgVoids": 3,
+                  "avgFluids": 2040,
+                  "totalLeaks": 0
+                }
+              ]
+            },
+            {
+              "weekStartsOn": 6,
+              "weeks": [
+                {
+                  "first": "2026-11-28",
+                  "last": "2026-12-04",
+                  "avgVoids": 2.6,
+                  "avgFluids": 1744.2,
+                  "totalLeaks": 1
+                },
+                {
+                  "first": "2026-12-05",
+                  "last": "2026-12-11",
+                  "avgVoids": 2.3333333333333335,
+                  "avgFluids": 1831.75,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-12",
+                  "last": "2026-12-18",
+                  "avgVoids": 2.6,
+                  "avgFluids": 1902.1,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-19",
+                  "last": "2026-12-25",
+                  "avgVoids": 2.8,
+                  "avgFluids": 1964.1,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-26",
+                  "last": "2027-01-01",
+                  "avgVoids": 2,
+                  "avgFluids": 2030,
+                  "totalLeaks": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "nothing to compare with",
+        "today": "2026-12-28",
+        "from": "2026-12-23",
+        "week": {
+          "days": [
+            {
+              "day": "2026-12-22",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2026-12-23",
+              "voids": 2,
+              "fluids": 1990,
+              "leaks": 0,
+              "output": 350,
+              "nightVoids": 1
+            },
+            {
+              "day": "2026-12-24",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 1,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2026-12-25",
+              "voids": 4,
+              "fluids": 2010,
+              "leaks": 0,
+              "output": 930.5,
+              "nightVoids": 3
+            },
+            {
+              "day": "2026-12-26",
+              "voids": 1,
+              "fluids": 2020,
+              "leaks": 1,
+              "output": 250,
+              "nightVoids": 1
+            },
+            {
+              "day": "2026-12-27",
+              "voids": 2,
+              "fluids": 2030,
+              "leaks": 0,
+              "output": 500,
+              "nightVoids": 1
+            },
+            {
+              "day": "2026-12-28",
+              "voids": 3,
+              "fluids": 2040,
+              "leaks": 0,
+              "output": 900,
+              "nightVoids": 2
+            }
+          ],
+          "stats": {
+            "avgVoids": 2.4,
+            "avgFluids": 2018,
+            "fluidGoalDays": 5,
+            "totalDays": 5,
+            "nightVoidsTotal": 8,
+            "avgNightVoids": 1.6
+          }
+        },
+        "month": {
+          "stats": {
+            "avgVoids": 2.4,
+            "avgFluids": 2018,
+            "fluidGoalDays": 5,
+            "totalDays": 5,
+            "nightVoidsTotal": 8,
+            "avgNightVoids": 1.6
+          },
+          "weeks": [
+            {
+              "weekStartsOn": 0,
+              "weeks": [
+                {
+                  "first": "2026-11-29",
+                  "last": "2026-12-05",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-06",
+                  "last": "2026-12-12",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-13",
+                  "last": "2026-12-19",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-20",
+                  "last": "2026-12-26",
+                  "avgVoids": 2.3333333333333335,
+                  "avgFluids": 2006.6666666666667,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-27",
+                  "last": "2027-01-02",
+                  "avgVoids": 2.5,
+                  "avgFluids": 2035,
+                  "totalLeaks": 0
+                }
+              ]
+            },
+            {
+              "weekStartsOn": 1,
+              "weeks": [
+                {
+                  "first": "2026-11-23",
+                  "last": "2026-11-29",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-11-30",
+                  "last": "2026-12-06",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-07",
+                  "last": "2026-12-13",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-14",
+                  "last": "2026-12-20",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-21",
+                  "last": "2026-12-27",
+                  "avgVoids": 2.25,
+                  "avgFluids": 2012.5,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-28",
+                  "last": "2027-01-03",
+                  "avgVoids": 3,
+                  "avgFluids": 2040,
+                  "totalLeaks": 0
+                }
+              ]
+            },
+            {
+              "weekStartsOn": 6,
+              "weeks": [
+                {
+                  "first": "2026-11-28",
+                  "last": "2026-12-04",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-05",
+                  "last": "2026-12-11",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-12",
+                  "last": "2026-12-18",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-19",
+                  "last": "2026-12-25",
+                  "avgVoids": 3,
+                  "avgFluids": 2000,
+                  "totalLeaks": 1
+                },
+                {
+                  "first": "2026-12-26",
+                  "last": "2027-01-01",
+                  "avgVoids": 2,
+                  "avgFluids": 2030,
+                  "totalLeaks": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "an older diary, now empty",
+        "today": "2027-01-10",
+        "from": "2026-10-15",
+        "week": {
+          "days": [
+            {
+              "day": "2027-01-04",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2027-01-05",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2027-01-06",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2027-01-07",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2027-01-08",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2027-01-09",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2027-01-10",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            }
+          ],
+          "stats": {
+            "avgVoids": 0,
+            "avgFluids": 0,
+            "fluidGoalDays": 0,
+            "totalDays": 0,
+            "nightVoidsTotal": 0,
+            "avgNightVoids": 0,
+            "voidTrend": "down",
+            "fluidTrend": "down",
+            "voidDiff": 3,
+            "fluidDiff": 2040
+          }
+        },
+        "month": {
+          "stats": {
+            "avgVoids": 2.5,
+            "avgFluids": 1955,
+            "fluidGoalDays": 13,
+            "totalDays": 13,
+            "nightVoidsTotal": 16,
+            "avgNightVoids": 1.2,
+            "voidTrend": "up",
+            "fluidTrend": "up",
+            "voidDiff": 0,
+            "fluidDiff": 242
+          },
+          "weeks": [
+            {
+              "weekStartsOn": 0,
+              "weeks": [
+                {
+                  "first": "2026-12-06",
+                  "last": "2026-12-12",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-13",
+                  "last": "2026-12-19",
+                  "avgVoids": 2.5,
+                  "avgFluids": 1898.5,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-20",
+                  "last": "2026-12-26",
+                  "avgVoids": 2.6,
+                  "avgFluids": 1992,
+                  "totalLeaks": 3
+                },
+                {
+                  "first": "2026-12-27",
+                  "last": "2027-01-02",
+                  "avgVoids": 2.5,
+                  "avgFluids": 2035,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-01-03",
+                  "last": "2027-01-09",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-01-10",
+                  "last": "2027-01-16",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                }
+              ]
+            },
+            {
+              "weekStartsOn": 1,
+              "weeks": [
+                {
+                  "first": "2026-12-07",
+                  "last": "2026-12-13",
+                  "avgVoids": 2,
+                  "avgFluids": 1890,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-14",
+                  "last": "2026-12-20",
+                  "avgVoids": 2.6666666666666665,
+                  "avgFluids": 1910.1666666666667,
+                  "totalLeaks": 3
+                },
+                {
+                  "first": "2026-12-21",
+                  "last": "2026-12-27",
+                  "avgVoids": 2.4,
+                  "avgFluids": 2006,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-28",
+                  "last": "2027-01-03",
+                  "avgVoids": 3,
+                  "avgFluids": 2040,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-01-04",
+                  "last": "2027-01-10",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                }
+              ]
+            },
+            {
+              "weekStartsOn": 6,
+              "weeks": [
+                {
+                  "first": "2026-12-12",
+                  "last": "2026-12-18",
+                  "avgVoids": 2.6,
+                  "avgFluids": 1902.1,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-19",
+                  "last": "2026-12-25",
+                  "avgVoids": 2.8,
+                  "avgFluids": 1964.1,
+                  "totalLeaks": 2
+                },
+                {
+                  "first": "2026-12-26",
+                  "last": "2027-01-01",
+                  "avgVoids": 2,
+                  "avgFluids": 2030,
+                  "totalLeaks": 1
+                },
+                {
+                  "first": "2027-01-02",
+                  "last": "2027-01-08",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2027-01-09",
+                  "last": "2027-01-15",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "no entries",
+        "today": "2026-12-28",
+        "from": "2027-01-01",
+        "week": {
+          "days": [
+            {
+              "day": "2026-12-22",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2026-12-23",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2026-12-24",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2026-12-25",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2026-12-26",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2026-12-27",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            },
+            {
+              "day": "2026-12-28",
+              "voids": 0,
+              "fluids": 0,
+              "leaks": 0,
+              "output": 0,
+              "nightVoids": 0
+            }
+          ],
+          "stats": {
+            "avgVoids": 0,
+            "avgFluids": 0,
+            "fluidGoalDays": 0,
+            "totalDays": 0,
+            "nightVoidsTotal": 0,
+            "avgNightVoids": 0
+          }
+        },
+        "month": {
+          "stats": {
+            "avgVoids": 0,
+            "avgFluids": 0,
+            "fluidGoalDays": 0,
+            "totalDays": 0,
+            "nightVoidsTotal": 0,
+            "avgNightVoids": 0
+          },
+          "weeks": [
+            {
+              "weekStartsOn": 0,
+              "weeks": [
+                {
+                  "first": "2026-11-29",
+                  "last": "2026-12-05",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-06",
+                  "last": "2026-12-12",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-13",
+                  "last": "2026-12-19",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-20",
+                  "last": "2026-12-26",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-27",
+                  "last": "2027-01-02",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                }
+              ]
+            },
+            {
+              "weekStartsOn": 1,
+              "weeks": [
+                {
+                  "first": "2026-11-23",
+                  "last": "2026-11-29",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-11-30",
+                  "last": "2026-12-06",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-07",
+                  "last": "2026-12-13",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-14",
+                  "last": "2026-12-20",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-21",
+                  "last": "2026-12-27",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-28",
+                  "last": "2027-01-03",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                }
+              ]
+            },
+            {
+              "weekStartsOn": 6,
+              "weeks": [
+                {
+                  "first": "2026-11-28",
+                  "last": "2026-12-04",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-05",
+                  "last": "2026-12-11",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-12",
+                  "last": "2026-12-18",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-19",
+                  "last": "2026-12-25",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                },
+                {
+                  "first": "2026-12-26",
+                  "last": "2027-01-01",
+                  "avgVoids": 0,
+                  "avgFluids": 0,
+                  "totalLeaks": 0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
   "csv": [
     {
       "language": "en",

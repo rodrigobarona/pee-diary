@@ -2877,6 +2877,95 @@
       "expected": 1
     }
   ],
+  "greetings": [
+    {
+      "language": "en",
+      "byHour": [
+        "evening",
+        "evening",
+        "evening",
+        "evening",
+        "evening",
+        "morning",
+        "morning",
+        "morning",
+        "morning",
+        "morning",
+        "morning",
+        "morning",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "evening",
+        "evening",
+        "evening",
+        "evening",
+        "evening",
+        "evening"
+      ]
+    },
+    {
+      "language": "es",
+      "byHour": [
+        "evening",
+        "evening",
+        "evening",
+        "evening",
+        "evening",
+        "morning",
+        "morning",
+        "morning",
+        "morning",
+        "morning",
+        "morning",
+        "morning",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "evening",
+        "evening",
+        "evening",
+        "evening"
+      ]
+    },
+    {
+      "language": "pt",
+      "byHour": [
+        "evening",
+        "evening",
+        "evening",
+        "evening",
+        "evening",
+        "morning",
+        "morning",
+        "morning",
+        "morning",
+        "morning",
+        "morning",
+        "morning",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "afternoon",
+        "evening",
+        "evening",
+        "evening",
+        "evening"
+      ]
+    }
+  ],
   "launch": {
     "currentTerms": "2026-11-11",
     "cases": [

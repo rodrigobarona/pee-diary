@@ -222,6 +222,35 @@ export const BACKUPS_TO_WRITE = [
   },
 ];
 
+/**
+ * Two and a half months of entries for the Summary: a visit at every hour of
+ * the day, days with only a leak, days with nothing, and measured amounts.
+ */
+export const INSIGHT_ENTRIES: DiaryEntry[] = Array.from({ length: 75 }, (_, i) => {
+  const at = (hour: number, minute = 0) =>
+    new Date(Date.UTC(2026, 9, 15 + i, hour, minute)).toISOString();
+  if (i % 9 === 4) return [];
+  if (i % 9 === 7) return [leak(1000 + i * 10, at(10))];
+  return [
+    urination(1000 + i * 10, at(i % 24, 30), { volume: ["small", "medium", "large"][i % 3] }),
+    urination(1001 + i * 10, at((i * 7) % 24), i % 4 === 0 ? { volumeMl: 180.5 } : {}),
+    ...(i % 2 === 0 ? [urination(1002 + i * 10, at(4, 59))] : []),
+    fluid(1003 + i * 10, at(9), { amount: 900 + i * 10 }),
+    fluid(1004 + i * 10, at(15), { amount: i % 5 === 0 ? 330.5 : 400 }),
+    ...(i % 6 === 0 ? [leak(1005 + i * 10, at(20))] : []),
+  ];
+}).flat();
+export const INSIGHT_GOALS = [
+  { changedAt: "2026-12-10T12:00:00.000Z", goals: { fluidTarget: 1800 }, changes: { fluidTarget: { from: null, to: 1800 } } },
+  { changedAt: "2026-12-26T12:00:00.000Z", goals: { fluidTarget: 2000 }, changes: { fluidTarget: { from: 1800, to: 2000 } } },
+];
+export const INSIGHTS = [
+  { name: "a full diary", today: "2026-12-28", from: "2026-10-15" },
+  { name: "nothing to compare with", today: "2026-12-28", from: "2026-12-23" },
+  { name: "an older diary, now empty", today: "2027-01-10", from: "2026-10-15" },
+  { name: "no entries", today: "2026-12-28", from: "2027-01-01" },
+];
+
 /** The device's own first weekday (1 = Sunday) and region. */
 export const WEEK_STARTS = [
   { firstWeekday: 1, regionCode: "PT" }, { firstWeekday: 2, regionCode: "PT" },

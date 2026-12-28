@@ -39,13 +39,6 @@ interface FluidBalanceChartProps {
 const CHART_HEIGHT = 120;
 const PADDING = 8;
 
-// Volumes used to estimate output when no exact amount in ml was entered
-export const VOLUME_ESTIMATES = {
-  small: 100,
-  medium: 250,
-  large: 400,
-} as const;
-
 /**
  * Fluid intake and estimated output for each of the last 7 days: neutral
  * totals only, no ratio and no judgement.

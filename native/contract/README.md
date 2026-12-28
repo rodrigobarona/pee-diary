@@ -4,8 +4,8 @@ What the diary must answer, recorded from the Expo app's own code. The Expo, Swi
 
 | File | What it covers |
 |---|---|
-| `cases/shared.json` | Which entries are valid, backup files read and written, edits and their history, reminder times, goals, first day of the week, launch rules, number and hour formats |
-| `cases/lisbon.json`, `azores.json`, `new-york.json` | Everything that depends on the local day: calendar days, streaks, export ranges, targets by day, CSV, JSON and the PDF report's content. Same inputs, three time zones |
+| `cases/shared.json` | Which entries are valid, backup files read and written, edits and their history, reminder times, goals, first day of the week, greetings, launch rules, number and hour formats |
+| `cases/lisbon.json`, `azores.json`, `new-york.json` | Everything that depends on the local day: calendar days, streaks, export ranges, targets by day, the Summary's numbers, CSV, JSON and the PDF report's content. Same inputs, three time zones |
 | `strings/*.json` | The app's texts. `en.android.json` lists the English texts that differ on Android |
 
 The files are generated. Never edit them by hand. After a deliberate change in the Expo app, run `pnpm contract:update` and review the difference. The inputs are in `__tests__/native-contract/inputs.ts`; all diaries are made up.
@@ -15,12 +15,13 @@ The files are generated. Never edit them by hand. After a deliberate change in t
 - **Time zone:** use the file's `timeZone`, not the computer's. Every `now` is given.
 - **Numbers:** `330.5` and `250` print as `330.5` and `250`, never `250.0`.
 - **JSON output:** compare the values, not the text. Key order and spacing are free.
-- **Dates and times in words:** compare after turning every kind of space (U+00A0, U+202F) into a normal one. Apple, Google and Node ship different versions of the same language data.
+- **Dates and times in words:** compare after turning every kind of space (U+00A0, U+202F) into a normal one. Apple, Google and Node ship different versions of the same language data, so the comma in "Sunday, 29 March" and the spelling of a.m. may differ too.
 - **`edits`:** `set` holds the new values; `clear` names the fields the user emptied. An edit that changes nothing is saved (`saved: true`) and adds no history record.
 - **Backups read:** `imported` is what replaces the diary. `current` is what was there before, and stays where the file says nothing. The streak is worked out again, so it is not listed.
 - **Backups written (`backupsToWrite`):** `null` is written, never left out: `goals.fluidTarget`, `streak.lastActiveDate`, and `from` and `to` in `goalHistory`. A file without them is refused on the other phone. The exception is `editHistory`, where a missing `from` or `to` means the field was empty. Swift leaves `null` out by default. An entry that a restore would refuse is left out.
 - **CSV:** rows end with CR LF and the file starts with a byte order mark. Text starting with `=`, `+`, `-`, `@`, a tab or a carriage return gets an apostrophe first, so a spreadsheet does not run it. Text with a comma, a quote, CR or LF goes in quotes. Look for these as bytes or code points: in Swift, `"\r\n"` is one character and equals neither.
 - **`strings`:** `{{name}}` is a placeholder. A key with both `one` and `other` and nothing else is a plural: `one` is for exactly 1, and 0 uses `other`. The standard rules for `pt` put 0 in `one`. Elsewhere `other` is an ordinary word, as in `fluid.other` and `leak.activities.other`.
+- **`insights`:** each case uses the entries whose `timestamp` text is not before `from`. Averages divide by the days with a bathroom visit or a drink, so a day with only a leak does not count. A missing trend means there was nothing to compare with. Halves round up, as in `Math.round`.
 - **`customRanges`:** the chosen start and end carry a time of day. Whole local days count, from the first millisecond to the last.
 - **Reports:** entries are in time order; entries at the same moment keep the order they have in the list.
 - **Report `headers`** are in reading order of the two header rows, so the ones under a group (type, ml, drops…) come last. Rows are in column order.
@@ -39,7 +40,6 @@ These rules need storage or a screen, so each native app tests them itself. The 
 | Clear All Data deletes entries, the target and its history, the streak, reminders and recovery copies, and turns "Open Add Menu on Launch" back on. It keeps the language, the finished welcome screens and the accepted terms | `lib/store/diary-store.ts` |
 | Exported files and backup files are deleted at launch, before each new one and by Clear All Data | `lib/utils/export.ts` |
 | The app's own copy of a backup file picked for import is deleted as soon as it has been read | `lib/utils/backup.ts` |
-| The Summary's averages, night visits and estimated output. These still live in screen code: move them to `lib/` and record them before building that screen | `app/(tabs)/(today)/index.tsx`, `components/diary/fluid-balance-chart.tsx` |
 
 ## The PDF report
 

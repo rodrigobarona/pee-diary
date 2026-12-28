@@ -1,9 +1,3 @@
-import {
-  endOfWeek,
-  isSameWeek,
-  isWithinInterval,
-  startOfWeek,
-} from "date-fns";
 import * as React from "react";
 import {
   type LayoutChangeEvent,
@@ -16,12 +10,12 @@ import Svg, { G, Line, Rect, Text as SvgText } from "react-native-svg";
 import { AnimatedPressable } from "@/components/ui/animated-pressable";
 import { Text } from "@/components/ui/text";
 import { a11yLabel } from "@/lib/a11y";
-import { dateFormatters } from "@/lib/i18n";
+import { dateFormatters, getWeekStartsOn } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n/context";
 import { colors } from "@/lib/theme/colors";
 import { cardStyle, spacing } from "@/lib/theme/styles";
 import { CONTROL_MAX_FONT_SCALE, typography } from "@/lib/theme/typography";
-import { weekOptions } from "@/lib/utils/date";
+import { weeklyAverages, type WeekAverages } from "@/lib/utils/insights";
 
 
 interface DayData {
@@ -29,15 +23,6 @@ interface DayData {
   voids: number;
   fluids: number;
   leaks: number;
-}
-
-interface WeekData {
-  weekStart: Date;
-  weekEnd: Date;
-  avgVoids: number;
-  avgFluids: number;
-  totalLeaks: number;
-  daysWithData: number;
 }
 
 interface MonthlyChartProps {
@@ -73,45 +58,11 @@ export function MonthlyChart({
   const labelLineHeight = Math.ceil(labelFontSize * 1.3);
   const labelHeight = labelLineHeight * 2 + spacing.sm;
 
-  // Group the days into weeks (4-5 weeks depending on the dates)
-  const weeklyData = React.useMemo((): WeekData[] => {
+  // Group the days into weeks (4-6 weeks depending on the dates)
+  const weeklyData = React.useMemo(() => {
     // Re-group when the device's first day of the week may have changed
     void formatVersion;
-    const options = weekOptions();
-    const weeks: WeekData[] = [];
-    const seenWeeks = new Set<string>();
-
-    data.forEach((d) => {
-      const weekStart = startOfWeek(d.date, options);
-      const weekKey = weekStart.toISOString();
-
-      if (!seenWeeks.has(weekKey)) {
-        seenWeeks.add(weekKey);
-        const weekEnd = endOfWeek(d.date, options);
-
-        const weekDays = data.filter((day) =>
-          isWithinInterval(day.date, { start: weekStart, end: weekEnd })
-        );
-
-        const daysWithData = weekDays.filter(
-          (day) => day.voids > 0 || day.fluids > 0
-        ).length;
-        const totalVoids = weekDays.reduce((sum, day) => sum + day.voids, 0);
-        const totalFluids = weekDays.reduce((sum, day) => sum + day.fluids, 0);
-        const totalLeaks = weekDays.reduce((sum, day) => sum + day.leaks, 0);
-
-        weeks.push({
-          weekStart,
-          weekEnd,
-          avgVoids: daysWithData > 0 ? totalVoids / daysWithData : 0,
-          avgFluids: daysWithData > 0 ? totalFluids / daysWithData : 0,
-          totalLeaks,
-          daysWithData,
-        });
-      }
-    });
-
-    return weeks.sort((a, b) => a.weekStart.getTime() - b.weekStart.getTime());
+    return weeklyAverages(data, getWeekStartsOn());
   }, [data, formatVersion]);
 
   const handleLayout = React.useCallback((event: LayoutChangeEvent) => {
@@ -136,7 +87,7 @@ export function MonthlyChart({
   const maxVoids = Math.max(...weeklyData.map((w) => w.avgVoids), 1);
   const voidScale = (CHART_HEIGHT - 8) / maxVoids;
 
-  const weekLabel = (week: WeekData) =>
+  const weekLabel = (week: WeekAverages) =>
     t("a11y.today.chartWeek", {
       start: dateFormatters.dayMonth.format(week.weekStart),
       end: dateFormatters.dayMonth.format(week.weekEnd),
@@ -177,11 +128,7 @@ export function MonthlyChart({
                 {weeklyData.map((week, index) => {
                   const groupX = PADDING + index * barGroupWidth;
                   const centerX = groupX + barGroupWidth / 2;
-                  const isCurrentWeek = isSameWeek(
-                    week.weekStart,
-                    today,
-                    weekOptions()
-                  );
+                  const isCurrentWeek = week.weekStart <= today && today <= week.weekEnd;
 
                   const voidBarX = centerX - barWidth - barGap / 2;
                   const fluidBarX = centerX + barGap / 2;
