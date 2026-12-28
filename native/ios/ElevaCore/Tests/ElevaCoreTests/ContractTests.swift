@@ -71,6 +71,12 @@ struct SharedContractTests {
         #expect(Array(CSVFile.escaped("a\"\u{0301},b").unicodeScalars) == Array("\"a\"\"\u{0301},b\"".unicodeScalars))
     }
 
+    /// The terms the Expo app asks people to accept are the same.
+    @Test func termsVersion() throws {
+        let constants = try String(contentsOf: Contract.folder.appending(path: "../../constants/legal.ts"), encoding: .utf8)
+        #expect(constants.contains("\"\(Legal.termsVersion)\""))
+    }
+
     @Test func plurals() {
         let texts = Texts(.pt)
         func shown(_ count: Int) -> String { texts("export.entryCount", count: count) }

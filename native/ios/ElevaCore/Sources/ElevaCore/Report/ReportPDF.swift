@@ -139,15 +139,16 @@ struct ReportLayout {
             var part = row
             part.isSplit = true
             while !note.lines.isEmpty {
-                var count = min(note.lines.count, max(0, Int((free - 2 * Self.padding.height) / note.lineHeight)))
-                if count == note.lines.count, rowHeight(note.height) + reserve > free { count -= Self.keptLines }
+                let fitting = Int((free - 2 * Self.padding.height) / note.lineHeight)
+                let isEnd = fitting >= note.lines.count && rowHeight(note.height) + reserve <= free
+                let count = isEnd ? note.lines.count : min(fitting, note.lines.count - Self.keptLines)
                 if count < min(Self.keptLines, note.lines.count) {
                     newPage()
                     continue
                 }
                 let (now, later) = note.split(after: count)
                 part.cells[9].cell.text = now
-                part.height = rowHeight(now.height)
+                part.height = height(of: part.cells)
                 place(part)
                 note = later
                 part = continuedRow(of: entry, background: background)

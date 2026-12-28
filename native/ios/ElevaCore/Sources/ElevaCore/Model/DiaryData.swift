@@ -22,6 +22,13 @@ public struct DiarySettings: Hashable, Sendable {
     public var termsAcceptedAt: Timestamp?
     public var reminders = ReminderSettings()
     public init() {}
+
+    /// Of a new diary: in the phone's language.
+    static var atFirstLaunch: DiarySettings {
+        var settings = DiarySettings()
+        settings.language = .preferred()
+        return settings
+    }
 }
 
 extension GoalChange {

@@ -33,3 +33,7 @@ After a change of the shared texts, copy them:
 ```sh
 cp ../contract/strings/{en,es,pt}.json ElevaCore/Sources/ElevaCore/Resources/
 ```
+
+## Known limit
+
+Clear All Data deletes the database files. Deleting a single entry deletes its row, but SQLite may keep the text in an unused part of the file until it needs the space, and SwiftData has no setting to change that. The file is private to the app, encrypted by iOS with the phone's passcode, and never in a backup.

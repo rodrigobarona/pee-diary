@@ -47,6 +47,9 @@ public final class DiaryStore {
     /// After a failed save the next one writes everything, so a change is
     /// not missing from the saved diary for good.
     @ObservationIgnored private var mustSaveAll = false
+    /// The same for a failed Clear All Data. Only saving over it would leave
+    /// the text of the old entries in the files.
+    @ObservationIgnored private var mustErase = false
 
     public init(storage: any DiaryStorage, exports: ExportFolder = ExportFolder(), environment: Environment = Environment()) {
         self.storage = storage
@@ -69,8 +72,7 @@ public final class DiaryStore {
                 state = .ready
             } else {
                 // The first launch: a new diary in the phone's language
-                data = DiaryData()
-                data.settings.language = .preferred()
+                data = DiaryData(settings: .atFirstLaunch)
                 state = .ready
                 save([.settings(data.settings)])
             }
@@ -190,9 +192,10 @@ public final class DiaryStore {
         // Each on its own: one failure must not keep the other
         do {
             try storage.erase(keeping: settings)
+            mustErase = false
             mustSaveAll = false
         } catch {
-            mustSaveAll = true
+            mustErase = true
             saveFailed = true
         }
         do { try exports.deleteAll() } catch { saveFailed = true }
@@ -204,6 +207,7 @@ public final class DiaryStore {
         let backup = try Backup(reading: file)
         guard state == .ready else { throw CocoaError(.fileReadUnknown) }
         let imported = backup.replacing(data)
+        try finishErasing()
         try storage.save([.replace(imported)])
         mustSaveAll = false
         data = imported
@@ -211,8 +215,16 @@ public final class DiaryStore {
         return backup
     }
 
+    private func finishErasing() throws {
+        guard mustErase else { return }
+        try storage.erase(keeping: data.settings)
+        mustErase = false
+        mustSaveAll = true
+    }
+
     private func save(_ changes: [DiaryChange]) {
         do {
+            try finishErasing()
             try storage.save(mustSaveAll ? [.replace(data)] : changes)
             mustSaveAll = false
         } catch {

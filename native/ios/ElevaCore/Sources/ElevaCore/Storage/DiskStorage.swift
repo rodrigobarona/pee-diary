@@ -11,6 +11,9 @@ public final class DiskStorage: DiaryStorage {
     public let folder: URL
     private var context: ModelContext?
     private var nextPosition = 0
+    /// Rows that could not be read nor copied yet. They are still in the
+    /// database, so nothing may replace them.
+    private var hasDamagedRows = false
 
     private var storeFolder: URL { folder.appending(path: "Store", directoryHint: .isDirectory) }
     private var recoveryFolder: URL { folder.appending(path: "Recovery", directoryHint: .isDirectory) }
@@ -25,19 +28,24 @@ public final class DiskStorage: DiaryStorage {
 
     public func load() throws -> SavedDiary? {
         let context = try openContext()
+        hasDamagedRows = false
         let rows = try context.fetch(FetchDescriptor<EntryRow>(sortBy: [SortDescriptor(\.position)]))
         let settings = try context.fetch(FetchDescriptor<SettingsRow>()).first
         nextPosition = (rows.last?.position ?? -1) + 1
         if settings == nil, rows.isEmpty { return nil }
         let entries = readable(rows, in: context)
         return SavedDiary(
-            DiaryData(entries: entries, settings: settings.map { readable($0, in: context) } ?? DiarySettings()),
+            DiaryData(entries: entries, settings: settings.map { readable($0, in: context) } ?? .atFirstLaunch),
             damagedEntries: rows.count - entries.count
         )
     }
 
     public func save(_ changes: [DiaryChange]) throws {
         let context = try openContext()
+        if hasDamagedRows, changes.contains(where: { if case .replace = $0 { true } else { false } }) {
+            _ = try load()
+            if hasDamagedRows { throw CocoaError(.fileWriteUnknown) }
+        }
         let position = nextPosition
         do {
             for change in changes { try apply(change, in: context) }
@@ -60,12 +68,14 @@ public final class DiskStorage: DiaryStorage {
 
     public func erase(keeping settings: DiarySettings) throws {
         // The files, not the rows: a database keeps the text of a deleted row
-        // until it needs the space
         context = nil
-        for folder in [storeFolder, recoveryFolder] where FileManager.default.fileExists(atPath: folder.path) {
+        // until it needs the space. The diary last: while it is there, a
+        // failure loses nothing, not even the settings to keep.
+        for folder in [recoveryFolder, storeFolder] where FileManager.default.fileExists(atPath: folder.path) {
             try FileManager.default.removeItem(at: folder)
         }
         nextPosition = 0
+        hasDamagedRows = false
         try save([.settings(settings)])
     }
 
@@ -118,11 +128,8 @@ public final class DiskStorage: DiaryStorage {
     /// used: they must not keep the user from the entries.
     private func readable(_ row: SettingsRow, in context: ModelContext) -> DiarySettings {
         if let json = try? JSONValue(parsing: row.json), json.objectValue != nil { return DiarySettings(json: json) }
-        var settings = DiarySettings()
-        settings.language = .preferred()
-        // If the copy cannot be made now, the row stays as it is
-        try? replace([row], kind: "settings", in: context) { row.json = try settings.json.data() }
-        return settings
+        setAside([row], kind: "settings", in: context) { row.json = try DiarySettings.atFirstLaunch.json.data() }
+        return .atFirstLaunch
     }
 
     /// The entries that can be shown. The others go to a recovery copy, never
@@ -134,23 +141,23 @@ public final class DiskStorage: DiaryStorage {
             if entry == nil { damaged.append(row) }
             return entry
         }
-        // If the copy cannot be made now, the rows stay where they are
-        if !damaged.isEmpty { try? replace(damaged, kind: "entries", in: context) { damaged.forEach(context.delete) } }
+        if !damaged.isEmpty { setAside(damaged, kind: "entries", in: context) { damaged.forEach(context.delete) } }
         return entries
     }
 
-    /// Copies damaged rows to the recovery folder, then changes them.
-    private func replace(_ rows: [any StoredRow], kind: String, in context: ModelContext, change: () throws -> Void) throws {
+    /// Copies damaged rows to the recovery folder, then changes them. If the
+    /// copy cannot be made now, the rows stay as they are.
+    private func setAside(_ rows: [any StoredRow], kind: String, in context: ModelContext, change: () throws -> Void) {
         let lines = Data(rows.map(\.json).joined(separator: Data("\n".utf8)))
-        try lines.write(to: recoveryFolder.appending(path: copyName(kind)), options: .atomic)
         do {
+            try lines.write(to: recoveryFolder.appending(path: copyName(kind)), options: .atomic)
             try change()
             try context.save()
+            try deleteOldRecoveryCopies()
         } catch {
             context.rollback()
-            throw error
+            hasDamagedRows = true
         }
-        try deleteOldRecoveryCopies()
     }
 
     // MARK: Files

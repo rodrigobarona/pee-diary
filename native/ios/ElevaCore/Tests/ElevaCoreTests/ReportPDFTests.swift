@@ -123,6 +123,14 @@ struct ReportPDFTests {
         #expect(pdf.page(at: 1)?.string?.contains("10:00 …") == true)
     }
 
+    @Test func linesOfANoteStayTogetherAtAPageBreak() {
+        for lines in 30...120 {
+            let report = Samples.day([(0..<lines).map { "linha \($0)" }.joined(separator: "\n"), "", ""])
+            let parts = ReportLayout(report: report).pages().flatMap(\.rows).filter(\.isSplit).map { $0.cells[9].cell.text.lines.count }
+            #expect(parts.allSatisfy { $0 >= 3 }, "\(lines) lines: \(parts)")
+        }
+    }
+
     /// Times and totals of an ordinary day stay on one line.
     @Test(arguments: AppLanguage.allCases, [true, false])
     func ordinaryValuesDoNotWrap(language: AppLanguage, uses24HourClock: Bool) {

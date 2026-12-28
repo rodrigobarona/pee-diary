@@ -18,7 +18,8 @@ public protocol DiaryStorage: AnyObject {
 /// What was read from the phone.
 public struct SavedDiary: Hashable, Sendable {
     public var data: DiaryData
-    /// Entries that could not be read and are now in a recovery copy.
+    /// Entries that could not be read. They are kept in a recovery copy, or
+    /// where they were if none can be made.
     public var damagedEntries = 0
     public init(_ data: DiaryData, damagedEntries: Int = 0) {
         self.data = data

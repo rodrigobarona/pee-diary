@@ -12,10 +12,12 @@ final class MemoryStorage: DiaryStorage {
     var failsToSave = false
     var failsToRecover = false
     var writes = 0
+    var erased = 0
+    var damagedEntries = 0
 
     func load() throws -> SavedDiary? {
         if failsToLoad { throw CocoaError(.fileReadCorruptFile) }
-        return saved.map { SavedDiary($0) }
+        return saved.map { SavedDiary($0, damagedEntries: damagedEntries) }
     }
     func save(_ changes: [DiaryChange]) throws {
         if failsToSave { throw CocoaError(.fileWriteOutOfSpace) }
@@ -44,6 +46,7 @@ final class MemoryStorage: DiaryStorage {
     func erase(keeping settings: DiarySettings) throws {
         if failsToSave { throw CocoaError(.fileWriteOutOfSpace) }
         saved = DiaryData(settings: settings)
+        erased += 1
     }
 }
 
@@ -154,6 +157,18 @@ struct DiaryStoreTests {
         #expect(storage.saved == store.data)
     }
 
+    @Test func damagedEntriesAreTold() {
+        storage.saved = DiaryData()
+        storage.damagedEntries = 2
+        #expect(makeStore().damagedEntries == 2)
+    }
+
+    @Test func theFirstLaunchUsesThePhonesLanguage() {
+        #expect(makeStore().settings.language == .preferred())
+        #expect(AppLanguage.preferred(from: ["pt-BR", "en-US"]) == .pt)
+        #expect(AppLanguage.preferred(from: ["fr-FR", "es-ES"]) == .en)
+    }
+
     @Test func importIsAllOrNothing() throws {
         let store = makeStore()
         store.add(drink, at: noon)
@@ -184,6 +199,8 @@ struct DiaryStoreTests {
         storage.failsToSave = false
         store.setFluidTarget(1500)
         #expect(storage.saved == store.data)
+        // Erased, not only saved over: that could leave text in the files
+        #expect(storage.erased == 1)
     }
 
     @Test func exportsOfAnEarlierRunAreDeletedAtLaunch() throws {
@@ -304,7 +321,9 @@ struct DiskStorageTests {
             try storage.save([.replace(sample)])
             let before = Set(recoveryCopies().map(\.lastPathComponent))
             try storage.moveToRecovery()
-            made += recoveryCopies().map(\.lastPathComponent).filter { !before.contains($0) }
+            let new = recoveryCopies().map(\.lastPathComponent).filter { !before.contains($0) }
+            #expect(new.count == 1)
+            made += new
             // The names sort by time, to the millisecond
             Thread.sleep(forTimeInterval: 0.002)
         }
@@ -320,6 +339,21 @@ struct DiskStorageTests {
         let context = ModelContext(container)
         try change(context)
         try context.save()
+    }
+
+    @Test func aDamagedEntryIsNeverReplacedWithoutACopy() throws {
+        try DiskStorage(folder: folder).save([.replace(sample)])
+        try tamper { $0.insert(EntryRow(id: "broken", position: 99, json: Data("{".utf8))) }
+        // A folder that cannot be written: no copy can be made
+        let recovery = folder.appending(path: "Recovery").path
+        try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: recovery)
+        let storage = DiskStorage(folder: folder)
+        #expect(try storage.load()?.damagedEntries == 1)
+        #expect(throws: (any Error).self) { try storage.save([.replace(DiaryData())]) }
+        try storage.save([.save(sample.entries[0])])
+        try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: recovery)
+        try storage.save([.replace(DiaryData())])
+        #expect(try recoveryCopies().map { try String(contentsOf: $0, encoding: .utf8) } == ["{"])
     }
 
     @Test func damagedSettingsAreKeptAndDoNotHideTheEntries() throws {

@@ -23,6 +23,7 @@ The files are generated. Never edit them by hand. After a deliberate change in t
 - **`strings`:** `{{name}}` is a placeholder. A key with both `one` and `other` and nothing else is a plural: `one` is for exactly 1, and 0 uses `other`. The standard rules for `pt` put 0 in `one`. Elsewhere `other` is an ordinary word, as in `fluid.other` and `leak.activities.other`.
 - **`insights`:** each case uses the entries whose `timestamp` text is not before `from`. Averages divide by the days with a bathroom visit or a drink, so a day with only a leak does not count. A missing trend means there was nothing to compare with. Halves round up, as in `Math.round`.
 - **`customRanges`:** the chosen start and end carry a time of day. Whole local days count, from the first millisecond to the last.
+- **`weekStarts`** is only for the Expo app. The native apps take the first day of the week from the system.
 - **Reports:** entries are in time order; entries at the same moment keep the order they have in the list.
 - **Report `headers`** are in reading order of the two header rows, so the ones under a group (type, ml, drops…) come last. Rows are in column order.
 
