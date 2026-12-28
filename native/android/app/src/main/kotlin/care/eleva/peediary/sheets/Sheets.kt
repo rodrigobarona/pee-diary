@@ -6,6 +6,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -14,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -24,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import care.eleva.peediary.R
 import care.eleva.peediary.app.CardDialog
 import care.eleva.peediary.app.LocalApp
+import care.eleva.peediary.app.LocalCloseCard
 import care.eleva.peediary.app.LocalWindowSize
 import care.eleva.peediary.app.Sheet
 import care.eleva.peediary.app.SheetWindow
@@ -77,19 +81,38 @@ private fun Content(sheet: Sheet) = when (sheet) {
     is Sheet.Form -> Unit
 }
 
-/** A title, what the sheet is about, and its content. */
+/** A title, what the sheet is about, and its content. In a card the title stays on top, next to the button that closes it. */
 @Composable
 fun SheetColumn(title: String, subtitle: String? = null, tag: String = "sheet-scroll", content: @Composable ColumnScope.() -> Unit) {
-    Column(
-        Modifier.testTag(tag).verticalScroll(rememberScrollState()).column(ContentWidth.reading)
-            .padding(horizontal = Space.lg).padding(top = Space.sm, bottom = Space.xl),
-        Arrangement.spacedBy(Space.xl),
-    ) {
-        Column(Modifier.padding(horizontal = Space.xs), Arrangement.spacedBy(Space.xs)) {
-            Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
-            if (subtitle != null) Text(subtitle, color = Palette.inkSecondary, style = MaterialTheme.typography.bodyMedium)
+    val closeCard = LocalCloseCard.current
+    val heading = @Composable { modifier: Modifier ->
+        Text(title, modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+    }
+    Column {
+        if (closeCard != null) {
+            Row(
+                Modifier.padding(start = Space.lg + Space.xs, top = Space.md, end = Space.sm, bottom = Space.xs),
+                Arrangement.spacedBy(Space.sm), Alignment.CenterVertically,
+            ) {
+                heading(Modifier.weight(1f))
+                IconButton(closeCard, Modifier.testTag("sheet-close")) {
+                    Icon(painterResource(R.drawable.ic_close), LocalApp.current.texts["common.close"])
+                }
+            }
         }
-        content()
+        Column(
+            Modifier.testTag(tag).verticalScroll(rememberScrollState()).column(ContentWidth.reading)
+                .padding(horizontal = Space.lg).padding(top = if (closeCard == null) Space.sm else 0.dp, bottom = Space.xl),
+            Arrangement.spacedBy(Space.xl),
+        ) {
+            if (closeCard == null || subtitle != null) {
+                Column(Modifier.padding(horizontal = Space.xs), Arrangement.spacedBy(Space.xs)) {
+                    if (closeCard == null) heading(Modifier)
+                    if (subtitle != null) Text(subtitle, color = Palette.inkSecondary, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            content()
+        }
     }
 }
 
@@ -127,7 +150,7 @@ private fun TermsSheet() {
     val isChange = remember { app.diary.settings.termsAcceptedVersion != null }
     Column(
         Modifier.verticalScroll(rememberScrollState()).column(ContentWidth.reading)
-            .padding(horizontal = Space.xl).padding(top = Space.lg, bottom = Space.xl),
+            .padding(horizontal = Space.xl).padding(top = if (LocalCloseCard.current == null) Space.lg else Space.xl, bottom = Space.xl),
         Arrangement.spacedBy(Space.lg), Alignment.CenterHorizontally,
     ) {
         IconBadge(R.drawable.ic_file_document_outline, Accent.teal, 64.dp)

@@ -67,6 +67,9 @@ private class LocalizedContext(base: Context, configuration: Configuration) : Co
     override fun getResources(): Resources = localized
 }
 
+/** Closes the card this is in. A sheet from the bottom has none: it is pulled down. */
+val LocalCloseCard = compositionLocalOf<(() -> Unit)?> { null }
+
 /**
  * Something that opens over the screen: from the bottom on a phone, and as a
  * card in the middle of a wide window. Which one is decided when it opens:
@@ -80,7 +83,9 @@ fun SheetWindow(title: String, isOpen: Boolean, onClose: () -> Unit, onClosed: (
     val opensAsCard = !LocalWindowSize.current.isCompact
     if (rememberSaveable { opensAsCard }) {
         if (!isOpen) return LaunchedEffect(Unit) { onClosed() }
-        CardDialog(title, onClose) { content() }
+        CardDialog(title, onClose) {
+            CompositionLocalProvider(LocalCloseCard provides onClose, content)
+        }
     } else {
         val state = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
         LaunchedEffect(isOpen) {
@@ -103,7 +108,7 @@ fun SheetWindow(title: String, isOpen: Boolean, onClose: () -> Unit, onClosed: (
 fun CardDialog(title: String, onClose: () -> Unit, maxHeight: Dp = 760.dp, content: @Composable () -> Unit) {
     Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Box(Modifier.fillMaxSize(), Alignment.Center) {
-            // Taps beside the card. TalkBack has the card's own button.
+            // Taps beside the card. Its content has a button for the same.
             Box(Modifier.fillMaxSize().clearAndSetSemantics {}.clickable(remember { MutableInteractionSource() }, null, onClick = onClose))
             Surface(
                 Modifier.safeDrawingPadding().padding(Space.xl).widthIn(max = 560.dp).heightIn(max = maxHeight)

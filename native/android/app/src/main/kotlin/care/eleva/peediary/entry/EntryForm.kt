@@ -58,7 +58,7 @@ fun EntryForm(form: FormState) {
     Column(Modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-                .heightIn(min = 64.dp).padding(start = Space.xs, end = Space.lg),
+                .heightIn(min = 64.dp).padding(start = Space.xs, top = Space.xs, end = Space.lg),
             Arrangement.spacedBy(Space.sm), Alignment.CenterVertically,
         ) {
             IconButton({ focus.clearFocus(); app.cancel(form) }, Modifier.testTag("form-cancel")) {

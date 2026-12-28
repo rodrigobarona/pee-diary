@@ -49,7 +49,7 @@ They and the sample reports are in `app/build/outputs/connected_android_test_add
 | `app/…/reminders` | The notifications the phone makes itself |
 | `app/…/data` | `SqliteStorage` saves the diary, `ReportPdf` draws the report, `deviceFormats` reads the phone's settings |
 
-- Layouts follow the size of the window (`WindowSize`), never the device: a phone that unfolds gets the side rail and two panes, and keeps the open entry and what was typed. That also survives when Android closes the app in the background (`AppModel.place`).
+- Layouts follow the size of the window (`WindowSize`), never the device: a phone that unfolds gets the side rail and two panes, and keeps the open entry and what was typed. That also survives when Android closes the app in the background (`AppModel.place`). Phones stay upright; tablets and foldables turn freely (`MainActivity.followScreenSize`).
 - The app has its own few pages (`Pages` in `RootScreen`) and no navigation library.
 - `EntryDraft` is what the form edits. It becomes an entry only when it is saved.
 

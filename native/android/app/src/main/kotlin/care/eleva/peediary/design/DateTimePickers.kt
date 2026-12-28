@@ -10,6 +10,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import care.eleva.peediary.app.LocalApp
+import care.eleva.peediary.app.LocalWindowSize
 import care.eleva.peediary.app.WindowRoot
 import care.eleva.peediary.core.files.DayRange
 import java.time.Instant
@@ -52,6 +53,7 @@ fun DayPicker(day: LocalDate, range: DayRange, onPick: (LocalDate) -> Unit, onDi
 fun ClockPicker(title: String, time: LocalTime, onPick: (LocalTime) -> Unit, onDismiss: () -> Unit) {
     val app = LocalApp.current
     val state = rememberTimePickerState(time.hour, time.minute, app.formats.uses24HourClock)
+    val layout = if (LocalWindowSize.current.isShort) TimePickerLayoutType.Horizontal else TimePickerLayoutType.Vertical
     TimePickerDialog(
         onDismiss,
         confirmButton = {
@@ -61,6 +63,6 @@ fun ClockPicker(title: String, time: LocalTime, onPick: (LocalTime) -> Unit, onD
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         dismissButton = { TextButton(onDismiss) { Text(app.texts["common.cancel"]) } },
     ) {
-        WindowRoot { LimitedTextScale(1.4f) { TimePicker(state) } }
+        WindowRoot { LimitedTextScale(1.4f) { TimePicker(state, layoutType = layout) } }
     }
 }

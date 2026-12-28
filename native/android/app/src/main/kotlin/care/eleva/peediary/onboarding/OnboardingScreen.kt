@@ -82,7 +82,7 @@ fun OnboardingScreen() {
     LaunchedEffect(pager) {
         snapshotFlow { pager.settledPage }.drop(1).collect { page ->
             val isListening = context.getSystemService(AccessibilityManager::class.java).isTouchExplorationEnabled
-            if (isListening) runCatching { titles[page].requestFocus() }
+            if (isListening) runCatching { titles[page].requestFocus() }.onFailure { /* Not on screen yet */ }
         }
     }
 

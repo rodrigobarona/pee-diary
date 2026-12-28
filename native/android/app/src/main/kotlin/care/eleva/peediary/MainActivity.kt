@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
@@ -63,12 +64,15 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Phones stay upright, as in version 1. Tablets and open foldables turn
-     * freely: this follows the screen in use, which changes when folding.
+     * Phones stay upright, as in version 1. Tablets turn freely, and so do
+     * foldables, folded or open: Android up to 15 keeps an upright app in a
+     * narrow box with black sides when the phone opens, and never tells it that
+     * the screen grew.
      */
-    @SuppressLint("SourceLockedOrientationActivity")
+    @SuppressLint("SourceLockedOrientationActivity", "InlinedApi")
     private fun followScreenSize() {
-        val isPhone = resources.configuration.smallestScreenWidthDp < 600
+        val folds = packageManager.hasSystemFeature(PackageManager.FEATURE_SENSOR_HINGE_ANGLE)
+        val isPhone = !folds && resources.configuration.smallestScreenWidthDp < 600
         requestedOrientation = if (isPhone) ActivityInfo.SCREEN_ORIENTATION_PORTRAIT else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
     }
 
