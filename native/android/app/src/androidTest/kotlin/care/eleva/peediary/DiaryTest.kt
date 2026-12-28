@@ -70,7 +70,7 @@ class DiaryTest {
         app.open("empty")
         app.tap("add-entry-button")
         app.tap("add-menu-fluid")
-        app.appears("form-exact-amount")
+        app.tap("form-exact-amount-toggle")
         app.item("form-exact-amount").performScrollTo().performTextReplacement("")
         app.tap("form-save")
         app.appears(hasText("Enter an amount above 0 ml."))

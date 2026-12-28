@@ -18,7 +18,7 @@ class AccessibilityTest {
     }
 
     @Test fun everyScreen() {
-        app.enableAccessibilityChecks()
+        app.compose.enableAccessibilityChecks()
         app.open("new")
         app.appears("onboarding-title-0")
         check()

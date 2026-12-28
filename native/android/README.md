@@ -61,7 +61,7 @@ The texts are not copied: the build puts `native/contract/strings` in the app.
 - **Deleted text is overwritten** (`secure_delete`), and Clear All Data deletes the files.
 - **Cloud backup only when it is end-to-end encrypted**, as in the Expo app. Moving to a new phone copies the diary.
 - **Two permissions, both for reminders**: to show notifications, which the app asks for when the user turns reminders on, and to set them again after the phone restarts. No internet. A test checks the list. The merged manifest has one more entry, of AndroidX itself, which only lets the app send messages to itself.
-- **Reminders may be some minutes late.** Exact alarms need a permission that Google keeps for alarm clocks and calendars.
+- **Reminders may be some minutes late**, and up to an hour when the phone sleeps. Exact alarms need a permission that Google keeps for alarm clocks and calendars.
 - **The language is chosen in the app**, as in version 1, so Google Play must not leave languages out of the download (`bundle.language.enableSplit`).
 
 ## Different from the iPhone app

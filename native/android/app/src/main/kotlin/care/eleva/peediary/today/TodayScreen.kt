@@ -65,7 +65,7 @@ fun TodayScreen() {
 
     TabPage(app.texts["tabs.home"]) { padding ->
         Column(
-            Modifier.fillMaxSize().testTag("today-scroll").verticalScroll(scroll).padding(padding)
+            Modifier.fillMaxSize().testTag("today-scroll").scrollingPage(scroll, padding)
                 .column(if (hasTwoPanes) ContentWidth.twoPanes else ContentWidth.page)
                 .padding(horizontal = Space.lg).padding(top = Space.sm)
                 // Nothing stays under the "+"
@@ -105,7 +105,7 @@ private fun Header(showSummary: () -> Unit) {
         start = {
             Column(Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(Space.xxs)) {
                 Text(app.texts["greeting.${greeting.key}"], color = Palette.inkSecondary, style = MaterialTheme.typography.bodyMedium)
-                Text(app.formats.weekdayAndDay(app.diary.today), style = MaterialTheme.typography.titleMedium)
+                Text(app.formats.weekdayAndDay(app.diary.today).capitalized, style = MaterialTheme.typography.titleMedium)
             }
         },
         end = { StreakBadge(app.diary.streak.count, showSummary) },

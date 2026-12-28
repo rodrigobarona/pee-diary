@@ -70,7 +70,7 @@ fun SettingsScreen() {
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { padding ->
         Column(
-            Modifier.fillMaxSize().testTag("settings-scroll").verticalScroll(rememberScrollState()).padding(padding)
+            Modifier.fillMaxSize().testTag("settings-scroll").scrollingPage(rememberScrollState(), padding)
                 .column(ContentWidth.reading).padding(bottom = Space.xl),
         ) {
             Section(t["goals.title"])

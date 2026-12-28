@@ -236,13 +236,17 @@ private fun Period(period: TimePeriod, entries: List<DiaryEntry>, chosen: String
                 Arrangement.spacedBy(Space.sm), Alignment.CenterVertically,
             ) {
                 Glyph(period.icon, 18.dp, period.color)
-                Text(name, Modifier.weight(1f, fill = false), Palette.inkSecondary, style = MaterialTheme.typography.titleSmall)
-                Text(
-                    app.formats.number(entries.size),
-                    Modifier.background(Palette.line, CircleShape).padding(horizontal = Space.sm, vertical = Space.xxs),
-                    Palette.inkSecondary, style = MaterialTheme.typography.labelMedium,
-                )
-                if (TextScale.isHuge) Spacer(Modifier.weight(1f)) else Box(Modifier.weight(1f)) { RowSeparator() }
+                Row(
+                    if (TextScale.isHuge) Modifier.weight(1f) else Modifier, Arrangement.spacedBy(Space.sm), Alignment.CenterVertically,
+                ) {
+                    Text(name, Modifier.weight(1f, fill = false), Palette.inkSecondary, style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        app.formats.number(entries.size),
+                        Modifier.background(Palette.line, CircleShape).padding(horizontal = Space.sm, vertical = Space.xxs),
+                        Palette.inkSecondary, style = MaterialTheme.typography.labelMedium,
+                    )
+                }
+                if (!TextScale.isHuge) Box(Modifier.weight(1f)) { RowSeparator() }
                 Glyph(R.drawable.ic_chevron_down, 20.dp, Palette.inkSecondary, Modifier.rotate(turn))
             }
         }

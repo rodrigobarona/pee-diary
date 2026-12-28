@@ -13,10 +13,11 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -81,14 +82,15 @@ fun SheetWindow(title: String, isOpen: Boolean, onClose: () -> Unit, onClosed: (
         if (!isOpen) return LaunchedEffect(Unit) { onClosed() }
         CardDialog(title, onClose) { content() }
     } else {
-        val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val state = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
         LaunchedEffect(isOpen) {
             if (isOpen) return@LaunchedEffect
             state.hide()
             onClosed()
         }
         ModalBottomSheet(
-            onClose, sheetState = state, containerColor = MaterialTheme.colorScheme.background,
+            // A tall one ends under the status bar
+            onClose, Modifier.statusBarsPadding(), sheetState = state, containerColor = MaterialTheme.colorScheme.background,
             contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal) },
         ) {
             WindowRoot(Modifier.semantics { paneTitle = title }, content)

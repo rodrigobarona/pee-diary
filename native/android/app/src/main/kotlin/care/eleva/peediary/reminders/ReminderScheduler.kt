@@ -22,8 +22,8 @@ import java.time.ZonedDateTime
  * day. Their text is neutral: it never says what was logged.
  *
  * Only the next one is set. When it shows, it sets the one after. Android may
- * be some minutes late to save power, which is fine for a reminder and needs
- * no permission for exact alarms.
+ * be late to save power: some minutes, or up to an hour when the phone sleeps.
+ * That is fine for a reminder and needs no permission for exact alarms.
  *
  * What to show is kept apart from the diary, so nothing has to open the diary
  * while the app is closed.
@@ -57,11 +57,22 @@ class ReminderScheduler(private val context: Context) {
 
     fun scheduleNext(now: ZonedDateTime = ZonedDateTime.now()) {
         val alarms = context.getSystemService(AlarmManager::class.java)
-        val intent = Intent(context, ReminderReceiver::class.java)
-        val alarm = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        fun alarm(number: Int) = PendingIntent.getBroadcast(
+            context, number, Intent(context, ReminderReceiver::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        // One is on time while the phone is in use; the other also comes when
+        // it sleeps on a table. The first of them sets both again.
+        val awake = alarm(0)
+        val asleep = alarm(1)
         val hours = saved.getString(HOURS, null).orEmpty().split(",").mapNotNull(String::toIntOrNull)
-        val next = nextReminder(hours, now)
-        if (next == null) alarms.cancel(alarm) else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.toInstant().toEpochMilli(), alarm)
+        val at = nextReminder(hours, now)?.toInstant()?.toEpochMilli()
+        if (at == null) {
+            alarms.cancel(awake)
+            alarms.cancel(asleep)
+        } else {
+            alarms.setWindow(AlarmManager.RTC_WAKEUP, at, 10 * 60_000L, awake)
+            alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, asleep)
+        }
     }
 
     fun show() {

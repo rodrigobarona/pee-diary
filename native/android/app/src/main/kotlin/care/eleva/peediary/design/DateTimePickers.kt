@@ -42,7 +42,8 @@ fun DayPicker(day: LocalDate, range: DayRange, onPick: (LocalDate) -> Unit, onDi
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         dismissButton = { TextButton(onDismiss) { Text(t["common.cancel"]) } },
     ) {
-        WindowRoot { DatePicker(state, Modifier.verticalScroll(rememberScrollState())) }
+        // Material's own calendar and clock have no room for larger numbers
+        WindowRoot { LimitedTextScale(1.4f) { DatePicker(state, Modifier.verticalScroll(rememberScrollState())) } }
     }
 }
 
@@ -60,6 +61,6 @@ fun ClockPicker(title: String, time: LocalTime, onPick: (LocalTime) -> Unit, onD
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         dismissButton = { TextButton(onDismiss) { Text(app.texts["common.cancel"]) } },
     ) {
-        WindowRoot { TimePicker(state) }
+        WindowRoot { LimitedTextScale(1.4f) { TimePicker(state) } }
     }
 }

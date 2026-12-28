@@ -35,7 +35,8 @@ fun MainScreen() {
     BackHandler(router.tab != Tab.Today) { router.select(Tab.Today) }
     if (LocalWindowSize.current.isCompact) {
         Scaffold(bottomBar = { BottomBar() }, floatingActionButton = { AddButton() }) { padding ->
-            Tabs(Modifier.padding(bottom = padding.calculateBottomPadding()).consumeWindowInsets(padding))
+            val bar = PaddingValues(bottom = padding.calculateBottomPadding())
+            Tabs(Modifier.padding(bar).consumeWindowInsets(bar))
         }
     } else {
         Row {

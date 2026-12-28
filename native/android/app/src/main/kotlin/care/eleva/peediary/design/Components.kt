@@ -1,9 +1,11 @@
 package care.eleva.peediary.design
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -19,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -125,6 +128,18 @@ fun LimitedTextScale(largest: Float, content: @Composable () -> Unit) {
 
 /** A column in the middle of a wide window. */
 fun Modifier.column(width: Dp): Modifier = fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = width).fillMaxWidth()
+
+/**
+ * Scrolls between the bars of a Scaffold. It ends at the top bar, not behind
+ * it: TalkBack and a keyboard then never go to something that is covered.
+ */
+@Composable
+fun Modifier.scrollingPage(scroll: ScrollState, bars: PaddingValues): Modifier {
+    val direction = LocalLayoutDirection.current
+    return padding(top = bars.calculateTopPadding()).verticalScroll(scroll).padding(
+        start = bars.calculateStartPadding(direction), end = bars.calculateEndPadding(direction), bottom = bars.calculateBottomPadding(),
+    )
+}
 
 /** One label for a group whose parts would be read one by one. */
 fun Modifier.spokenAs(label: String, isHeading: Boolean = false): Modifier = clearAndSetSemantics {

@@ -15,7 +15,7 @@ import org.junit.runner.Description
 import org.junit.runners.model.Statement
 
 /** The app with a made-up diary. The real one is never touched. */
-class DiaryRule(private val compose: ComposeTestRule = createEmptyComposeRule()) : TestRule by compose, ComposeTestRule by compose {
+class DiaryRule(val compose: ComposeTestRule = createEmptyComposeRule()) : TestRule by compose, ComposeTestRule by compose {
     override fun apply(base: Statement, description: Description) = compose.apply(base, description)
 
     fun open(kind: String, vararg options: Pair<String, String>): ActivityScenario<MainActivity> {
